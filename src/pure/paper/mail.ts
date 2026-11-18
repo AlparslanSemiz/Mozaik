@@ -94,7 +94,7 @@ function entries(
 }
 
 /**
- * The mail for one teacher; 'empty' when no lesson of theirs is placed, and
+ * The mail for one teacher; 'empty' when nothing of theirs is placed (no lesson, no question-solving hour), and
  * 'tooLong' when the week does not fit a `mailto:` in any form.
  */
 export function teacherMail(
