@@ -20,6 +20,8 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { surumBilgisi, surumEki } from './scripts/surum.mjs';
 import { sozlukPaketi } from './scripts/sozluk-paket.mjs';
+import { kaynakAyiklaEklentisi } from './scripts/kaynak-ayikla.mjs';
+import { ikonAnahtarEklentisi } from './scripts/ikon-anahtar.mjs';
 
 /** What a search result and a shared link say, from the manifest's own description. */
 const SITE = 'https://mozaik.alparslansemiz.com/';
@@ -275,6 +277,8 @@ export default defineConfig({
   publicDir: 'site',
   plugins: [
     sozlukPaketi(),
+    kaynakAyiklaEklentisi(),
+    ikonAnahtarEklentisi(),
     react(),
     viteSingleFile(),
     siteShell(),

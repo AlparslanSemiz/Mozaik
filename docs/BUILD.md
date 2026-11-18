@@ -46,7 +46,7 @@ npm run lint         # ESLint: React'in kanca kuralları, tip farkında dört ku
 npm run knip         # kullanılmayan dışa aktarım, dosya ve bağımlılık raporu
 npm run sinir        # dependency-cruiser: çalışma zamanı import döngüsü, katman sınırı ve paket girişi
 npm run analiz       # demetin içindekiler, test-results/demet/analiz.html (ölçüsü minify öncesi)
-npm run boyut        # size-limit: dist/index.html'in ham ve brotli boyu, eşiği aşarsa kırmızı
+npm run boyut        # sabit sürümlü derleme (dist-olcum/), sonra size-limit: ham ve brotli boy, eşiği aşarsa kırmızı
 npm run grafik       # aynı grafiği mermaid olarak yazar, dosyaya değil ekrana
 npm run bicim        # Prettier, kod dosyaları ve index.html (src/lang hariç); styles.css'e dokunmaz
 npm test             # Vitest birim testleri
@@ -147,6 +147,18 @@ kez anahtar ve dört çeviri olarak giriyor, ama brotli hâline girdiği kadar g
 yavaşlatılmış işlemcide ölçüldü (9 dönüşümlü koşu, medyan hazır 1169 → 1171 ms, ızgara 1434 → 1445
 ms, %15 eşiği aşılmadı), ham eşik 1 210 000'e yükseltildi (4,4 kB pay). Brotli 311,49 kB, eşik
 312 000'de kaldı. Ölçüm kirli (Mac, `temiz-kosul.sh` Linux'a özel).
+Ölçülen dosya 2026-11-19'dan beri `dist/index.html` değil, onun sabit sürümlü kopyası
+`dist-olcum/index.html`: `npm run boyut` önce `scripts/boyut.mjs` ile aynı yapılandırmayı
+`MOZAIK_OLCUM=1` ile derler, sürüm kaydındaki commit `0000000` ve tarih `2000-01-01` olur
+(`scripts/surum.mjs`, `OLCUM_COMMIT`), sonra size-limit o dosyayı ölçer. Sebep: kısa commit
+hash'inin yedi karakteri brotli'yi tek başına ±150 B oynatıyordu, ve aynı kod hash'ine göre
+eşiği geçiyor ya da geçmiyordu. Artık sayı yalnız kodla değişir, iki commit'te aynı kod aynı
+sayıyı verir. Teslim edilen `dist/index.html` hash'i ve tarihi taşımaya devam eder; CI'ın Boyut
+adımı da yerel komut da aynı yolu kullanır, ayrı bir derleme yaklaşık bir saniye sürer.
+Aynı gün iki derleme eklentisi brotli hâlini 2 kB indirdi: `scripts/kaynak-ayikla.mjs`
+(şablonun yorumları ve kaynak uyarısı, aşağıda) ve `scripts/ikon-anahtar.mjs` (lucide-react'in
+simge yollarındaki rastgele React anahtarları, 164 tane, ~0,8 kB; DOM'a yazılmıyorlar). İkisi de
+yalnız derlemede ve iki yapılandırmada da koşar.
 
 `sinir` `kontrol`'ün parçası, çünkü sıfır bulguyla başlıyor ve saniyenin biraz
 üstünde koşuyor. Ölçtüğü şey çalışma zamanı grafiği: `import type` derlemede
@@ -233,7 +245,10 @@ olarak taşıyor ve bu iki derlemede de geçerli. İkinci bir bağlantı `<head>
 sırasında kazanır ve sekmeye ayrıntılı işareti getirirdi.
 
 Kök `index.html` Vite'ın şablonudur, program değildir. Çift tıklanırsa ne
-olacağını kendi içinde yazıyor (tuzak 72).
+olacağını kendi içinde yazıyor (tuzak 72). O uyarı betiği (`data-yalniz-kaynak`) ve
+şablonun HTML yorumları derlemede çıkarılır (`scripts/kaynak-ayikla.mjs`, iki
+yapılandırmada da): uyarı derlenmiş dosyada zaten çalışamıyordu, yorumlar depoyu
+okuyan için. Birlikte brotli'de ~1 kB.
 
 #### Temanın ilk boyamadan önce kurulması
 

@@ -5,6 +5,8 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import type { PluginOption } from 'vite';
 import { surumBilgisi } from './scripts/surum.mjs';
 import { sozlukPaketi } from './scripts/sozluk-paket.mjs';
+import { kaynakAyiklaEklentisi } from './scripts/kaynak-ayikla.mjs';
+import { ikonAnahtarEklentisi } from './scripts/ikon-anahtar.mjs';
 
 // The size report, and it is OFF unless asked for (`npm run analiz`). A plugin
 // that runs in every build is a plugin that can change what every build
@@ -42,6 +44,10 @@ export default defineConfig({
   plugins: [
     // Build only: the four dictionaries' Turkish keys written once (scripts/sozluk-paket.mjs).
     sozlukPaketi(),
+    // Build only: index.html's comments and the source-template guard (scripts/kaynak-ayikla.mjs).
+    kaynakAyiklaEklentisi(),
+    // Build only: lucide's random per-path React keys (scripts/ikon-anahtar.mjs).
+    ikonAnahtarEklentisi(),
     react(),
     viteSingleFile(),
     ...(ANALIZ

@@ -19,7 +19,7 @@
     "knip": "knip",
     "sinir": "depcruise src --output-type err",
     "analiz": "ANALIZ=1 vite build && echo test-results/demet/analiz.html",
-    "boyut": "size-limit",
+    "boyut": "node scripts/boyut.mjs && size-limit",
     "kapsam": "vitest run --coverage",
     "grafik": "depcruise src --output-type mermaid",
     "bicim": "prettier --write \"src/**/*.{ts,tsx}\" \"e2e/**/*.ts\" \"scripts/**/*.mjs\" \"*.{ts,js}\" index.html",

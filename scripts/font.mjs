@@ -132,10 +132,15 @@ execFileSync(
      Chromium ignores TrueType instructions anyway, and they were 4 KB. */
     '--no-hinting',
     /* Kerning is the one layout feature this tool can see: names sit next to
-     each other in a 9ch column. ccmp/locl keep Turkish composition right,
-     mark/mkmk keep accents attached. liga is dropped on purpose — nothing
-     here reads better as "fi". */
-    '--layout-features=kern,ccmp,locl,mark,mkmk',
+     each other in a 9ch column. liga is dropped on purpose — nothing here
+     reads better as "fi".
+     ccmp/locl/mark/mkmk measured 2026-11-19: ccmp is not in this face at
+     all, and locl only swaps ş/Ş for the comma-below form under Romanian and
+     Moldovan — five interface languages, none of them those — so locl went
+     (≈0,2 kB). mark stays although no combining mark is in CHARSET: GDEF calls
+     the SPACING ` ´ ¨ ¯ ¸ marks, and without the feature they hang half over
+     the letter before them (scratch screenshot, same day). */
+    '--layout-features=kern,mark,mkmk',
     '--desubroutinize',
   ],
   { stdio: 'inherit' },

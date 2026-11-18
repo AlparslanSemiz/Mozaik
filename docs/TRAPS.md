@@ -187,7 +187,7 @@ kaynağıdır ve eski mesajı okuyanı hiç indirilmemiş bir ZIP'i aramaya
 yolluyordu. İkisi de artık kendini söylüyor: şablon `file://` altında nereye
 bakılacağını yazar, `kur.ps1` depo kaynağını paketten ayırıp `npm run paket`
 der. Uyarının derlenmiş dosyada çalışamaması bir ölçüm: singlefile `src`'yi kaldırıp kodu gömüyor, yani orada
-`script[type="module"][src]` null döner, ve `temel.spec.ts` 77 ikisini de ölçer.
+`script[type="module"][src]` null döner, ve `temel.spec.ts` 77 ikisini de ölçer. 2026-11-19'dan beri uyarı derlenmiş dosyada hiç yok (`scripts/kaynak-ayikla.mjs`).
 Teslim edilen bir dosyanın ikizi depoda duruyorsa, o ikiz çalıştırılınca ne
 olacağı yazılır.
 
