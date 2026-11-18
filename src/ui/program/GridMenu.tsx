@@ -63,9 +63,9 @@ export default function GridMenu({
             {facts.slot === 'free' ? t('Soru çözüm saati') : t('Kaldır')}
           </ContextMenu.Item>
         )}
-        {/* B6: the same, on every day this hour can take one. Absent when
-            only the clicked day could: then it is the item above. */}
-        {menuAt !== null && facts.everyDay && (
+        {/* B6: the same, on every day this hour can take one (the clicked
+            day always can, so it is never empty). */}
+        {menuAt !== null && facts.slot === 'free' && (
           <ContextMenu.Item
             className="menu-item"
             disabled={running}

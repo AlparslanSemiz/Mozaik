@@ -31,7 +31,6 @@ import {
   removeBlock,
   removeStudy,
   studyBlocker,
-  studyDays,
   addStudyEveryDay,
   pendingBlocks,
   placementKey,
@@ -454,10 +453,9 @@ function Program({
    */
   const studyEveryDay = useCallback(
     (rowId: string, hour: number) => {
-      const { added, skipped } = studyDays(state, rowId, hour, ix);
+      const { state: next, added, skipped } = addStudyEveryDay(state, rowId, hour);
       if (added.length === 0) return;
-      const next = addStudyEveryDay(state, rowId, hour);
-      change((d) => (d === state ? next : addStudyEveryDay(d, rowId, hour)));
+      change((d) => (d === state ? next : addStudyEveryDay(d, rowId, hour).state));
       const said = t('Soru çözüm saati {n} güne eklendi.', { n: added.length });
       const days = skipped.map((g) => dayLabel(state.settings.days[g]?.name ?? '')).join(', ');
       notify(
@@ -466,7 +464,7 @@ function Program({
         { label: t('Geri al'), run: () => undoIf(next), expected: next },
       );
     },
-    [change, ix, notify, state, t, undoIf],
+    [change, notify, state, t, undoIf],
   );
 
   const togglePin = useCallback(() => {

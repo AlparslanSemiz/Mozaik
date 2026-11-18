@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli payı 76 B. Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -61,13 +61,16 @@ olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklard
 
 Önce `soru-cozum/ciktilar`'da (4dd7641) 2026-11-19 girdisinin açığı kapandı: yalnız soru çözümü olan öğretmenin sayfası
 Çıktı özetinde artık "tamamen boş" sayılmıyor (sınıf sayfaları değişmedi, B9; gerileme testi `programScreen.test.tsx`).
-Bu dalda B6'nın ilk maddesi: boş saatin tık menüsünde ikinci madde `Her gün bu saat`. `studyDays` (dersi ya da kapalı saati
-olan gün atlanır, `studyBlocker` tek indeksle; zaten soru çözümü olan gün sayılmaz) ve `addStudyEveryDay` (tek durum değişikliği,
-tek geri al adımı). Bildirim: "Soru çözüm saati {n} güne eklendi." ve varsa "Atlanan: Salı, Pazar.", `Geri al` ile. Tıklanan
-günden başka eklenebilen gün yoksa madde görünmez (`MenuFacts.everyDay`). `Kaldır` menüsü değişmedi. "Boş saatleri göster"
-yazılmadı (babayla denenmeden). Dört sözlüğe üç cümle. **Boyut:** brotli 311 782 → 311 924 B (eşik 312 000, pay 76 B), ham
-1 206 115 → 1 207 541 B. İlk sürüm 312 102 B ile eşiği aştı; bildirimden öğretmen adı ve saat çıkarıldı, atlananlar cümlesi
-kısaldı (satır zaten görünür). **Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check, vitest, hizli, build +
+Bu dalda B6'nın ilk maddesi: boş saatin tık menüsünde ikinci madde `Her gün bu saat`. `addStudyEveryDay` (dersi ya da kapalı saati
+olan gün atlanır, `studyBlocker`; zaten soru çözümü olan gün sayılmaz; tek durum değişikliği, tek geri al adımı). Bildirim: "Soru çözüm saati {n} güne eklendi." ve varsa "Atlanan: Salı, Pazar.", `Geri al` ile. Madde her
+boş saatte görünür (tıklanan gün hep eklenebilir; ilk sürümdeki "başka gün yoksa gizle" bayt kazandırmadı, çıkarıldı). `Kaldır` menüsü değişmedi. "Boş saatleri göster"
+yazılmadı (babayla denenmeden). Dört sözlüğe üç cümle. **Boyut, ve eşik meselesi:** derlemeye kısa commit hash'i giriyor (`scripts/surum.mjs`) ve o 7 karakter
+brotli'yi tek başına ±150 B oynatıyor: `dist/index.html`'deki hash 30 rastgele hash'le değiştirilip ölçüldü (`scratch/brvar.mjs`).
+4dd7641 (yalnız Çıktı özeti düzeltmesi): brotli en az 311 491, ortanca 311 682, en çok 311 798, eşiği hiç aşmıyor. Bu dal: en az
+~311 830, ortanca ~311 960, en çok ~312 160; hash'lerin üçte biri ile yarısı 312 000'i aşıyor. B6 ortancaya ~280 B ekliyor. Sadeleştirme
+(tek fonksiyon, `studyBlocker` değişmedi, gizleme çıktı, bildirim kısaldı) ortancayı ölçülebilir indirmedi. Eşik yükseltilmedi; karar
+Alp'te. Ham 1 207 4xx B (eşik 1 210 000).
+**Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check, vitest, hizli, build +
 size-limit, Playwright `soru-cozum` + `yazdir` (`lockf -k -t 1800 ~/.mozaik-agir.lock`). **Açık:** "Bu öğretmenin boş saatlerini
 göster"; klavyeyle boş saate menü yolu hâlâ yok.
 

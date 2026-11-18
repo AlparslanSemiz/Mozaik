@@ -84,7 +84,7 @@ zemin. B10 "bütün öğretmenler" Yazdır'ın Öğretmenler kapsamıdır: tek t
 **Yapıldı: B6'nın ilk maddesi** (`soru-cozum/toplu`, 2026-11-19): boş saatin tık menüsünde ikinci madde `Her gün bu saat`
 (sağ tık değil: giriş yolu tık menüsü). O öğretmenin aynı saatini bütün günlerde soru çözümü yapar, dersi ya da kapalı
 saati olan günü atlar (B4, `studyBlocker`), tek geri al adımı; bildirim eklenen gün sayısını ve atlanan günleri söyler.
-Tıklanan günden başka eklenebilen gün yoksa madde görünmez. **Yapılmayan:** "Bu öğretmenin boş saatlerini göster"
+Madde her boş saatte görünür (tıklanan gün hep eklenebilir). **Yapılmayan:** "Bu öğretmenin boş saatlerini göster"
 (babayla denenmeden yazılmaz).
 
 ### Ne

@@ -9,7 +9,7 @@ import { closeHours, makeWorld } from '../worlds';
 import { findViolations } from './rules';
 import { blocker, blockerDetail } from './engine';
 import { buildIndex, countPlacedHours } from './occupancy';
-import { addStudy, addStudyEveryDay, removeStudy, studyBlocker, studyDays } from './study';
+import { addStudy, addStudyEveryDay, removeStudy, studyBlocker } from './study';
 import { placementKey } from '../../leaf/model';
 
 // One teacher, two classes, one day of four hours. MÇ teaches 510 two hours
@@ -149,13 +149,17 @@ describe('B6: Her gün bu saat', () => {
   };
 
   it('dersi olan ve kapalı günü atlıyor, zaten soru çözümü olanı saymıyor', () => {
-    expect(studyDays(week(), 'tMC', 1)).toEqual({ added: [3], skipped: [0, 1] });
+    const days = (hour: number) => {
+      const { added, skipped } = addStudyEveryDay(week(), 'tMC', hour);
+      return { added, skipped };
+    };
+    expect(days(1)).toEqual({ added: [3], skipped: [0, 1] });
     // Another hour of the same teacher: every day but none skipped.
-    expect(studyDays(week(), 'tMC', 0)).toEqual({ added: [0, 1, 2, 3], skipped: [] });
+    expect(days(0)).toEqual({ added: [0, 1, 2, 3], skipped: [] });
   });
 
   it('yalnız eklenebilen günlere koyuyor, başka öğretmene ve saate dokunmuyor', () => {
-    const d = addStudyEveryDay(week(), 'tMC', 0);
+    const d = addStudyEveryDay(week(), 'tMC', 0).state;
     expect(Object.keys(activeStudy(d)).sort()).toEqual([
       'tMC|0|0',
       'tMC|1|0',
@@ -167,9 +171,9 @@ describe('B6: Her gün bu saat', () => {
     expect(d.unavailable).toEqual(week().unavailable);
   });
 
-  it('hepsi tek durum değişikliğinde (tek geri al adımı), kaldırılınca önceki durum aynen dönüyor', () => {
+  it('yalnız study sözlüğü değişiyor: eklenen günler kaldırılınca önceki durum aynen dönüyor', () => {
     const before = week();
-    const after = addStudyEveryDay(before, 'tMC', 0);
+    const after = addStudyEveryDay(before, 'tMC', 0).state;
     // Only the study map changed; removing what was added brings it back.
     let back = after;
     for (const g of [0, 1, 2, 3]) back = removeStudy(back, 'tMC', g, 0);
@@ -178,8 +182,8 @@ describe('B6: Her gün bu saat', () => {
 
   it('eklenecek gün yoksa durum aynısı', () => {
     let d = week();
-    d = addStudyEveryDay(d, 'tMC', 1);
-    expect(addStudyEveryDay(d, 'tMC', 1)).toBe(d);
-    expect(addStudyEveryDay(d, 'yok', 0)).toBe(d);
+    d = addStudyEveryDay(d, 'tMC', 1).state;
+    expect(addStudyEveryDay(d, 'tMC', 1).state).toBe(d);
+    expect(addStudyEveryDay(d, 'yok', 0)).toEqual({ state: d, added: [], skipped: [0, 1, 2, 3] });
   });
 });
