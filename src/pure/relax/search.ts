@@ -2,8 +2,17 @@
 // down until the formula says "no fewer", looks for cheaper weeks near the best
 // one, and `suggest` runs it to the end in one go.
 
-import { type Id, type Relaxation, type State, blockPlan, closedKey } from '../../leaf/model';
+import {
+  type Id,
+  type Refusal,
+  type Relaxation,
+  type State,
+  blockPlan,
+  closedKey,
+  parseKey,
+} from '../../leaf/model';
 import { buildIndex } from '../constraints';
+import { activeStudy, withStudyClosed } from '../grid';
 import {
   type Model,
   type ModelKind,
@@ -96,11 +105,35 @@ function relaxerCore(
   options: Partial<RelaxOptions> | undefined,
   withCp: boolean,
 ): { relaxer: Relaxer; cp: CpRelaxer } {
-  const opts: RelaxOptions = { ...DEFAULTS, ...options };
+  const asked: RelaxOptions = { ...DEFAULTS, ...options };
+  // Question-solving hours (v20) are read as the teacher's closed hours, the
+  // solver's own `withStudyClosed`, so no week lays a lesson on one. But they
+  // are not closed hours to open: each is refused here as if the reader had
+  // said "Olmaz" to it, so no way names one among its changes. Only the
+  // search reads this copy; every week is checked against `given`.
+  const studyRefusals: Refusal[] = Object.keys(activeStudy(given)).flatMap((key) => {
+    const parts = parseKey(key);
+    return parts === null
+      ? []
+      : [
+          {
+            kind: 'teacherHours' as const,
+            teacherId: parts.id,
+            day: parts.day,
+            hours: [parts.hour],
+          },
+        ];
+  });
+  const opts: RelaxOptions =
+    studyRefusals.length === 0
+      ? asked
+      : { ...asked, refused: [...asked.refused, ...studyRefusals] };
   // What the reader said yes to is made first and costs nothing: the search
   // runs on that data, and every week it offers is checked against the data
   // as it was, with the answers named among its changes.
-  const base = opts.accepted.length > 0 ? applyRelaxations(given, opts.accepted) : given;
+  const base = withStudyClosed(
+    opts.accepted.length > 0 ? applyRelaxations(given, opts.accepted) : given,
+  );
   let frame = frameOf(base, opts);
   let relaid = false;
   const lessonsById = new Map(base.lessons.map((x) => [x.id, x]));
