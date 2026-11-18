@@ -8,7 +8,15 @@
 // on a full grid, one per card and one per pin.
 
 import { expect, test } from './kapan';
-import { dragAndDrop, dragAndDropLoose, openWithSample, openPerson, openSetup } from './helpers';
+import {
+  dragAndDrop,
+  dragAndDropLoose,
+  loadWorld,
+  openWithSample,
+  openPerson,
+  openSetup,
+} from './helpers';
+import { makeWorld } from '../src/pure/worlds';
 
 const grid = 'table.grid';
 
@@ -166,6 +174,44 @@ test.describe('95. Klavyeyle ızgara', () => {
     await expect(page.locator(`${grid} .card-pin`).first()).toHaveAttribute('aria-pressed', 'true');
     await expect(card).toHaveAttribute('aria-label', /sabitlenmiş/);
   });
+});
+
+test('boş saatte Enter soru çözüm menüsünü açıyor, Shift+F10 konanı kaldırıyor (B5)', async ({
+  page,
+}) => {
+  await loadWorld(
+    page,
+    makeWorld({
+      days: 2,
+      hours: 3,
+      teachers: [{ id: 'tA', short: 'Ali Bey' }],
+      classes: [{ id: 'c1', name: '510', roomId: null }],
+      lessons: [{ id: 'l1', classId: 'c1', teacherId: 'tA', weeklyHours: 1 }],
+      placements: { 'c1|0|0': 'l1' },
+    }),
+  );
+  await page.locator('.grid-wrap').focus();
+  await page.keyboard.press('ArrowRight');
+  const cell = page.locator(`${grid} td[data-day="0"][data-hour="1"]`);
+  await expect(cell).toBeFocused();
+  await expect(cell).toHaveAttribute('aria-label', /^Salı 2\. saat, .+, boş$/);
+  await expect(cell).toHaveAttribute('aria-haspopup', 'menu');
+
+  await page.keyboard.press('Enter');
+  const menu = page.getByRole('menu');
+  await expect(menu.getByRole('menuitem')).toHaveText(['Soru çözüm saati', 'Her gün bu saat']);
+  await page.keyboard.press('ArrowDown');
+  await expect(menu.getByRole('menuitem').first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.toast').last()).toContainText('Soru çözüm saati eklendi');
+  await expect(cell).toHaveClass(/study/);
+
+  // Focus is back on the hour, which now says what it holds.
+  await expect(cell).toBeFocused();
+  await page.keyboard.press('Shift+F10');
+  await expect(menu.getByRole('menuitem')).toHaveText(['Kaldır']);
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
 });
 
 test.describe('96. Klavyeyle müsaitlik', () => {

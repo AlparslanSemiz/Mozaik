@@ -136,20 +136,36 @@ function GridInner({
    * wanted. A right click on an empty cell still opens nothing.
    */
   const asked = useRef(false);
-  const clickMenu = (e: React.MouseEvent) => {
-    if (e.button !== 0 || e.detail === 0) return;
-    const td = (e.target as Element).closest?.('td[data-slot]');
+  const ask = (td: Element | null | undefined, x: number, y: number) => {
     if (td == null) return;
     asked.current = true;
     td.dispatchEvent(
-      new MouseEvent('contextmenu', {
-        bubbles: true,
-        cancelable: true,
-        clientX: e.clientX,
-        clientY: e.clientY,
-      }),
+      new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: x, clientY: y }),
     );
     asked.current = false;
+  };
+  const clickMenu = (e: React.MouseEvent) => {
+    if (e.button !== 0 || e.detail === 0) return;
+    ask((e.target as Element).closest?.('td[data-slot]'), e.clientX, e.clientY);
+  };
+  /**
+   * The same menu from the keyboard, on the empty hour the arrows are on
+   * (gridKeys.ts focuses the <td> itself): Enter or Space as on a card, and
+   * Shift+F10 or the menu key, which a cell would otherwise send as the right
+   * click that opens nothing.
+   */
+  const keyMenu = (e: React.KeyboardEvent) => {
+    const td = e.target as HTMLElement;
+    const k = e.key;
+    if (
+      td.dataset.slot === undefined ||
+      e.repeat ||
+      !(k === 'Enter' || k === ' ' || k === 'ContextMenu' || (e.shiftKey && k === 'F10'))
+    )
+      return;
+    e.preventDefault();
+    const box = td.getBoundingClientRect();
+    ask(td, box.left + box.width / 2, box.top + box.height / 2);
   };
 
   const openMenu = (e: React.MouseEvent) => {
@@ -197,6 +213,7 @@ function GridInner({
             style={columns}
             aria-describedby="grid-keys"
             onClick={clickMenu}
+            onKeyDown={keyMenu}
           >
             <caption className="sr-only">
               {t('Haftalık dersler')} · {firstColumnTitle}

@@ -100,6 +100,8 @@ function labelEmpty(wrap: HTMLElement, el: HTMLElement) {
   const parts = [place, who, own === '' ? t('boş') : own].filter((x) => x !== '');
   const said = parts.join(', ');
   el.setAttribute('aria-label', said);
+  // An empty hour of a teacher's row opens the question-solving menu (Grid.tsx).
+  if (el.dataset.slot !== undefined) el.setAttribute('aria-haspopup', 'menu');
   el.dataset.kbdLabel = own;
   el.dataset.kbdSaid = said;
 }
@@ -189,6 +191,7 @@ export function attachGridKeys(wrap: HTMLElement): () => void {
       if (own === '') el.removeAttribute('aria-label');
       else el.setAttribute('aria-label', own);
     }
+    el.removeAttribute('aria-haspopup');
     delete el.dataset.kbdLabel;
     delete el.dataset.kbdSaid;
   }
