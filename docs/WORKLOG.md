@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **A3 (`elle/oneri`, `soru-cozum/toplu` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi; brotli ortancası +566 B, ham ve brotli eşiği aşıyor, eşik yükseltilmedi (paralel boyut dalını bekliyor). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **A3 (`elle/oneri`, `soru-cozum/toplu` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi; brotli ortancası +592 B, ham ve brotli eşiği aşıyor, eşik yükseltilmedi (paralel boyut dalını bekliyor). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -68,8 +68,8 @@ de veriyor (fare ve klavye); bildirimin düğmesine (`.toast-action`) basmak kla
 bildirimi düğmeyi imlecin altından kaydırıp tıklamayı yutuyordu (tıklama testinde görüldü). Bildirim: ret cümlesi + "{sinif} sınıfındaki
 {ders} dersi {gun} {saat}. saate kaydırılsın mı?", düğme `Kaydır ve koy` (`apart`, `expected` = o anki durum: arada bir şey değişirse
 düğme kalkar); sonra var olan "{ders} yerleşti ve sabitlendi." + `Geri al`. Dört sözlüğe iki cümle.
-**Boyut:** brotli ortancası (`scratch/brvar.mjs`, 31 hash) 570ae55'te 312 054 → bu dalda 312 620 (+566 B; eşik 312 000, 31/31 aşıyor);
-ham 1 207 744 → 1 210 373 B (eşik 1 210 000, aşıyor). Eşik yükseltilmedi: paralel `boyut` dalı birleşince yeniden ölçülecek.
+**Boyut:** brotli ortancası (`scratch/brvar.mjs`, 31 hash) 570ae55'te 312 054 → bu dalda 312 646 (+592 B; eşik 312 000, 31/31 aşıyor);
+ham 1 207 744 → 1 210 403 B (eşik 1 210 000, aşıyor). Eşik yükseltilmedi: paralel `boyut` dalı birleşince yeniden ölçülecek.
 **Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check, vitest (2017 geçti), hizli (1898 geçti), build (size-limit iki satırda
 kırmızı, yukarıda), Playwright `kaydir` (yeni) + `otomatik`, `klavye`, `program`, `bildirim`, `tasima` (`lockf -k -t 1800 ~/.mozaik-agir.lock`).
 **Açık:** klavyeyle taşımada bildirimin düğmesine yalnız klavyeyle ulaşmak (Tab taşımayı bırakır, düğme sayfanın sonunda) denenmedi;
