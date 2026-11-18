@@ -6170,6 +6170,17 @@ table.print td .p-bottom {
   font-size: var(--fs-p-sm);
 }
 
+/* A teacher's question-solving hour (B8): not a lesson, so not bold, italic,
+   on the heading grey; reads apart in black and white too. */
+table.print td.p-study {
+  background: var(--print-head-bg);
+}
+
+table.print td.p-study .p-top {
+  font-weight: 400;
+  font-style: italic;
+}
+
 /* Start-end time under the lesson number in the printed hour column. */
 
 /* Who the codes are, on a class sheet. The LAST child of `.print-page`, so

@@ -204,10 +204,12 @@ export function sheetPdf({ sheet, head, paint, left, right }: PdfPage): string {
       let x = M + day;
       for (const cell of d.cells) {
         const w = cell.span * col;
-        box(x, ry, w, rowH, paint !== null && cell.color !== null ? rgb(paint(cell.color)) : null);
+        // A question-solving hour (B8): light grey and not bold, the same in black and white.
+        const fill = cell.study ? '0.933 0.933 0.933' : null;
+        box(x, ry, w, rowH, paint !== null && cell.color !== null ? rgb(paint(cell.color)) : fill);
         if (cell.top !== null) {
           const two = cell.bottom !== null && cell.bottom !== '';
-          text(cell.top, x + w / 2, ry + rowH / 2 + (two ? 1 : -4), 12, true, 0.5, w - 4);
+          text(cell.top, x + w / 2, ry + rowH / 2 + (two ? 1 : -4), 12, !cell.study, 0.5, w - 4);
           if (two) text(cell.bottom!, x + w / 2, ry + rowH / 2 - 11, 9, false, 0.5, w - 4);
         }
         if (cell.breakAfter)

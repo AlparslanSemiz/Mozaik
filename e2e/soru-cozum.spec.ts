@@ -4,7 +4,7 @@
 // still there with no lesson on it, in no class's grid.
 
 import { expect, test } from './kapan';
-import { openWithSample, savedState, settledText } from './helpers';
+import { openPrintClasses, openWithSample, savedState, settledText } from './helpers';
 import type { State } from '../src/leaf/model/types';
 
 test.describe('Soru çözüm saatleri', () => {
@@ -77,6 +77,29 @@ test.describe('Soru çözüm saatleri', () => {
     await expect(page.locator('.toast').last()).toContainText('Soru çözüm saati kaldırıldı');
     await page.locator('.toast').last().getByRole('button', { name: 'Geri al' }).click();
     await expect(at).toHaveClass(/study/);
+  });
+
+  test('öğretmen kâğıdında görünüyor, sınıf kâğıdında görünmüyor (B8, B9)', async ({ page }) => {
+    test.setTimeout(90_000);
+    await openWithSample(page);
+    await page.getByRole('button', { name: 'Kalanı diz', exact: true }).click();
+    await expect(page.locator('.reason-bar.ok, .reason-bar.bad')).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Tamam', exact: true }).click();
+    await page.locator('table.grid td[data-slot="free"]').first().click();
+    await page.getByRole('menuitem', { name: 'Soru çözüm saati' }).click();
+    await expect(page.locator('table.grid td.study')).toHaveCount(1);
+
+    await openPrintClasses(page);
+    await page.getByRole('button', { name: 'İkisi de', exact: true }).click();
+    const study = page.locator('.print-area td.p-study');
+    await expect(study).toHaveCount(1);
+    await expect(study).toHaveText('Soru çözüm');
+    const classPages = page.locator('.print-page', { hasText: 'sınıfı' });
+    await expect(classPages.first()).toBeVisible();
+    await expect(classPages.filter({ hasText: 'Soru çözüm' })).toHaveCount(0);
+    await expect(
+      page.locator('.print-page', { has: page.locator('td.p-study') }),
+    ).not.toContainText('sınıfı');
   });
 
   test('dersi olan saate tık menü açmıyor, boş hücreye sağ tık da', async ({ page }) => {

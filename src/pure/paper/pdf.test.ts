@@ -17,6 +17,7 @@ import {
 import { translate } from '../../leaf/i18n/i18n';
 import { paletteColor, type State } from '../../leaf/model';
 import { makeWorld } from '../worlds';
+import { replaceActiveGrid } from '../grid';
 
 const t = (key: string, vars?: Record<string, string | number>) => translate('tr', key, vars);
 const ALL: SheetOptions = { clock: true, school: true, credits: true, cellBottom: true };
@@ -43,7 +44,7 @@ function pdfOf(state: State, kind: 'class' | 'teacher', paint: boolean): string 
   const sheet =
     kind === 'class'
       ? classSheet(state, ix, spans, state.classes[0]!, ALL, t)
-      : teacherSheet(state, ix, spans, state.teachers[0]!, ALL);
+      : teacherSheet(state, ix, spans, state.teachers[0]!, ALL, t);
   return sheetPdf({
     sheet,
     head: sheetHead(state, ALL),
@@ -97,6 +98,21 @@ describe('sheetPdf', () => {
       [...pdf.matchAll(/([\d.]+ [\d.]+ [\d.]+) rg/g)].filter((m) => m[1] !== '0.933 0.933 0.933');
     expect(fills(pdfOf(world(), 'class', true)).length).toBeGreaterThan(0);
     expect(fills(pdfOf(world(), 'class', false))).toHaveLength(0);
+  });
+});
+
+describe('sheetPdf, soru çözüm saati (B8, B9)', () => {
+  it('öğretmen PDF’inde gri zeminde ve kalın değil; sınıf PDF’inde yok', () => {
+    const d = replaceActiveGrid(world(), { study: { 'oMC|0|3': 1 } });
+    const teacher = pdfOf(d, 'teacher', true);
+    // "Soru çözüm" in the regular face (/R), not the lessons' bold.
+    expect(teacher).toMatch(/BT\/R [\d.]+ Tf [\d.]+ [\d.]+ Td\(Soru \\347\\366z\\374m\)Tj ET/);
+    // The 4th hour's cell: the heading grey, even on a coloured sheet.
+    expect(teacher.match(/0\.933 0\.933 0\.933 rg/g)!.length).toBe(
+      pdfOf(world(), 'teacher', true).match(/0\.933 0\.933 0\.933 rg/g)!.length + 1,
+    );
+    expect(pdfOf(d, 'class', true)).not.toContain('Soru');
+    expect(pdfOf(d, 'class', true)).toBe(pdfOf(world(), 'class', true));
   });
 });
 

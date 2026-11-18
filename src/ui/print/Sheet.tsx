@@ -81,7 +81,7 @@ export default function Sheet({ sheet, head, colored }: Props) {
                 <td
                   key={i}
                   colSpan={cell.span > 1 ? cell.span : undefined}
-                  className={cell.breakAfter ? 'p-break' : ''}
+                  className={`${cell.breakAfter ? 'p-break' : ''}${cell.study ? ' p-study' : ''}`.trim()}
                   style={
                     colored && cell.color !== null
                       ? { background: paletteColor(cell.color) }
