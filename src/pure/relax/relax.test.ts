@@ -620,3 +620,61 @@ describe('öneri — karma: dersi başka öğretmene verip saat açmak', () => {
     }
   });
 });
+
+describe('öneri — soru çözüm saatleri (v20)', () => {
+  // Denetim 2026-11-19: the search read question-solving hours as free, laid
+  // lessons on them, and verifySuggestion turned every week down: no suggestion.
+  it('soru çözümü yüzünden takılan haftaya öneri var; hiçbiri soru çözüm saatine ders koymuyor ya da onu açmıyor', () => {
+    let d = makeWorld({
+      days: 2,
+      hours: 4,
+      teachers: [{ id: 'tA', short: 'A' }],
+      classes: [{ id: 'c1', name: '1', roomId: null }],
+      lessons: [{ id: 'l1', classId: 'c1', teacherId: 'tA', weeklyHours: 6 }],
+    });
+    const study = { 'tA|0|0': 1, 'tA|0|1': 1, 'tA|1|0': 1, 'tA|1|1': 1 } as const;
+    d = replaceActiveGrid(d, { study });
+    const stuck = solve(d, { keepPlaced: false });
+    expect(stuck.phase).not.toBe('solved');
+    const res = suggest(d, activePlacements(stuck.state), { keepPlaced: false });
+    expect(res.suggestions.length).toBeGreaterThan(0);
+    expect(
+      res.suggestions.some((s) =>
+        s.changes.some((c) => c.kind === 'weeklyHours' && c.lessonId === 'l1' && c.hours === 4),
+      ),
+    ).toBe(true);
+    for (const s of res.suggestions) {
+      expect(verifySuggestion(d, s, { keepPlaced: false })).toEqual([]);
+      for (const c of s.changes)
+        if (c.kind === 'teacherHour')
+          expect(Object.keys(study)).not.toContain(`${c.teacherId}|${c.day}|${c.hour}`);
+      for (const key of Object.keys(s.placements)) {
+        const p = parseKey(key)!;
+        expect(Object.keys(study)).not.toContain(`tA|${p.day}|${p.hour}`);
+      }
+      const after = applySuggestion(d, s);
+      expect(after.unavailable).toEqual(d.unavailable);
+      expect(after.programs[0]!.study).toEqual(study);
+    }
+  });
+
+  it('verifySuggestion soru çözüm saatini açan bir değişikliği reddediyor', () => {
+    let d = makeWorld({
+      days: 1,
+      hours: 2,
+      teachers: [{ id: 'tA', short: 'A' }],
+      classes: [{ id: 'c1', name: '1', roomId: null }],
+      lessons: [{ id: 'l1', classId: 'c1', teacherId: 'tA', weeklyHours: 1 }],
+    });
+    d = replaceActiveGrid(d, { study: { 'tA|0|0': 1 } });
+    const s = {
+      family: 'teacherHours',
+      changes: [{ kind: 'teacherHour', teacherId: 'tA', day: 0, hour: 0 }],
+      accepted: [],
+      placements: { 'c1|0|1': 'l1' },
+    } as unknown as Suggestion;
+    expect(verifySuggestion(d, s, { keepPlaced: false }).join('\n')).toContain(
+      'soru çözüm saati açıldı: tA|0|0',
+    );
+  });
+});
