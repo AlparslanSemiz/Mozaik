@@ -24,6 +24,7 @@ release is incomplete, the entry says so.
 ### Added
 
 - Question-solving hours: in a teacher's row, click an empty hour and choose "Soru çözüm saati" (it shows as "SÇ" in its own colour); click it again and choose "Kaldır" to take it away, and "Geri al" undoes either. No lesson can be dropped on one, "Kalanı diz" lays the rest out around it, and it never shows in a class's timetable or on a class's printed sheet. A teacher's printed sheet, PDF and e-mail show it as "Soru çözüm", in italics on light grey. The same click menu also offers "Her gün bu saat": the teacher's same hour on every day it can go, skipping days with a lesson or a closed hour then; one "Geri al" takes them all back. Schema v20.
+- A drop refused because the teacher is in another class at that hour now offers a way out when there is one: the notice asks whether that class's lesson should move to a named free hour, and "Kaydır ve koy" moves it and puts yours down, both pinned, as one step that "Geri al" undoes. Nothing is offered when the lesson in the way is pinned, or when the hour is a question-solving or closed hour.
 - About: a line with the author's name, legal notice (Impressum) and privacy (Datenschutz) links, in all five languages.
 - Website: page title, description, link previews (Open Graph) and search-engine files.
 

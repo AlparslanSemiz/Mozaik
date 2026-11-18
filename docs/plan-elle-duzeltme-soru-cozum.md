@@ -1,6 +1,6 @@
 # Plan · Elle düzeltme ve soru çözüm saatleri
 
-Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
+Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; A3 yapıldı (`elle/oneri`, 2026-11-19); açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
 Bu dosya işin niçinini ve önerilen yolu tutar; uygulamaya geçerken maddeler [TODO.md](TODO.md)'ye
 numaralı olarak taşınır, verilen kararlar [DECISIONS.md](DECISIONS.md)'ye yazılır.
 
@@ -65,6 +65,13 @@ yer değiştirenleri adlarıyla söyler), tek `Yeniden yap` her basışta yeni b
 taşı, Kalanı diz, taşınan yerinde (`e2e/otomatik.spec.ts`). Bedeli: sabit kart sürüklenmez,
 ikinci elle taşıma önce raptiyeye basmayı ister.
 
+**Yapıldı: A3** (`elle/oneri`, 2026-11-19): ret sebebi öğretmenin başka bir sınıftaki TEK bloğuysa
+(`teacherBusy`), o blok için öğretmeni ve sınıfı boş, hiçbir kuralı (Uyar düzeyi dahil) çiğnemeyen ilk saat aranır:
+önce aynı gün, sonra gün sırası (`pure/constraints/nudge.ts`, `findNudge`; `relax` kullanılmadı). Bildirim ret cümlesine
+"9A sınıfındaki Matematik dersi Perşembe 3. saate kaydırılsın mı?" ekler, düğmesi `Kaydır ve koy`; iki hamle
+tek geri al adımı, iki blok da sabitlenir (A1). Engel sabitli, soru çözümü ya da kapalı saatse, ya da yer yoksa
+bildirim yalnız sebebi söyler. Fare ve klavye (Enter) aynı ret yolundan geçer.
+
 ---
 
 ## B · Soru çözüm saatleri
@@ -75,7 +82,7 @@ okur ve sonuç kapalı saat taşımaz), B2/B3 (sınıfı meşgul etmez, hiçbir 
 "Giriş yolu"yla: boş saate tık, tek maddelik menü `Soru çözüm saati`, konanda `Kaldır`, tek geri al
 adımı), B7 (yalnız öğretmen görünümü, sınıf görünümü çizmez) ve B9 (sınıf kâğıdında "Soru çözüm"
 geçmediğini sabitleyen test). Gün ya da saat kalkınca anahtarlar `placements` gibi sayılıp sorulur ve
-silinir. Yapılmayan: B6, A3, A4, A5.
+silinir. Yapılmayan: B6, A3, A4, A5 (A3 sonra yapıldı, yukarıda).
 
 **Yapıldı: B8, B10** (`soru-cozum/ciktilar`, 2026-11-19): öğretmen kâğıdı (Yazdır, kişinin sayfasından
 Yazdır, PDF, WhatsApp'a giden PDF, e-posta metni) dersi olmayan saatte `Soru çözüm` basar; italik, başlık grisi
