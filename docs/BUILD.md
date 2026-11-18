@@ -241,7 +241,10 @@ olarak taşıyor ve bu iki derlemede de geçerli. İkinci bir bağlantı `<head>
 sırasında kazanır ve sekmeye ayrıntılı işareti getirirdi.
 
 Kök `index.html` Vite'ın şablonudur, program değildir. Çift tıklanırsa ne
-olacağını kendi içinde yazıyor (tuzak 72).
+olacağını kendi içinde yazıyor (tuzak 72). O uyarı betiği (`data-yalniz-kaynak`) ve
+şablonun HTML yorumları derlemede çıkarılır (`scripts/kaynak-ayikla.mjs`, iki
+yapılandırmada da): uyarı derlenmiş dosyada zaten çalışamıyordu, yorumlar depoyu
+okuyan için. Birlikte brotli'de ~1 kB.
 
 #### Temanın ilk boyamadan önce kurulması
 
