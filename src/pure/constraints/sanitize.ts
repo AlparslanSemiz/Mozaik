@@ -17,6 +17,9 @@ import { blankProgram } from '../grid';
 
 // ------------------------------------------------------------ sanitize
 
+/** A question-solving hour's key: `teacher|day|hour`, the day and hour in digits. */
+const STUDY_KEY = /^[^|]+\|\d+\|\d+$/;
+
 /**
  * Deletes overflowing and orphan records. Called on EVERY load and EVERY
  * settings change — deletion logic is not scattered across components.
@@ -145,12 +148,14 @@ export function sanitize(d: State): State {
 
     // Question-solving hours (schema v20) name a teacher, a day and an hour:
     // one whose teacher was deleted, or whose day or hour is gone, goes with
-    // them (pitfalls 4 and 5).
+    // them (pitfalls 4 and 5). The key is read strictly, digits only, since
+    // Number('') is 0 and Number(' 1') is 1; and the value is 1 or nothing.
     const study: Record<string, 1> = {};
     for (const key in program.study) {
-      const parts = parseKey(key);
+      const parts = STUDY_KEY.test(key) ? parseKey(key) : null;
       if (
         parts === null ||
+        (program.study as Record<string, unknown>)[key] !== 1 ||
         !teacherIds.has(parts.id) ||
         !Number.isInteger(parts.day) ||
         parts.day < 0 ||

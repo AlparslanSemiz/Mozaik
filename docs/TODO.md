@@ -1857,6 +1857,10 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       sözlüğünde geçtiği için "kullanılıyor" sayılabilir ve ölü anahtar yeşil kalır. Okundu,
       bir mutasyonla ölçülmedi. 2026-10-24'teki test taşıması globun kökünü `src/`'de tuttu ve
       süzgece dokunmadı, yani durum taşımadan önceki gibi. Düzeltme ayrı bir dalın işi.
+- [ ] **RK18 `sanitize` placements anahtarını gevşek okuyor (denetim 2026-11-19).** `parseKey`
+      ile `Number()` boş ya da boşluklu parçayı sayı sayıyor (`c1||0` gün 0, `c1| 1|1` gün 1).
+      Soru çözüm saatleri `soru-cozum/cekirdek`'te sıkı okumaya geçti (`STUDY_KEY`, değer yalnız
+      `1`); placements o daldan önce de böyleydi, dokunulmadı. Düzeltme ayrı bir dalın işi.
 
 **Yapılandırma ve depo düzeni (2026-10-24, `refactor/moduller`).**
 

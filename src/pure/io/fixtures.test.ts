@@ -571,6 +571,25 @@ describe('şema örnekleri — soru çözüm saatleri (v20)', () => {
     expect(activeProgram(state!).study).toEqual({ 'tAV|0|5': 1 });
   });
 
+  it('boş ya da boşluklu parçalı anahtar ve 1 olmayan değer düşüyor', () => {
+    // Denetim 2026-11-19: Number('') is 0 and Number(' 1') is 1, so these were kept.
+    const state = edited<{ programs: Array<{ study: Record<string, unknown> }> }>(
+      SCHEMA_VERSION,
+      (raw) => {
+        raw.programs[0]!.study = {
+          'tAV|0|5': 1,
+          'tAV||0': 1,
+          'tAV| 1|1': 1,
+          'tAV|1|2': 0,
+          'tAV|1|3': null,
+          'tAV|1|4': 'x',
+        };
+      },
+    );
+    expect(state).not.toBeNull();
+    expect(activeProgram(state!).study).toEqual({ 'tAV|0|5': 1 });
+  });
+
   it('metin olmayan alan boş sözlük sayılıyor', () => {
     const state = edited<{ programs: Array<{ study: unknown }> }>(SCHEMA_VERSION, (raw) => {
       raw.programs[0]!.study = 'bozuk';
