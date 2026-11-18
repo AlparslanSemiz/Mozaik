@@ -155,6 +155,10 @@ hash'inin yedi karakteri brotli'yi tek başına ±150 B oynatıyordu, ve aynı k
 eşiği geçiyor ya da geçmiyordu. Artık sayı yalnız kodla değişir, iki commit'te aynı kod aynı
 sayıyı verir. Teslim edilen `dist/index.html` hash'i ve tarihi taşımaya devam eder; CI'ın Boyut
 adımı da yerel komut da aynı yolu kullanır, ayrı bir derleme yaklaşık bir saniye sürer.
+Aynı gün iki derleme eklentisi brotli hâlini 2 kB indirdi: `scripts/kaynak-ayikla.mjs`
+(şablonun yorumları ve kaynak uyarısı, aşağıda) ve `scripts/ikon-anahtar.mjs` (lucide-react'in
+simge yollarındaki rastgele React anahtarları, 164 tane, ~0,8 kB; DOM'a yazılmıyorlar). İkisi de
+yalnız derlemede ve iki yapılandırmada da koşar.
 
 `sinir` `kontrol`'ün parçası, çünkü sıfır bulguyla başlıyor ve saniyenin biraz
 üstünde koşuyor. Ölçtüğü şey çalışma zamanı grafiği: `import type` derlemede
