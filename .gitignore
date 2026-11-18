@@ -1,5 +1,7 @@
 node_modules
 dist/
+# npm run boyut'un sabit sürümlü derlemesi (scripts/boyut.mjs)
+dist-olcum/
 dist-site/
 dist-kurulum/
 *.local

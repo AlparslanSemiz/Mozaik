@@ -40,9 +40,10 @@
       Derlenmiş dosyada bu betik hiçbir şey YAPAMAZ ve bu bir umut değil,
       bir ölçüm: vite-plugin-singlefile `src`'yi kaldırıp kodu gömüyor,
       yani `script[type="module"][src]` orada null döner. İkisi de
-      e2e/temel.spec.ts'te ölçülüyor (bölüm 77).
+      e2e/temel.spec.ts'te ölçülüyor (bölüm 77). Derlemede bu betik de bu
+      yorumlar da çıkarılıyor (scripts/kaynak-ayikla.mjs).
     -->
-    <script>
+    <script data-yalniz-kaynak>
       if (location.protocol === 'file:' && document.querySelector('script[type="module"][src]')) {
         document.getElementById('root').innerHTML =
           '<div style="max-width:42rem;margin:10vh auto;padding:0 1.5rem;color:#1a1c22;font:16px/1.6 system-ui,Segoe UI,sans-serif">' +

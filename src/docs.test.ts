@@ -308,9 +308,10 @@ const BARE_EXT = /\.(ts|tsx|js|mjs|cjs|json|md|css|rs|toml|yml|yaml|ps1|cmd|txt|
     the Linux binary cargo writes and the copy the script puts beside it.
     `src-tauri/gen` (Tauri's schemas) joined with `dal-temizle`'s cache list.
     `src-tauri/ortools` is the OR-Tools libraries the release (and
-    `scripts/ortools-mac.sh`) download before `tauri build`. */
+    `scripts/ortools-mac.sh`) download before `tauri build`. `dist-olcum` is
+    the fixed-version build `npm run boyut` measures (scripts/boyut.mjs). */
 const GENERATED_DIR =
-  /^(dist|dist-site|dist-kurulum|dist-exe|src-tauri\/target|src-tauri\/gen|src-tauri\/ortools|test-results|playwright-report|node_modules|scratch)\//;
+  /^(dist|dist-olcum|dist-site|dist-kurulum|dist-exe|src-tauri\/target|src-tauri\/gen|src-tauri\/ortools|test-results|playwright-report|node_modules|scratch)\//;
 
 /**
  * Produced by the release workflow rather than held in the repository. The
