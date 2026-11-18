@@ -83,7 +83,13 @@ export function findNudge(d: State, r: NudgeRequest): Nudge | null {
 export function applyNudge(d: State, r: NudgeRequest, n: Nudge): State {
   const c = cleared(d, r);
   const b = n.block;
-  if (c === null || c.block.lessonId !== b.lessonId || c.block.hour !== b.hour) return d;
+  if (
+    c === null ||
+    c.block.lessonId !== b.lessonId ||
+    c.block.hour !== b.hour ||
+    c.block.size !== b.size
+  )
+    return d;
   if (check(c.state, buildIndex(c.state), b.lessonId, n.day, n.hour, b.size).blocked !== null)
     return d;
   const classId = d.lessons.find((x) => x.id === r.lessonId)!.classId;

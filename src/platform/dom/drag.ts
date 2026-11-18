@@ -70,7 +70,7 @@ export interface KeyMove {
   intro: string;
   /** Enter on a refused cell: the reason, said again, with the drag and the cell (A3). */
   onRefuse: (why: string, data?: DragData, day?: number, hour?: number) => void;
-  /** Ended without a drop: Esc, Tab, a click or another key. `byTab`: focus is already leaving. */
+  /** Ended without a drop: Esc, Tab, a click (not on a notice's button) or another key. `byTab`: focus is already leaving. */
   onCancel: (byTab: boolean) => void;
   /** Let go on a droppable cell, after `drop()` has run. */
   onDrop: (day: number, hour: number) => void;
@@ -826,10 +826,10 @@ export function useDrag(
       e.preventDefault();
       e.stopPropagation();
     };
-    // A press on a notice (A3's "Kaydır ve koy") ends the move quietly: a
-    // "vazgeçildi" notice would push the button out from under the pointer.
+    // A press on a notice's button (A3's "Kaydır ve koy") ends the move quietly:
+    // a "vazgeçildi" notice would push the button out from under the pointer.
     const onPointer = (e: PointerEvent) =>
-      (e.target as Element | null)?.closest?.('.toast') ? finish() : end();
+      (e.target as Element | null)?.closest?.('.toast-action') ? finish() : end();
 
     window.addEventListener('keydown', onKeys, { capture: true });
     window.addEventListener('pointerdown', onPointer, { capture: true });

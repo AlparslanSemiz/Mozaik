@@ -64,7 +64,7 @@ olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklard
 `warning` boş veren ilk saat aranır, önce aynı gün, sonra gün sırası. `relax` kullanılmadı (iki hamle için fazla). Sabitli engel,
 soru çözümü, kapalı saat (ret kodu `teacherBusy` değil) ya da yer yoksa öneri yok. `applyNudge` her şeyi verilen durumda yeniden
 doğrular, iki bloğu `pinCells` ile sabitler; tek `change`, yani tek geri al adımı. `drag.ts`'te `onRefuse` artık sürüklemeyi ve hücreyi
-de veriyor (fare ve klavye); bildirime basmak klavyeyle taşımayı `finish()` ile sessizce bitirir, çünkü "Taşımadan vazgeçildi."
+de veriyor (fare ve klavye); bildirimin düğmesine (`.toast-action`) basmak klavyeyle taşımayı `finish()` ile sessizce bitirir, çünkü "Taşımadan vazgeçildi."
 bildirimi düğmeyi imlecin altından kaydırıp tıklamayı yutuyordu (tıklama testinde görüldü). Bildirim: ret cümlesi + "{sinif} sınıfındaki
 {ders} dersi {gun} {saat}. saate kaydırılsın mı?", düğme `Kaydır ve koy` (`apart`, `expected` = o anki durum: arada bir şey değişirse
 düğme kalkar); sonra var olan "{ders} yerleşti ve sabitlendi." + `Geri al`. Dört sözlüğe iki cümle.
