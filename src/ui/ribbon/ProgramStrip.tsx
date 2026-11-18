@@ -17,7 +17,7 @@ import type { ProgramColorMode, View } from '../../platform/prefs';
 import { activeProgram, keepPinnedOnly, removeProgram } from '../../pure/grid';
 import { sanitize, togglePinAll } from '../../pure/constraints';
 import { describeStrip, movedNotice } from '../../pure/program';
-import { classIcon, teacherIcon } from '../program';
+import { classIcon, markAll, teacherIcon } from '../program';
 import { DateChip } from '../dated';
 import { MoreItem, MoreMenu, MoreRadio, MoreSep, MoreSub } from '../common';
 import { Group, ICON, Sep, Spacer, type StripContext } from './parts';
@@ -191,7 +191,8 @@ export function programStrip({
   strip,
   status,
 }: StripContext): React.ReactElement {
-  const { pending, placed, pinnedHours, gridEmpty, allPinned } = strip ?? describeStrip(state);
+  const { pending, placed, pinnedHours, pinnedBlocks, gridEmpty, allPinned } =
+    strip ?? describeStrip(state);
   const currentProgram = activeProgram(state);
   /** What "Yeniden yap" says when it lands. */
   const relaidNotice = (next: State) => {
@@ -338,6 +339,21 @@ export function programStrip({
           week's changes once there are any. Not a part of the base week. */}
       <Sep />
       <DateChip state={state} change={change} />
+      {/* A4: what the hand has fixed, counted; a press lights those cells for
+          a moment ([data-reveal], which reduced motion holds still). */}
+      {pinnedBlocks > 0 && (
+        <button
+          className="btn"
+          onClick={() =>
+            markAll(
+              [...document.querySelectorAll('table.grid .card.pinned')].map((c) => c.closest('td')),
+            )
+          }
+        >
+          <Pin {...ICON} />
+          {t('{n} sabit ders', { n: pinnedBlocks })}
+        </button>
+      )}
 
       <Spacer />
 

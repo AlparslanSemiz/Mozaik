@@ -271,6 +271,7 @@ describe('şeridin sayıları', () => {
       pending: 5,
       placed: 0,
       pinnedHours: 0,
+      pinnedBlocks: 0,
       gridEmpty: true,
       allPinned: false,
     });
@@ -294,6 +295,8 @@ describe('şeridin sayıları', () => {
       2,
       true,
     ]);
+    // A4: the two-hour block is one "sabit ders", not two.
+    expect([loose.pinnedBlocks, pinned.pinnedBlocks]).toEqual([0, 1]);
   });
 });
 

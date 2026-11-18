@@ -1250,6 +1250,7 @@ const EN: Sozluk = {
   İşlemler: "Actions",
   "Bütün dersleri sabitle": "Pin all lessons",
   "Bütün sabitlemeleri kaldır": "Unpin everything",
+  "{n} sabit ders": "{n} pinned {n:lesson|lessons}",
   "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş": "The lesson for {sinif} on {gun}, period {saat}, is pinned",
   "{ust} {alt}: buraya sabitle": "{ust} {alt}: pin here",
   "{ust} {alt}: sabitlemeyi kaldır": "{ust} {alt}: unpin",

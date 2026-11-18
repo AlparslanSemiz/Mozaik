@@ -41,12 +41,23 @@ let unmark = 0;
  * next render of the row; an attribute it never set is left alone.
  */
 function mark(el: HTMLElement) {
-  // One mark at a time: a second "Göster" within the 2.4 s moves it.
-  for (const old of document.querySelectorAll('[data-reveal]')) old.removeAttribute('data-reveal');
   el.scrollIntoView({ block: 'center', inline: 'center' });
-  el.setAttribute('data-reveal', '');
+  markAll([el]);
+}
+
+/**
+ * One mark at a time: a second "Göster" within the 2.4 s moves it. Several
+ * cells are one mark too: the strip's "N sabit ders" (A4) lights every pinned
+ * card's cell where it stands, without scrolling.
+ */
+export function markAll(els: Iterable<Element | null>) {
+  for (const old of document.querySelectorAll('[data-reveal]')) old.removeAttribute('data-reveal');
+  const marked = [...els].filter((el) => el !== null);
+  for (const el of marked) el.setAttribute('data-reveal', '');
   window.clearTimeout(unmark);
-  unmark = window.setTimeout(() => el.removeAttribute('data-reveal'), MARK_MS);
+  unmark = window.setTimeout(() => {
+    for (const el of marked) el.removeAttribute('data-reveal');
+  }, MARK_MS);
 }
 
 /**

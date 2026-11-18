@@ -665,6 +665,12 @@ export interface StripCounts {
   /** Placed hours that are NOT pinned: what "Yeniden yap" and "Programı boşalt" take away. */
   placed: number;
   pinnedHours: number;
+  /**
+   * Placed blocks with a pin on them (A4, "N sabit ders"). A hand placement
+   * pins itself (A1), but so does "Bütün dersleri sabitle", and `pinned` keeps
+   * no difference: the strip says "sabit", not "elle".
+   */
+  pinnedBlocks: number;
   /** The active grid holds no placement at all. */
   gridEmpty: boolean;
   /** Every placed cell is pinned, so the pin item offers to unpin them all. */
@@ -712,10 +718,22 @@ export function describeStrip(state: State): StripCounts {
   const placed = Object.keys(placements).length - pinnedHours;
   const pinCells = allPinCells(state);
   const allPinned = pinCells.length > 0 && pinCells.every((key) => pinned[key] !== undefined);
+  let pinnedBlocks = 0;
+  for (const lesson of state.lessons) {
+    for (const b of placedBlocks(state, lesson)) {
+      for (let i = 0; i < b.size; i++) {
+        if (pinned[placementKey(lesson.classId, b.day, b.hour + i)] !== undefined) {
+          pinnedBlocks++;
+          break;
+        }
+      }
+    }
+  }
   return {
     pending,
     placed,
     pinnedHours,
+    pinnedBlocks,
     gridEmpty: Object.keys(placements).length === 0,
     allPinned,
   };
