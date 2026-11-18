@@ -94,7 +94,8 @@ test.describe('Soru çözüm saatleri', () => {
     await page.getByRole('button', { name: 'İkisi de', exact: true }).click();
     const study = page.locator('.print-area td.p-study');
     await expect(study).toHaveCount(1);
-    await expect(study).toHaveText('Soru çözüm');
+    // The word; `.p-short` (SÇ) is the four-to-a-sheet form, hidden here.
+    await expect(study.locator('.p-top').first()).toHaveText('Soru çözümü');
     const classPages = page.locator('.print-page', { hasText: 'sınıfı' });
     await expect(classPages.first()).toBeVisible();
     await expect(classPages.filter({ hasText: 'Soru çözüm' })).toHaveCount(0);
