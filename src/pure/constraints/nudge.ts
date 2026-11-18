@@ -97,13 +97,21 @@ export function applyNudge(d: State, r: NudgeRequest, n: Nudge): State {
   return pinCells(place(next, b.lessonId, n.day, n.hour, b.size), b.classId, n.day, n.hour, b.size);
 }
 
-/** "9A sınıfındaki Matematik dersi Perşembe 3. saate kaydırılsın mı?" */
-export function nudgeText(d: State, n: Nudge): string {
+/**
+ * "9A sınıfındaki Matematik dersi Perşembe 3. saate kaydırılsın mı?", or, with
+ * the lesson `placed`, what was done: "… yerleşti ve sabitlendi; 9A Matematik
+ * Perşembe 3. saate kaydı."
+ */
+export function nudgeText(d: State, n: Nudge, placed?: string): string {
   const lesson = d.lessons.find((x) => x.id === n.block.lessonId)!;
-  return t('{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?', {
+  const say = {
     sinif: d.classes.find((x) => x.id === n.block.classId)?.name ?? '?',
     ders: subjectLabel(lessonSubject(d, lesson)),
     gun: dayLabel(d.settings.days[n.day]?.name ?? ''),
     saat: d.settings.hours[n.hour] ?? n.hour + 1,
-  });
+    konan: placed ?? '',
+  };
+  return placed === undefined
+    ? t('{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?', say)
+    : t('{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.', say);
 }

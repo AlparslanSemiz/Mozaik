@@ -1832,6 +1832,7 @@ const DE: Sozluk = {
   "Soru çözüm saati {n} güne eklendi.": "Übungsstunde an {n} {n:Tag|Tagen} hinzugefügt.",
   "Atlanan: {gunler}.": "Übersprungen: {gunler}.",
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Die Stunde {ders} der Klasse {sinif} auf {gun}, {saat}. Stunde verschieben?",
+  "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} eingeplant und angeheftet; {sinif} {ders} auf {gun}, {saat}. Stunde verschoben.",
   "Kaydır ve koy": "Verschieben und einsetzen",
 };
 

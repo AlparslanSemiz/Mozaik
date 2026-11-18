@@ -1818,6 +1818,7 @@ const EN: Sozluk = {
   "Soru çözüm saati {n} güne eklendi.": "Q&A hour added on {n} {n:day|days}.",
   "Atlanan: {gunler}.": "Skipped: {gunler}.",
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Move the {ders} lesson of class {sinif} to {gun} hour {saat}?",
+  "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} placed and pinned; {sinif} {ders} moved to {gun} hour {saat}.",
   "Kaydır ve koy": "Move and place",
 };
 

@@ -233,7 +233,7 @@ function Program({
   // A3: when one other block of the teacher's is all that stands in the way and
   // it can move somewhere free, the notice offers both moves as one step.
   const refused = useCallback(
-    (why: string, data?: DragData, day = 0, hour = 0) => {
+    (why: string, data?: DragData, day = 0, hour = 0, settle?: () => void) => {
       const request = data && { ...data, size: data.blockSize, day, hour };
       const nudge = request && findNudge(state, request);
       if (!nudge) return notify(why, 'warn');
@@ -242,15 +242,13 @@ function Program({
         const next = applyNudge(state, request, nudge);
         if (next === state) return;
         change((d) => (d === state ? next : applyNudge(d, request, nudge)));
-        notify(
-          t('{ders} yerleşti ve sabitlendi.', { ders: lessonName(ix, request.lessonId) }),
-          'info',
-          {
-            label: t('Geri al'),
-            run: () => undoIf(next),
-            expected: next,
-          },
-        );
+        // The refusal is answered: its red reason leaves the bar now.
+        settle?.();
+        notify(nudgeText(state, nudge, lessonName(ix, request.lessonId)), 'info', {
+          label: t('Geri al'),
+          run: () => undoIf(next),
+          expected: next,
+        });
       };
       notify(`${why}. ${nudgeText(state, nudge)}`, 'warn', {
         label: t('Kaydır ve koy'),

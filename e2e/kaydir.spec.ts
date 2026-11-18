@@ -42,9 +42,14 @@ test('reddedilen bırakma Kaydır ve koy önerir, tek Geri al ikisini de geri al
   await expect(toast).toContainText(
     '511 sınıfındaki Matematik dersi Salı 2. saate kaydırılsın mı?',
   );
+  await expect(page.locator('.reason-bar')).toHaveClass(/bad/);
   await toast.getByRole('button', { name: 'Kaydır ve koy' }).click();
 
-  await expect(page.locator('.toast').last()).toContainText('yerleşti ve sabitlendi');
+  await expect(page.locator('.toast').last()).toContainText(
+    'yerleşti ve sabitlendi; 511 Matematik Salı 2. saate kaydı.',
+  );
+  // The refusal is answered: its red reason leaves at once, not after REFUSAL_STAYS (5,5 s).
+  await expect(page.locator('.reason-bar')).not.toHaveClass(/bad/, { timeout: 1000 });
   const after = await savedState(page, before);
   expect(grid(after).placements).toEqual({ 'c510|0|0': 'l1', 'c511|0|1': 'l2' });
   expect(grid(after).pinned).toEqual({ 'c510|0|0': 1, 'c511|0|1': 1 });

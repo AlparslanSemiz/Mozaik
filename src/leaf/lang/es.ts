@@ -1831,6 +1831,7 @@ const ES: Sozluk = {
   "Soru çözüm saati {n} güne eklendi.": "Hora de práctica añadida en {n} {n:día|días}.",
   "Atlanan: {gunler}.": "Omitidos: {gunler}.",
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "¿Mover la clase de {ders} del grupo {sinif} al {gun}, hora {saat}?",
+  "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} colocada y fijada; {sinif} {ders} movida al {gun}, hora {saat}.",
   "Kaydır ve koy": "Mover y colocar",
 };
 
