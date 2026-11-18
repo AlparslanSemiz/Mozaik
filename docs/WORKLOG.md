@@ -95,6 +95,12 @@ tık → Soru çözüm saati → bir dersi havuza at → Kalanı diz → soru ç
 (yeni yol fareye ve dokunmaya bağlı, klavye için denenmedi). `feasibility` raporu (`Programın durumu`'ndaki kapasite sayıları) soru
 çözümünü öğretmenin açık saati sayıyor; yalnız bilgi, çözücüyü etkilemiyor. İkame ("Bugün kim yok?") soru çözümündeki öğretmeni boş sayıyor.
 
+**Denetim düzeltmeleri.** (1) Öneri araması (`relax`) soru çözüm saatini görmüyordu: soru çözümü yüzünden takılan haftada her hafta
+`verifySuggestion`'da reddediliyor, liste boş kalıyordu. Arama artık `withStudyClosed` kopyasında koşuyor ve her soru çözüm saati "Olmaz"
+denmiş bir öğretmen saati sayılıyor (hiçbir yol onu açmayı önermiyor); `verifySuggestion` açan değişikliği ayrıca reddediyor; yukarıdaki karar (1) bu yüzden değişti.
+(2) `sanitize` soru çözüm anahtarını sıkı okuyor (`teacher|rakam|rakam`, değer yalnız `1`); placements'taki aynı gevşeklik TODO §8k RK18'de.
+Brotli 311 852 B (pay 510 → 148 B), ham 1 205 960 B.
+
 ## 2026-11-18 · Site denetimi düzeltmeleri (PR #94)
 
 Dört sitelik denetimin Mozaik kısmı. Dar ekran: 375 px'te `scrollWidth` 518 → 375, 768 px'te 768 (beş sekmede ölçüldü); sekme şeridi dar çubukta kendi kutusunda kayıyor, şerit 768'de sarılıyor; "? Yardım" kesilmiyor (`MoreMenu` `lead`). Site derlemesi (`vite.site.config.ts`): title, description, canonical, Open Graph/Twitter, `site/og-image.png` (1200×630, gerçek ekrandan), `robots.txt`, `sitemap.xml`, apple-touch-icon, referrer meta; masaüstü `dist/index.html`'de bu etiketler yok (`e2e/site.spec.ts`). Ayarlar → Hakkında: "Alparslan Semiz · Künye · Gizlilik" (beş dil), alparslansemiz.com Impressum/Datenschutz'a gider (orada Mozaik bölümü var). Koşulanlar: lint, tipler, sınır, vitest 1824, Playwright 812/813 (kalan `kayma.spec.ts:128` main'de de kırık), site 31, ekran 2. Boyut: ham 1 199 982 B (sınır 1 200 000, pay 18 B), brotli 310,34 kB. Yapılmayan: statik ilk ekran iskeleti (dil/tema titremesi). Dikkat: `denetim/tur4-css` ve `tur4-tsx` aynı yerlere dokunuyor; birleştirirken çakışabilir.
