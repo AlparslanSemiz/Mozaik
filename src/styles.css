@@ -2886,9 +2886,11 @@ table.grid tbody td > .card:focus-visible ~ .card-pin {
 
 /* ------------------------------------------------------- the grid's own menu
    Right click on a placed card. One menu for the whole table (see Grid.tsx),
-   so this styles a single element rather than 2100 of them. */
+   so this styles a single element rather than 2100 of them. Over the toasts
+   (50): at 1280x720 a free hour's menu at the bottom right opens under one,
+   and the click went to the toast. */
 .menu {
-  z-index: 42;
+  z-index: 51;
   min-width: 12rem;
   display: flex;
   flex-direction: column;
