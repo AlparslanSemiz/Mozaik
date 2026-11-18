@@ -260,7 +260,7 @@ function Program({
         land: () =>
           requestAnimationFrame(() =>
             requestAnimationFrame(() => {
-              if (document.activeElement === document.body) focusCellSoon(data!.rowId, day, hour);
+              if (document.activeElement === document.body) focusCellSoon(data.rowId, day, hour);
             }),
           ),
       });
