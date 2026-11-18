@@ -102,6 +102,7 @@ function labelEmpty(wrap: HTMLElement, el: HTMLElement) {
   el.setAttribute('aria-label', said);
   // An empty hour of a teacher's row opens the question-solving menu (Grid.tsx).
   if (el.dataset.slot !== undefined) el.setAttribute('aria-haspopup', 'menu');
+  else el.removeAttribute('aria-haspopup');
   el.dataset.kbdLabel = own;
   el.dataset.kbdSaid = said;
 }

@@ -53,7 +53,10 @@ export function attachRoving(box: HTMLElement, opts: RovingOptions): () => void 
       return;
     }
     const item = opts.item(target);
-    if (item !== null) last = item;
+    if (item === null) return;
+    last = item;
+    // Focus handed back from outside (a menu closing) did not pass `go`.
+    if (target === item) opts.prepare?.(item);
   }
 
   function keydown(e: KeyboardEvent) {

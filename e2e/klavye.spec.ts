@@ -200,14 +200,16 @@ test('boş saatte Enter soru çözüm menüsünü açıyor, Shift+F10 konanı ka
   await page.keyboard.press('Enter');
   const menu = page.getByRole('menu');
   await expect(menu.getByRole('menuitem')).toHaveText(['Soru çözüm saati', 'Her gün bu saat']);
-  await page.keyboard.press('ArrowDown');
+  // The first item takes focus by itself, a moment after the menu opens.
   await expect(menu.getByRole('menuitem').first()).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('.toast').last()).toContainText('Soru çözüm saati eklendi');
   await expect(cell).toHaveClass(/study/);
 
-  // Focus is back on the hour, which now says what it holds.
+  // Focus is back on the hour, which says where it is and what it holds now.
   await expect(cell).toBeFocused();
+  await expect(cell).toHaveAttribute('aria-label', /^Salı 2\. saat, .+, Soru çözüm saati$/);
+  await expect(cell).toHaveAttribute('aria-haspopup', 'menu');
   await page.keyboard.press('Shift+F10');
   await expect(menu.getByRole('menuitem')).toHaveText(['Kaldır']);
   await page.keyboard.press('Escape');

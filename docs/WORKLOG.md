@@ -68,6 +68,11 @@ işaretli `contextmenu`'sünü gönderir (yeni yapı yok). Hücre adı var olan 
 yalnız odaktayken; seçimden sonra odak hücreye döner. `e2e/klavye.spec.ts`'e kısa akış. (3) A4: `describeStrip().pinnedBlocks`,
 şeritte `{n} sabit ders` (dört sözlük, çoğul biçimli), basınca `markAll` (reveal.ts'in tek işaretinin çoklu hâli) sabit kartların
 hücrelerini işaretler. Karar: `pinned` elle konanı toplu sabitlemeden ayırmıyor, şema değişmedi, sözcük "sabit".
+**Boyut** (`brvar.mjs`, 31 hash, üç derleme): brotli ortancası ef92bc2'de 312 623/312 623/312 663 → bu dalda 312 855/312 868/312 869,
+yani ~+230 B (31/31 312 000'i aşıyor, eşik yükseltilmedi, paralel boyut dalı bekleniyor); ham 1 210 403 → 1 211 384 B (+981).
+**İnceleme** (taze alt ajan): menü kapanıp odak hücreye dönünce hücre adını ve `aria-haspopup`'ı yeniden almıyordu (`roving.ts`
+`focusin` artık `prepare` çağırıyor; testte ölçülüyor); kart düşen hücrede `aria-haspopup` kalıyordu (kaldırılıyor). Klavye testinde
+ArrowDown yarışı vardı (Radix ilk maddeyi kendisi odaklıyor), test düzeltildi. Reddedilen: sabit ders düğmesine `title` (bayt; açık olarak kaldı).
 **Açık:** A4 düğmesine basınca ekran okuyucuya bir şey söylenmiyor (işaret görsel); görünmeyen satırdaki sabit kart işaretlenmez, kaydırılmaz.
 
 ## 2026-11-19 · Reddedilen taşımada tek adımlık öneri, A3 (`elle/oneri`)
