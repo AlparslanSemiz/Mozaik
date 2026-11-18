@@ -17,6 +17,12 @@ release is incomplete, the entry says so.
 
 ## [Unreleased]
 
+### Fixed
+
+- "Bugün kim yok?" no longer suggests a teacher who is in a question-solving hour as the substitute, nor moves a lesson onto its teacher's question-solving hour.
+- At 1280×720 the menu of an empty hour near the bottom right opened under a notice, and the click went to the notice.
+- German low quotation marks (‚ „) are in the built-in font.
+
 ### Changed
 
 - Licence: from this commit on Mozaik is under the PolyForm Noncommercial License 1.0.0 (free for personal use, teachers, public and non-profit schools; commercial use needs a licence). Releases up to v2.2.0 remain under the MIT License.

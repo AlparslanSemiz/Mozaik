@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,32 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`)
+
+`elle/degisiklik` (cba65d3) üstünden; bağımsız inceleme turunun dokuz bulgusu, her biri kendi commit'inde. (1) `coverRows`
+(`pure/dated/dated.ts`) soru çözüm saatini kapalı saat gibi okuyor: o saatte soru çözümündeki öğretmen vekil önerilmiyor, ders
+öğretmeninin soru çözüm saatine kaydırılmıyor (gerileme testi `dated.test.ts`, düzeltmeden önce kırmızı). Plandaki "gelmeyenin soru
+çözümü listede ayrı satır" yok, yazılmadı. (2) `.menu` z-index 42 → 51 (`.toasts` 50): 1280×720'de sağ alttaki boş saatin menüsü
+bildirimin altında kalıyordu. (3) Sayfa başına dört programda kâğıdın soru çözüm hücresi ızgaranın kısaltmasını basıyor (`SheetCell.study`
+artık kısaltma, `.p-short`); sütun ~26 px, hiçbir dilin sözcüğü sığmıyordu. (4) Tek terim + kısaltma: tr kâğıtta "Soru çözümü"/SÇ,
+de Übungsstunde/Übung/Üb, en Q&A hour/Q&A/QA, es Hora de práctica/Práctica/PR, fr değişmedi (Heure d’exercices/Exercices/EX); 1 ve 2
+programlık kâğıtta beş dilde sözcük sütuna sığıyor (ölçüldü). (5) Klavyeyle `Kaydır ve koy`: taşımanın başladığı havuz kartı yerleşince
+odak sayfanın başına düşüyordu; `ToastAction.land` odağı yerleşen dersin hücresine götürüyor (`e2e/kaydir.spec.ts`, önce kırmızı).
+(6) Başarıda ret şeridi `onRefuse`'un yeni `settle`'ıyla hemen kalkıyor; bildirim kayan dersi de söylüyor ("… yerleşti ve sabitlendi;
+511 Matematik Salı 2. saate kaydı.", dört dil). Şeridin 5,5 sn kalması bu dalın derlemesinde ve E2E dünyasında yeniden üretilemedi
+(React şeridi yeniden yazıyordu); `settle` savunma olarak kondu, testteki iddia gerileme kanıtı değil. (7) `roving.ts` basılan hücreyi
+`last` sayıyor: fareyle açılan menü Esc ile kapanınca odak tıklanan saate dönüyor (`e2e/klavye.spec.ts`, önce kırmızı). (8) `N sabit ders`
+basınca ekran okuyucuya "N sabit ders vurgulandı." (`useAnnounce`, `StripContext.announce`); ekranda hiçbiri yoksa ilki ortaya kaydırılır
+(`markPinned`, `behavior` yok: tuzak 57). (9) Fontta ‚ „ (U+201A, U+201E): woff2 24 180 → 24 392 B; dist ham +284 B, brotli +125 B.
+Not: `scripts/font.mjs` bayt bayt yeniden üretmiyor, `head.modified` her koşuda değişiyor (değişmeden üretilen font 24 176 B).
+**Boyut** (`npm run boyut`, hash'ten bağımsız): cba65d3 ham 1 206 313 / brotli 310 749 → bu dal 1 207 951 / 311 239 (+1 638 / +490; eşikler
+1 210 000 / 312 000, yükseltilmedi). **İnceleme** (taze alt ajan): tarih sayfasının LAYOUT cümlesi ve plan belgesi soru çözümünü
+söylemiyordu (düzeldi); `land` iki kareye güveniyordu, iki işçili Playwright'ta kırmızı oldu, artık 30 kareye kadar bakıyor. Reddedilen:
+eski bir `Kaydır ve koy` bildirimi daha yeni bir ret cümlesini erken kaldırabilir (yalnız görünüş). **Koşulanlar** (Mac): tsc (iki yapılandırma),
+lint, prettier --check (CI'ın komutu), vitest 2018 geçti 5 atlandı, hizli 1899 geçti, boyut yeşil, Playwright `soru-cozum` + `kaydir` +
+`klavye` + `yazdir` + `erisim` + `bildirim` 83 geçti (`lockf -k -t 1800 ~/.mozaik-agir.lock`, iki işçi). Tıklama testi 1920×1080 ve
+1280×720, betik ve görüntüler `scratch/ir/`.
 
 ## 2026-11-19 · Ne değişti görünür (A4), boş saate klavye menüsü, A3 açığı (`elle/degisiklik`)
 
