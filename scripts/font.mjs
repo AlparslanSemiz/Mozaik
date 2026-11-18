@@ -58,7 +58,7 @@ const CHARSET = [
   ...range(0xa0, 0xff), //  Latin-1 supplement: nbsp, °, ½, accented Latin
   ...'ĐđĞğİıŒœŞşŠšŸŽž', // Latin Extended-A: Turkish Ğ İ ı Ş, and the rest
   //                       of what a pasted name can carry
-  ...'–—‘’“”•…‹›⁄€₺', // punctuation and currency the interface prints
+  ...'–—‘’‚“”„•…‹›⁄€₺', // punctuation and currency the interface prints (‚ „: German)
   ...'←↑→↓−≈', // arrows for reordering, real minus, approx in reports
 ].map((c) => (typeof c === 'number' ? c : c.codePointAt(0)));
 
