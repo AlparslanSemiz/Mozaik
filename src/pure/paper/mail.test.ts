@@ -55,7 +55,7 @@ describe('öğretmenin haftası e-posta olarak', () => {
     const plain = lines(w);
     const withStudy = lines(replaceActiveGrid(w, { study: { 'oMC|1|2': 1 } }));
     expect(withStudy.filter((l) => !l.includes('Soru çözüm'))).toEqual(plain);
-    expect(withStudy.filter((l) => /^  3\. saat .*  Soru çözüm$/.test(l))).toHaveLength(1);
+    expect(withStudy.filter((l) => /^  3\. saat .*  Soru çözümü$/.test(l))).toHaveLength(1);
   });
 
   it('kısa bir hafta tam biçimde: gün, ders numarası, zil saati, sınıf ve derslik', () => {

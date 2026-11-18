@@ -105,8 +105,8 @@ describe('sheetPdf, soru çözüm saati (B8, B9)', () => {
   it('öğretmen PDF’inde gri zeminde ve kalın değil; sınıf PDF’inde yok', () => {
     const d = replaceActiveGrid(world(), { study: { 'oMC|0|3': 1 } });
     const teacher = pdfOf(d, 'teacher', true);
-    // "Soru çözüm" in the regular face (/R), not the lessons' bold.
-    expect(teacher).toMatch(/BT\/R [\d.]+ Tf [\d.]+ [\d.]+ Td\(Soru \\347\\366z\\374m\)Tj ET/);
+    // "Soru çözümü" in the regular face (/R), not the lessons' bold.
+    expect(teacher).toMatch(/BT\/R [\d.]+ Tf [\d.]+ [\d.]+ Td\(Soru \\347\\366z\\374m\\374\)Tj ET/);
     // The 4th hour's cell: the heading grey, even on a coloured sheet.
     expect(teacher.match(/0\.933 0\.933 0\.933 rg/g)!.length).toBe(
       pdfOf(world(), 'teacher', true).match(/0\.933 0\.933 0\.933 rg/g)!.length + 1,

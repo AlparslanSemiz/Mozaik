@@ -1823,7 +1823,7 @@ const FR: Sozluk = {
   "Tam": "Complet",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Qu’on ne vienne pas à l’école pour rien. Ne compte que dans l’État de l’emploi du temps.",
   "Kapatmak ya da açmak istediğiniz saate tıklayın.": "Cliquez sur l’heure que vous voulez fermer ou rouvrir.",
-  "Soru çözüm": "Exercices",
+  "Soru çözümü": "Exercices",
   "Soru çözüm saati": "Heure d’exercices",
   "SÇ": "EX",
   "Kaldır": "Retirer",

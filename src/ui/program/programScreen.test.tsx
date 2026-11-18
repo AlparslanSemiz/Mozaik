@@ -804,8 +804,8 @@ describe('soru çözüm saatleri (B5, B7, B9)', () => {
     const study = (page: Element) =>
       [...page.querySelectorAll('td.p-study .p-top:not(.p-short)')].map(text);
     const of = (title: string) => pages.find((p) => text(p.querySelector('h2')).includes(title))!;
-    expect(study(of('ZK (ZK)'))).toEqual(['Soru çözüm']);
-    expect(study(of('Ayşe Yılmaz (AY)'))).toEqual(['Soru çözüm']);
+    expect(study(of('ZK (ZK)'))).toEqual(['Soru çözümü']);
+    expect(study(of('Ayşe Yılmaz (AY)'))).toEqual(['Soru çözümü']);
     expect(study(of('MÇ (MÇ)'))).toEqual([]);
     const classPages = pages.filter((p) => text(p.querySelector('h2')).includes('sınıfı'));
     expect(classPages).toHaveLength(2);

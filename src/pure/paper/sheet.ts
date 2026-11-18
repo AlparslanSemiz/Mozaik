@@ -212,7 +212,7 @@ export function classSheet(
 
 /**
  * A teacher's week, the same shape, with their question-solving hours (B8):
- * "Soru çözüm" in an hour with no lesson, even one closed since. Only here;
+ * "Soru çözümü" in an hour with no lesson, even one closed since. Only here;
  * a class's sheet never has one (B9).
  */
 export function teacherSheet(
@@ -251,7 +251,7 @@ export function teacherSheet(
             span,
             breakAfter: breakAfter(day.longBreakAfter, s),
             color: null,
-            top: t('Soru çözüm'),
+            top: t('Soru çözümü'),
             bottom: null,
             study: t('SÇ'),
           });
