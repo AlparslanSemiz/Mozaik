@@ -10,6 +10,8 @@ export interface SurumBilgisi {
   date: string;
 }
 
+export const OLCUM_COMMIT: string;
+export const OLCUM_TARIH: string;
 export function surumBilgisi(): SurumBilgisi;
 export function surumEki(bilgi?: SurumBilgisi): string;
 export function cacheAdi(bilgi?: SurumBilgisi): string;

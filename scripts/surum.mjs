@@ -15,9 +15,23 @@ import { dirname, resolve } from 'node:path';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
+/**
+ * The size measurement's stand-ins (`npm run boyut`, scripts/boyut.mjs). Seven
+ * hex characters of commit hash moved the brotli size by up to ±150 B on their
+ * own (WORKLOG 2026-11-19), so the gate passed or failed on which hash the
+ * commit happened to get. The measured build carries these instead: same
+ * length, same alphabet, the same on every commit and every day. Only the
+ * measurement's own build sets MOZAIK_OLCUM; the delivered file keeps the hash.
+ */
+export const OLCUM_COMMIT = '0000000';
+export const OLCUM_TARIH = '2000-01-01';
+
 /** @returns {{ version: string, commit: string, date: string }} */
 export function surumBilgisi() {
   const pkg = JSON.parse(readFileSync(resolve(HERE, '..', 'package.json'), 'utf8'));
+  if (process.env.MOZAIK_OLCUM === '1') {
+    return { version: pkg.version, commit: OLCUM_COMMIT, date: OLCUM_TARIH };
+  }
   let commit = '';
   try {
     commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
