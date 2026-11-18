@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırındaydı; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli 310 052 B (pay 1,9 kB, aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,23 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · Boyut: ölçüm hash'ten bağımsız, brotli −2,0 kB (`soru-cozum/boyut`)
+
+`soru-cozum/toplu`'nun üstünde. **Ölçüm:** `npm run boyut` artık `scripts/boyut.mjs` ile sabit sürümlü bir kopyayı
+(`dist-olcum/`, commit `0000000`, tarih `2000-01-01`) derleyip ölçüyor; teslim edilen `dist/index.html` hash'i taşımaya devam
+ediyor (BUILD.md). İki ayrı commit'te (f6f0993 ve üstüne boş bir commit) aynı sayı: ham 1 207 744, brotli 312 062 B. Önceki
+ölçüm aynı kodda 30 hash'le 311 927–312 241 arasında oynuyordu. **Kazanımlar** (her biri ayrı commit, brotli):
+yorumlar ve kaynak uyarısı derlemede yok, `scripts/kaynak-ayikla.mjs` (−993); fontta Romence `locl` yok, `scripts/font.mjs`
+(−173; `mark` denendi, −0,8 kB verirdi ama boşluklu ` ´ ¨ ¯ ¸ önceki harfin üstüne yarım asılıyor, kaldı); lucide simge yollarının
+rastgele React anahtarları derlemede siliniyor, `scripts/ikon-anahtar.mjs` (−844). Font ve simge için 1920×1080 Program ekranı
+önce/sonra piksel piksel aynı (`scratch/font-*.png`). **Önce/sonra:** ham 1 207 744 → 1 202 617 B, brotli 312 062 → 310 052 B
+(eşik 312 000 değişmedi, pay 1 948 B). **Bakılıp bırakılan:** ölü çeviri anahtarı ve kullanılmayan CSS sınıfı yok, knip temiz;
+`target: es2022` −393 B ve `cssTarget` (CSS'in zaten istediği chrome111/safari16.2) −220 B verirdi, ikisi de tarayıcı tabanı
+kararı, yapılmadı; font `kern`'i ~7 kB ama görünür.
+**Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check (CI'ın komutu), knip, sinir, vitest 2011 geçti 5 atlandı,
+hizli 1892 geçti, build + boyut yeşil, Playwright `temel` + `soru-cozum` + `yazdir` 84 geçti (`lockf -k -t 1800 ~/.mozaik-agir.lock`).
+Koşulmayan: site süiti (site derlemesi de iki eklentiyi kullanıyor; derlendi, testi koşulmadı).
 
 ## 2026-11-19 · Soru çözüm saatleri, B6 `Her gün bu saat` (`soru-cozum/toplu`)
 
