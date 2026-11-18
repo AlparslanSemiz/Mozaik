@@ -55,3 +55,35 @@ test('reddedilen bırakma Kaydır ve koy önerir, tek Geri al ikisini de geri al
   expect(grid(undone).placements).toEqual({ 'c511|0|0': 'l2' });
   expect(grid(undone).pinned).toEqual({});
 });
+
+test('klavyeyle taşırken başka bildirimin düğmesi taşımayı bitirir, sonraki fare bırakması yer adı taşımaz', async ({
+  page,
+}) => {
+  await loadWorld(page, world);
+  const drop = async (day: number, hour: number) => {
+    await startDrag(page, 0);
+    const target = page.locator(`td[data-row="tMC"][data-day="${day}"][data-hour="${hour}"]`);
+    const box = (await target.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 3 });
+    await expect(target).toHaveClass(/drop-ok/);
+    await page.mouse.up();
+  };
+
+  await drop(1, 0);
+  // Held by its id: `.last()` would follow the newest notice.
+  const id = await page.locator('.toast').last().getAttribute('data-toast-id');
+  const first = page.locator(`.toast[data-toast-id="${id}"]`);
+  await expect(first).toContainText('Matematik yerleşti ve sabitlendi.');
+
+  // The 511 lesson is not pinned: T picks it up from the keyboard.
+  await page.locator('td[data-row="tMC"][data-day="0"][data-hour="0"] .card').focus();
+  await page.keyboard.press('t');
+  await expect(page.locator('.reason-bar')).toContainText('alındı');
+  // Another notice's button: the move ends without a word, the undo runs.
+  await first.getByRole('button', { name: 'Geri al' }).click();
+  await expect(page.locator('.pool-card')).toHaveCount(1);
+
+  await drop(1, 1);
+  // Before the fix the stale place of the keyboard's move rode along: "…sabitlendi: Çarşamba 2. saat."
+  await expect(page.locator('.toast').last()).toContainText('Matematik yerleşti ve sabitlendi. ');
+});

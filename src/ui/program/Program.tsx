@@ -599,6 +599,9 @@ function Program({
         return;
       }
 
+      // A keyboard move that ended without a word (a notice's button, drag.ts)
+      // leaves its place behind; a pointer drop names none.
+      keyPlace.current = null;
       start(hand, data, {
         top: teacherView ? (group?.name ?? '?') : (teacher?.short ?? '?'),
         bottom: teacherView
