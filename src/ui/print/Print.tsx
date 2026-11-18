@@ -23,7 +23,7 @@ import { startTransition, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { blockSpans, buildIndex } from '../../pure/constraints';
 import { parseKey, paletteColor, type State } from '../../leaf/model';
-import { activePlacements } from '../../pure/grid';
+import { activePlacements, activeStudy } from '../../pure/grid';
 import { classSheet, paperName, sheetHead, teacherSheet } from '../../pure/paper';
 import { activePlanName } from '../../platform/storage';
 import {
@@ -174,6 +174,8 @@ export default function Print({
   // Above the empty-screen return, like every hook here: lessons coming back
   // while the tab stays open (Ctrl+Z, "Dosyadan aç") must not change the hook
   // count.
+  //
+  // A question-solving hour fills a teacher's page (B8) but never a class's (B9).
   const { busyClasses, busyTeachers } = useMemo(() => {
     const classes = new Set<string>();
     const teachers = new Set<string>();
@@ -182,6 +184,10 @@ export default function Print({
       if (parts !== null) classes.add(parts.id);
       const lesson = ix.lessonById.get(lessonId);
       if (lesson !== undefined) teachers.add(lesson.teacherId);
+    }
+    for (const key of Object.keys(activeStudy(state))) {
+      const parts = parseKey(key);
+      if (parts !== null) teachers.add(parts.id);
     }
     return { busyClasses: classes, busyTeachers: teachers };
   }, [state, ix]);

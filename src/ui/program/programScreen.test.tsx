@@ -810,4 +810,16 @@ describe('soru çözüm saatleri (B5, B7, B9)', () => {
     expect(classPages).toHaveLength(2);
     for (const page of classPages) expect(page.innerHTML).not.toContain('Soru çözüm');
   });
+
+  it('Çıktı özeti yalnız soru çözümü olan öğretmenin sayfasını boş saymıyor', () => {
+    // Regression: ZK has no lesson, only a question-solving hour, and his page
+    // was counted "tamamen boş" although it prints one.
+    const warning = () => text(container.querySelector('.warn-box'));
+    drawPrint(world(), 'teachers');
+    expect(warning()).toContain('1 tanesi tamamen boş');
+    act(() => root.unmount());
+    root = createRoot(container);
+    drawPrint(studying(), 'teachers');
+    expect(container.querySelector('.warn-box')).toBeNull();
+  });
 });
