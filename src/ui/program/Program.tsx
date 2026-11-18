@@ -255,14 +255,17 @@ function Program({
         run,
         expected: state,
         apart: true,
-        // The card it was picked up from is placed now, so gone a frame later:
-        // then the lesson's new cell, not the page's top.
-        land: () =>
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => {
-              if (document.activeElement === document.body) focusCellSoon(data.rowId, day, hour);
-            }),
-          ),
+        // The card it was picked up from is placed now, so gone once React has
+        // drawn the move (a frame or several): then the lesson's new cell, not
+        // the page's top. Focus that stayed somewhere real is left there.
+        land: () => {
+          let frames = 30;
+          const look = () => {
+            if (document.activeElement === document.body) focusCellSoon(data.rowId, day, hour);
+            else if (--frames > 0) requestAnimationFrame(look);
+          };
+          requestAnimationFrame(look);
+        },
       });
     },
     [change, ix, notify, state, undoIf, t],
