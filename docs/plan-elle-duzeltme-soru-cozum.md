@@ -1,6 +1,6 @@
 # Plan · Elle düzeltme ve soru çözüm saatleri
 
-Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; A3 yapıldı (`elle/oneri`, 2026-11-19); açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
+Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; A3 yapıldı (`elle/oneri`, 2026-11-19); A4 yapıldı (`elle/degisiklik`, 2026-11-19); açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
 Bu dosya işin niçinini ve önerilen yolu tutar; uygulamaya geçerken maddeler [TODO.md](TODO.md)'ye
 numaralı olarak taşınır, verilen kararlar [DECISIONS.md](DECISIONS.md)'ye yazılır.
 
@@ -71,6 +71,12 @@ ikinci elle taşıma önce raptiyeye basmayı ister.
 "9A sınıfındaki Matematik dersi Perşembe 3. saate kaydırılsın mı?" ekler, düğmesi `Kaydır ve koy`; iki hamle
 tek geri al adımı, iki blok da sabitlenir (A1). Engel sabitli, soru çözümü ya da kapalı saatse, ya da yer yoksa
 bildirim yalnız sebebi söyler. Fare ve klavye (Enter) aynı ret yolundan geçer.
+
+**Yapıldı: A4** (`elle/degisiklik`, 2026-11-19): şeritte tarih çipinin yanında, yalnız sabit blok varken
+`12 sabit ders`. Sözcük "elle" değil "sabit": `pinned` elle konanı (A1, A3) `Bütün dersleri sabitle`'den ayırmıyor ve
+şema değişmedi, yani sayı sabit blokları sayar (`describeStrip().pinnedBlocks`; iki saatlik blok bir ders). Basınca
+ızgaradaki sabit kartların hücreleri Kontrol'ün `Göster`'inin işaretiyle (`data-reveal`, `markAll`) 2,4 sn işaretlenir;
+az hareket tercihinde işaret yanıp sönmez, durur. Ayrı ekran yok.
 
 ---
 

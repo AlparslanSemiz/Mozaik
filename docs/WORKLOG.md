@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **A3 (`elle/oneri`, `soru-cozum/toplu` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi; brotli ortancası +592 B, ham ve brotli eşiği aşıyor, eşik yükseltilmedi (paralel boyut dalını bekliyor). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/toplu` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi; brotli ortancası +592 B, ham ve brotli eşiği aşıyor, eşik yükseltilmedi (paralel boyut dalını bekliyor). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli eşiğin tam sınırında (aşağıda, commit hash'ine göre ±150 B oynuyor). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,19 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · Ne değişti görünür (A4), boş saate klavye menüsü, A3 açığı (`elle/degisiklik`)
+
+`elle/oneri` üstünden, üç iş üç commit. (1) A3 açığı: klavyeyle taşırken başka bir bildirimin düğmesine basılınca taşıma
+sessizce bitiyor (`drag.ts` `onPointer` → `finish()`) ve `keyPlace` kalıyordu; sonraki fare bırakmasının bildirimi eski taşımanın
+yer adını taşıyordu ("…sabitlendi: Çarşamba 2. saat."). Fare sürüklemesi başlarken sıfırlanıyor (`Program.tsx` `beginDrag`);
+gerileme testi `e2e/kaydir.spec.ts` (düzeltmeden önce kırmızı görüldü). (2) Boş saatin tık menüsü klavyeyle: `gridKeys.ts` boş
+hücreyi zaten odaklıyordu; `Grid.tsx` `keyMenu` odaktaki `td[data-slot]`'ta Enter, Space, Shift+F10 ve menü tuşunda tıklamanın
+işaretli `contextmenu`'sünü gönderir (yeni yapı yok). Hücre adı var olan biçimde ("Perşembe 11. saat, Çelik, boş"), `aria-haspopup="menu"`
+yalnız odaktayken; seçimden sonra odak hücreye döner. `e2e/klavye.spec.ts`'e kısa akış. (3) A4: `describeStrip().pinnedBlocks`,
+şeritte `{n} sabit ders` (dört sözlük, çoğul biçimli), basınca `markAll` (reveal.ts'in tek işaretinin çoklu hâli) sabit kartların
+hücrelerini işaretler. Karar: `pinned` elle konanı toplu sabitlemeden ayırmıyor, şema değişmedi, sözcük "sabit".
+**Açık:** A4 düğmesine basınca ekran okuyucuya bir şey söylenmiyor (işaret görsel); görünmeyen satırdaki sabit kart işaretlenmez, kaydırılmaz.
 
 ## 2026-11-19 · Reddedilen taşımada tek adımlık öneri, A3 (`elle/oneri`)
 
