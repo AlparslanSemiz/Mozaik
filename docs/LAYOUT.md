@@ -360,6 +360,7 @@ sayıları altındaki cümle `Kalanı diz`'i söyler. Izgaranın üstündeki sat
 ## Yazdır ve gönder
 
 - **Sayfa başına bir sınıf ya da öğretmen:** satır gün, sütun ders, A4 yatay, `table-layout: fixed`, sütunlar eşit. Ana ızgaranın bütün haftası tek tablo olarak basılmaz (tuzak 8).
+- **Soru çözüm saati yalnız öğretmen sayfasında** (B8, B10): dersi olmayan saatte `Soru çözüm`, italik, kalın değil, başlık grisi zeminde (`td.p-study`; PDF'te gri ve düz yazı), siyah-beyazda da dersten ayrı. Sonradan kapanan saatte de basılır. Sınıf sayfası onu hiç taşımaz (B9). `Öğretmene gönder`'in PDF'i ve e-postası aynı kâğıttan okur; e-postada kendi satırı.
 - **Hangi sayfaların basılacağı tek tek seçilir:** sınıf ve öğretmen için ayrı onay listeleri (öğretmen tam adıyla ve kısa adı ayraç içinde), `Hepsini seç` ve `Hiçbirini seçme`, ve düğmede kâğıt sayısı (`Yazdır (N kâğıt)`). Seçim dışarıda bırakılanlar olarak tutulur, sonradan eklenen bir sınıf sessizce dışarıda kalmasın (tuzak 18).
 - **Sayfa düzeni:** bir kâğıda 1, 2 ya da 4 program, ve kâğıttaki yazı (Küçük, Normal, Büyük). Düzen bir taban ölçek dayatır (`--p-fit`), okuyan onun üstüne kendi tercihini koyar (`--p-zoom`), ve ikisi `:root`'ta değil `.print-area`'da tanımlı (tuzak 63). `.print-sheet` kâğıdın kendisi (297×205 mm, `break-after` onun üstünde), `.print-page` bir program, ve bu ayrım her ayarda aynı kalır.
 - **Sayfada ne olsun:** kurs adı, derslik ve branş, ders saatleri, hücrenin alt satırı, çıktı tarihi (2026-11-16'dan beri öntanımlı açık).

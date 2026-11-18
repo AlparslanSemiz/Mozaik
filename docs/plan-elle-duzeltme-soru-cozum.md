@@ -1,6 +1,6 @@
 # Plan · Elle düzeltme ve soru çözüm saatleri
 
-Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B6, B8, B10 plan; açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
+Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6 plan; açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
 Bu dosya işin niçinini ve önerilen yolu tutar; uygulamaya geçerken maddeler [TODO.md](TODO.md)'ye
 numaralı olarak taşınır, verilen kararlar [DECISIONS.md](DECISIONS.md)'ye yazılır.
 
@@ -75,7 +75,11 @@ okur ve sonuç kapalı saat taşımaz), B2/B3 (sınıfı meşgul etmez, hiçbir 
 "Giriş yolu"yla: boş saate tık, tek maddelik menü `Soru çözüm saati`, konanda `Kaldır`, tek geri al
 adımı), B7 (yalnız öğretmen görünümü, sınıf görünümü çizmez) ve B9 (sınıf kâğıdında "Soru çözüm"
 geçmediğini sabitleyen test). Gün ya da saat kalkınca anahtarlar `placements` gibi sayılıp sorulur ve
-silinir. Yapılmayan: B6, B8, B10, A3, A4, A5. Açık bırakılanlar WORKLOG 2026-11-19'da.
+silinir. Yapılmayan: B6, A3, A4, A5.
+
+**Yapıldı: B8, B10** (`soru-cozum/ciktilar`, 2026-11-19): öğretmen kâğıdı (Yazdır, kişinin sayfasından
+Yazdır, PDF, WhatsApp'a giden PDF, e-posta metni) dersi olmayan saatte `Soru çözüm` basar; italik, başlık grisi
+zemin. B10 "bütün öğretmenler" Yazdır'ın Öğretmenler kapsamıdır: tek tablo yok (tuzak 8). Açık bırakılanlar WORKLOG 2026-11-19'da.
 
 ### Ne
 

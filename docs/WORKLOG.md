@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta), brotli payı 329 B. Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,20 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · Soru çözüm saatleri, çıktılar B8 + B10 (`soru-cozum/ciktilar`)
+
+`teacherSheet` (artık `t` alıyor) dersi olmayan saatte study anahtarı varsa `Soru çözüm` hücresi koyar, sonradan kapanmış
+saatte de; `SheetCell.study`. Kâğıtta `td.p-study`: italik, kalın değil, `--print-head-bg` zemin (siyah-beyazda da ayrı);
+PDF'te 0.933 gri zemin ve düz yazı. Aynı modelden okudukları için Yazdır, kişinin sayfasındaki Yazdır, PDF/WhatsApp ve
+e-posta (kendi satırı, ders satırları değişmez) birlikte geldi. B10 = Yazdır'ın Öğretmenler kapsamı; tek tablo yok (tuzak 8).
+Yeni cümle: "Soru çözüm" (dört sözlük). Testler: `paper.test.ts`, `mail.test.ts`, `pdf.test.ts`, `programScreen.test.tsx`
+(İkisi de: öğretmen sayfalarında var, sınıf sayfalarında yok), `e2e/soru-cozum.spec.ts` (koy → kâğıtta).
+**Boyut:** ham 1 205 625 → 1 206 048 B (eşik 1 210 000), brotli 311 654 → 311 671 B (eşik 312 000, pay 329 B).
+**Koşulanlar** (Mac): tsc, lint, prettier --check temiz; vitest 2003 geçti 5 atlandı; hizli 1884 geçti; Playwright
+`yazdir` + `soru-cozum` 45 geçti. `scripts/agir.sh` Mac'te çalışmıyor (`flock` yok, bash 3.2, /proc yok); aynı kilit
+dosyası üstünde `lockf -k -t 1800 ~/.mozaik-agir.lock` ile koşuldu. **Açık:** yalnız soru çözümü olan öğretmen Çıktı özetinde
+hâlâ "boş sayfa" sayılıyor; kısaltma (SÇ) kâğıtta gerekmedi, 4'lüde kelime alt satıra kayıyor; dar sütunda Almanca tek kelime denenmedi.
 
 ## 2026-11-19 · Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`)
 
