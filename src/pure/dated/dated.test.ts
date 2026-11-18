@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { State, Teacher } from '../../leaf/model';
-import { sanitize } from '../constraints';
+import { addStudy, sanitize } from '../constraints';
 import { emptyState, makeDay } from '../entities';
 import {
   addAway,
@@ -207,6 +207,19 @@ describe('ikame önerisi', () => {
     const first = coverRows(d, SALI)[0]!;
     expect(first.cover).toBe('CD');
     expect(first.options.map((o) => o.id)).toEqual(['EF', 'CD']);
+  });
+
+  it('soru çözümündeki hoca vekil önerilmiyor, ders soru çözüm saatine kaydırılmıyor', () => {
+    // CD is in a question-solving hour at Tuesday's first hour: busy, like closed.
+    const away = addAway(addStudy(school(), 'CD', 0, 0), 'AY', SALI);
+    expect(coverRows(away, SALI)[0]!.options.map((o) => o.id)).toEqual(['EF']);
+    // AY is here; the hour is changed on its own, so it may move: to hour 3, not when AY studies then.
+    const own = (d: State): State => ({
+      ...d,
+      dated: { ...d.dated, covers: [{ date: SALI, classId: 'c510', hour: 0, teacherId: null }] },
+    });
+    expect(coverRows(own(school()), SALI)[0]!.hours).toEqual([2]);
+    expect(coverRows(own(addStudy(school(), 'AY', 0, 2)), SALI)[0]!.hours).toEqual([]);
   });
 
   it('gezideki sınıfın saatleri ikame istemiyor ve öğretmeni boş sayılıyor', () => {

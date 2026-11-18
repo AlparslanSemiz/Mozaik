@@ -18,7 +18,7 @@ import {
   closedKey,
   lessonSubject,
 } from '../../leaf/model';
-import { activePlacements } from '../grid';
+import { activePlacements, activeStudy } from '../grid';
 
 const lessonsBy = new WeakMap<State, Map<Id, Lesson>>();
 /** The plan's lessons by id, built once per plan: the week walks every cell seven times. */
@@ -215,8 +215,8 @@ export function taughtOn(d: State, iso: string) {
 /**
  * The date's hours that change: its teacher is away, or a change was made to
  * it on its own. Each comes with the teachers free then (not teaching, not
- * covering another hour, not closed, not away; a class away frees its
- * teacher), best first: the same subject, then the fewest covers this week,
+ * covering another hour, not closed, not in a question-solving hour, not
+ * away; a class away frees its teacher), best first: the same subject, then the fewest covers this week,
  * then those at school that day anyway; and with the hours of the same day the
  * lesson could move to.
  */
@@ -232,6 +232,7 @@ export function coverRows(d: State, iso: string): CoverRow[] {
     ...covers.flatMap((c) => c.teacherId ?? []),
   ]);
   const order = new Map(d.classes.map((c, i) => [c.id, i]));
+  const study = activeStudy(d);
   /** Who and which class are taken at `hour` that date, the asking cell `me` left out. */
   const busy = (hour: number, me: (typeof taught)[number]) => {
     const out = new Set<Id>();
@@ -251,8 +252,11 @@ export function coverRows(d: State, iso: string): CoverRow[] {
     .map((x) => {
       const own = ownOf(x);
       const taken = busy(x.hour, x);
+      // A question-solving hour (v20) takes the teacher like a closed one.
       const free = (id: Id, hour: number) =>
-        !isAway(d, id, iso) && d.unavailable[closedKey(id, day, hour)] === undefined;
+        !isAway(d, id, iso) &&
+        d.unavailable[closedKey(id, day, hour)] === undefined &&
+        study[closedKey(id, day, hour)] === undefined;
       const subject = lessonSubject(d, lessonOf(d, x.lessonId)!);
       const options = d.teachers
         .filter((t) => t.id !== x.teacherId && !taken.has(t.id) && free(t.id, x.hour))
