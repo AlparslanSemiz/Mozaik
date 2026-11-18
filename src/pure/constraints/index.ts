@@ -35,7 +35,7 @@ export {
   type DropRequest,
 } from './drop';
 export { closedConflicts, type ClosedConflict } from './closed';
-export { studyBlocker, addStudy, removeStudy } from './study';
+export { studyBlocker, studyDays, addStudy, addStudyEveryDay, removeStudy } from './study';
 export { sanitize } from './sanitize';
 export { allPinCells, togglePinAll } from './pins';
 export * from './rules';

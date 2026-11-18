@@ -9,14 +9,21 @@ import { t } from '../../leaf/i18n';
 import { dayLabel } from '../../leaf/lang';
 import { type Id, type State, closedKey } from '../../leaf/model';
 import { activeStudy, replaceActiveGrid } from '../grid';
-import { buildIndex } from './occupancy';
+import { buildIndex, type Index } from './occupancy';
 
 /**
  * null when the hour can be a question-solving hour, otherwise the sentence
  * that says why not (B4: the teacher is in a lesson then). A closed hour is
- * refused too: the teacher cannot come.
+ * refused too: the teacher cannot come. `ix` is `d`'s index, for a caller that
+ * asks about every day at once.
  */
-export function studyBlocker(d: State, teacherId: Id, day: number, hour: number): string | null {
+export function studyBlocker(
+  d: State,
+  teacherId: Id,
+  day: number,
+  hour: number,
+  ix: Index = buildIndex(d),
+): string | null {
   const teacher = d.teachers.find((x) => x.id === teacherId);
   if (
     teacher === undefined ||
@@ -30,7 +37,6 @@ export function studyBlocker(d: State, teacherId: Id, day: number, hour: number)
     return t('Geçersiz hücre');
   }
   const at = closedKey(teacherId, day, hour);
-  const ix = buildIndex(d);
   const lessonId = ix.teacherBusy.get(at);
   if (lessonId !== undefined) {
     const lesson = ix.lessonById.get(lessonId);
@@ -64,4 +70,34 @@ export function removeStudy(d: State, teacherId: Id, day: number, hour: number):
   if (study[at] === undefined) return d;
   const { [at]: _gone, ...rest } = study;
   return replaceActiveGrid(d, { study: rest });
+}
+
+/**
+ * B6, "Her gün bu saat": the days on which the teacher's `hour` can become
+ * question solving (`added`) and the days it cannot (`skipped`: a lesson or a
+ * closed hour then, B4). A day that already is one is in neither.
+ */
+export function studyDays(
+  d: State,
+  teacherId: Id,
+  hour: number,
+  ix: Index = buildIndex(d),
+): { added: number[]; skipped: number[] } {
+  const study = activeStudy(d);
+  const added: number[] = [];
+  const skipped: number[] = [];
+  d.settings.days.forEach((_, day) => {
+    if (study[closedKey(teacherId, day, hour)] !== undefined) return;
+    (studyBlocker(d, teacherId, day, hour, ix) === null ? added : skipped).push(day);
+  });
+  return { added, skipped };
+}
+
+/** `studyDays`' `added` put down in one change: `d` itself when there is none. */
+export function addStudyEveryDay(d: State, teacherId: Id, hour: number): State {
+  const { added } = studyDays(d, teacherId, hour);
+  if (added.length === 0) return d;
+  const study = { ...activeStudy(d) };
+  for (const day of added) study[closedKey(teacherId, day, hour)] = 1;
+  return replaceActiveGrid(d, { study });
 }

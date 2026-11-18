@@ -25,6 +25,7 @@ import {
   placedBlocks,
   placementKey,
   studyBlocker,
+  studyDays,
   swapDoneNotice,
   type BlockRef,
   type DropVerdict,
@@ -605,6 +606,12 @@ export interface MenuFacts {
    * (B4) or the class view.
    */
   slot: 'free' | 'study' | null;
+  /**
+   * A `free` slot whose hour can become question solving on some other day
+   * too: the menu's second item, "Her gün bu saat" (B6). False when it would
+   * add only the hour clicked, which the first item already does.
+   */
+  everyDay: boolean;
   classId: Id | null;
   pinned: boolean;
   lessonId: Id | undefined;
@@ -620,14 +627,16 @@ export function describeMenu(
   const menuAt = menuTarget;
 
   let slot: MenuFacts['slot'] = null;
+  let everyDay = false;
   if (menuAt !== null && view === 'teacher') {
     if (activeStudy(state)[closedKey(menuAt.rowId, menuAt.day, menuAt.hour)] !== undefined) {
       slot = 'study';
     } else if (
       ix.teacherBusy.get(closedKey(menuAt.rowId, menuAt.day, menuAt.hour)) === undefined &&
-      studyBlocker(state, menuAt.rowId, menuAt.day, menuAt.hour) === null
+      studyBlocker(state, menuAt.rowId, menuAt.day, menuAt.hour, ix) === null
     ) {
       slot = 'free';
+      everyDay = studyDays(state, menuAt.rowId, menuAt.hour, ix).added.length > 1;
     }
   }
 
@@ -649,6 +658,7 @@ export function describeMenu(
   return {
     at: menuAt,
     slot,
+    everyDay,
     classId: menuClass,
     pinned: menuPinned,
     lessonId: menuLessonId,

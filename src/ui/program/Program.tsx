@@ -31,6 +31,8 @@ import {
   removeBlock,
   removeStudy,
   studyBlocker,
+  studyDays,
+  addStudyEveryDay,
   pendingBlocks,
   placementKey,
   setBlockPinned,
@@ -445,6 +447,28 @@ function Program({
     [change, notify, state, t, undoIf],
   );
 
+  /**
+   * "Her gün bu saat" (B6): the teacher's same hour on every day it can go,
+   * ONE step of the history. Days with a lesson or a closed hour then are
+   * skipped (B4) and named in the notice.
+   */
+  const studyEveryDay = useCallback(
+    (rowId: string, hour: number) => {
+      const { added, skipped } = studyDays(state, rowId, hour, ix);
+      if (added.length === 0) return;
+      const next = addStudyEveryDay(state, rowId, hour);
+      change((d) => (d === state ? next : addStudyEveryDay(d, rowId, hour)));
+      const said = t('Soru çözüm saati {n} güne eklendi.', { n: added.length });
+      const days = skipped.map((g) => dayLabel(state.settings.days[g]?.name ?? '')).join(', ');
+      notify(
+        skipped.length === 0 ? said : `${said} ${t('Atlanan: {gunler}.', { gunler: days })}`,
+        'info',
+        { label: t('Geri al'), run: () => undoIf(next), expected: next },
+      );
+    },
+    [change, ix, notify, state, t, undoIf],
+  );
+
   const togglePin = useCallback(() => {
     if (menuAt === null) return;
     pinCell(menuAt.rowId, menuAt.day, menuAt.hour);
@@ -741,6 +765,7 @@ function Program({
               inspect={inspect}
               togglePin={togglePin}
               studySet={studySet}
+              studyEveryDay={studyEveryDay}
             />
           }
         />

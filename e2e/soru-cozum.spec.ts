@@ -26,12 +26,11 @@ test.describe('Soru çözüm saatleri', () => {
     const hour = (await cell.getAttribute('data-hour'))!;
     const at = page.locator(`td[data-row="${teacherId}"][data-day="${day}"][data-hour="${hour}"]`);
 
-    // A click opens ONE item; nothing is added until it is chosen.
+    // A click opens a menu; nothing is added until an item is chosen.
     const before = await settledText(page);
     await at.click();
     const menu = page.getByRole('menu');
-    await expect(menu.getByRole('menuitem')).toHaveCount(1);
-    await expect(menu.getByRole('menuitem')).toHaveText('Soru çözüm saati');
+    await expect(menu.getByRole('menuitem').first()).toHaveText('Soru çözüm saati');
     await expect(at).not.toHaveClass(/study/);
     await menu.getByRole('menuitem', { name: 'Soru çözüm saati' }).click();
 
@@ -72,6 +71,8 @@ test.describe('Soru çözüm saatleri', () => {
     // Back in the teacher's row: click it, "Kaldır", and ONE undo brings it back.
     await page.getByRole('button', { name: 'Öğretmen görünümü' }).click();
     await at.click();
+    // A study hour's menu is "Kaldır" alone (B6 adds nothing there).
+    await expect(page.getByRole('menu').getByRole('menuitem')).toHaveCount(1);
     await page.getByRole('menuitem', { name: 'Kaldır', exact: true }).click();
     await expect(at).not.toHaveClass(/study/);
     await expect(page.locator('.toast').last()).toContainText('Soru çözüm saati kaldırıldı');
@@ -100,6 +101,50 @@ test.describe('Soru çözüm saatleri', () => {
     await expect(
       page.locator('.print-page', { has: page.locator('td.p-study') }),
     ).not.toContainText('sınıfı');
+  });
+
+  test('Her gün bu saat: dersi ve kapalı saati olan günleri atlıyor, tek Geri al hepsini kaldırıyor (B6)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await openWithSample(page);
+    await page.getByRole('button', { name: 'Kalanı diz', exact: true }).click();
+    await expect(page.locator('.reason-bar.ok, .reason-bar.bad')).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Tamam', exact: true }).click();
+
+    const cell = page.locator('table.grid td[data-slot="free"]').first();
+    const teacherId = (await cell.getAttribute('data-row'))!;
+    const hour = Number(await cell.getAttribute('data-hour'));
+    const before = await settledText(page);
+    const row = page.locator(`tr[data-row-id="${teacherId}"]`);
+    // The days the rule allows (B4: no lesson of this teacher, not closed) are
+    // the row's free cells at that hour; the rest are skipped.
+    const days = new Set(
+      await row
+        .locator('td[data-day]')
+        .evaluateAll((tds) => tds.map((td) => (td as HTMLElement).dataset.day)),
+    ).size;
+    const free = (
+      await row
+        .locator(`td[data-slot="free"][data-hour="${hour}"]`)
+        .evaluateAll((tds) => tds.map((td) => Number((td as HTMLElement).dataset.day)))
+    ).sort((a, b) => a - b);
+    expect(free.length).toBeGreaterThan(1);
+
+    await cell.click();
+    await page.getByRole('menuitem', { name: 'Her gün bu saat' }).click();
+    const toast = page.locator('.toast').last();
+    await expect(toast).toContainText(`Soru çözüm saati ${free.length} güne eklendi`);
+    if (free.length < days) await expect(toast).toContainText('Atlanan:');
+    else await expect(toast).not.toContainText('Atlanan:');
+    await expect(row.locator(`td.study[data-hour="${hour}"]`)).toHaveCount(free.length);
+    await expect
+      .poll(async () => studyKeys(await savedState(page, before)).sort())
+      .toEqual(free.map((g) => `${teacherId}|${g}|${hour}`).sort());
+
+    // ONE undo takes every day back.
+    await toast.getByRole('button', { name: 'Geri al' }).click();
+    await expect(row.locator('td.study')).toHaveCount(0);
   });
 
   test('dersi olan saate tık menü açmıyor, boş hücreye sağ tık da', async ({ page }) => {

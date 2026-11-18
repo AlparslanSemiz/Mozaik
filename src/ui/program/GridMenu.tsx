@@ -4,7 +4,7 @@
 // only draws it and hands each choice back to Program.
 
 import * as ContextMenu from '@radix-ui/react-context-menu';
-import { BookOpenCheck, Move, Pencil, Pin, PinOff, Trash2 } from 'lucide-react';
+import { BookOpenCheck, CopyPlus, Move, Pencil, Pin, PinOff, Trash2 } from 'lucide-react';
 import type { Id } from '../../leaf/model';
 import type { InspectKind } from '../../pure/entities';
 import type { MenuFacts } from '../../pure/program';
@@ -25,6 +25,8 @@ interface Props {
   togglePin: () => void;
   /** The click menu of an empty hour (B5): make it question solving, or take it away. */
   studySet: (rowId: string, day: number, hour: number, on: boolean) => void;
+  /** The same hour of that teacher on every day it can go (B6). */
+  studyEveryDay: (rowId: string, hour: number) => void;
 }
 
 export default function GridMenu({
@@ -37,6 +39,7 @@ export default function GridMenu({
   inspect,
   togglePin,
   studySet,
+  studyEveryDay,
 }: Props) {
   const t = useT();
   const { at: menuAt, pinned: menuPinned, lessonId: menuLessonId, lesson: menuLesson } = facts;
@@ -44,8 +47,8 @@ export default function GridMenu({
   return (
     <ContextMenu.Portal container={container}>
       <ContextMenu.Content className="menu" collisionPadding={8}>
-        {/* A click on an empty hour of a teacher's row (B5): ONE item, so it
-            takes two taps to add one and cannot happen by accident. */}
+        {/* A click on an empty hour of a teacher's row (B5): nothing is
+            added until an item is chosen, so it cannot happen by accident. */}
         {menuAt !== null && facts.slot !== null && (
           <ContextMenu.Item
             className="menu-item"
@@ -58,6 +61,18 @@ export default function GridMenu({
               <Trash2 size={15} strokeWidth={2} aria-hidden="true" />
             )}
             {facts.slot === 'free' ? t('Soru çözüm saati') : t('Kaldır')}
+          </ContextMenu.Item>
+        )}
+        {/* B6: the same, on every day this hour can take one. Absent when
+            only the clicked day could: then it is the item above. */}
+        {menuAt !== null && facts.everyDay && (
+          <ContextMenu.Item
+            className="menu-item"
+            disabled={running}
+            onSelect={() => studyEveryDay(menuAt.rowId, menuAt.hour)}
+          >
+            <CopyPlus size={15} aria-hidden="true" />
+            {t('Her gün bu saat')}
           </ContextMenu.Item>
         )}
         {menuAt !== null && facts.slot === null && (

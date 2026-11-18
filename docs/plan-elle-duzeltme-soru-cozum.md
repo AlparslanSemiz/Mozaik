@@ -1,6 +1,6 @@
 # Plan · Elle düzeltme ve soru çözüm saatleri
 
-Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6 plan; açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
+Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
 Bu dosya işin niçinini ve önerilen yolu tutar; uygulamaya geçerken maddeler [TODO.md](TODO.md)'ye
 numaralı olarak taşınır, verilen kararlar [DECISIONS.md](DECISIONS.md)'ye yazılır.
 
@@ -80,6 +80,12 @@ silinir. Yapılmayan: B6, A3, A4, A5.
 **Yapıldı: B8, B10** (`soru-cozum/ciktilar`, 2026-11-19): öğretmen kâğıdı (Yazdır, kişinin sayfasından
 Yazdır, PDF, WhatsApp'a giden PDF, e-posta metni) dersi olmayan saatte `Soru çözüm` basar; italik, başlık grisi
 zemin. B10 "bütün öğretmenler" Yazdır'ın Öğretmenler kapsamıdır: tek tablo yok (tuzak 8). Açık bırakılanlar WORKLOG 2026-11-19'da.
+
+**Yapıldı: B6'nın ilk maddesi** (`soru-cozum/toplu`, 2026-11-19): boş saatin tık menüsünde ikinci madde `Her gün bu saat`
+(sağ tık değil: giriş yolu tık menüsü). O öğretmenin aynı saatini bütün günlerde soru çözümü yapar, dersi ya da kapalı
+saati olan günü atlar (B4, `studyBlocker`), tek geri al adımı; bildirim eklenen gün sayısını ve atlanan günleri söyler.
+Tıklanan günden başka eklenebilen gün yoksa madde görünmez. **Yapılmayan:** "Bu öğretmenin boş saatlerini göster"
+(babayla denenmeden yazılmaz).
 
 ### Ne
 

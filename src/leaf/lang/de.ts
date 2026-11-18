@@ -1827,6 +1827,9 @@ const DE: Sozluk = {
   "{kim}, {gun} {saat}. saat": "{kim}, {gun}, {saat}. Stunde",
   "Soru çözüm saati eklendi: {yer}.": "Aufgabenstunde hinzugefügt: {yer}.",
   "Soru çözüm saati kaldırıldı: {yer}.": "Aufgabenstunde entfernt: {yer}.",
+  "Her gün bu saat": "Jeden Tag zu dieser Stunde",
+  "Soru çözüm saati {n} güne eklendi.": "Aufgabenstunde an {n} {n:Tag|Tagen} hinzugefügt.",
+  "Atlanan: {gunler}.": "Übersprungen: {gunler}.",
 };
 
 registerSozluk("de", DE);

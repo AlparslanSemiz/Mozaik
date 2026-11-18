@@ -9,7 +9,7 @@ import { closeHours, makeWorld } from '../worlds';
 import { findViolations } from './rules';
 import { blocker, blockerDetail } from './engine';
 import { buildIndex, countPlacedHours } from './occupancy';
-import { addStudy, removeStudy, studyBlocker } from './study';
+import { addStudy, addStudyEveryDay, removeStudy, studyBlocker, studyDays } from './study';
 import { placementKey } from '../../leaf/model';
 
 // One teacher, two classes, one day of four hours. MÇ teaches 510 two hours
@@ -127,5 +127,59 @@ describe('B2/B3: sınıfı meşgul etmez, hiçbir sayıma girmez', () => {
     expect(countPlacedHours(d, 'l1')).toBe(0);
     expect(buildIndex(d).placedHours.size).toBe(0);
     expect(findViolations(d, buildIndex(d))).toEqual([]);
+  });
+});
+
+describe('B6: Her gün bu saat', () => {
+  // Three days: MÇ teaches 510 on day 0 hour 1, is closed on day 1 hour 1,
+  // and already solves questions on day 2 hour 1. Day 3 is free.
+  const week = () => {
+    const d = makeWorld({
+      days: 4,
+      hours: 3,
+      teachers: [
+        { id: 'tMC', short: 'Ali Bey' },
+        { id: 'tAV', short: 'AV' },
+      ],
+      classes: [{ id: 'c510', name: '510', roomId: null }],
+      lessons: [{ id: 'l1', classId: 'c510', teacherId: 'tMC', weeklyHours: 1 }],
+      placements: { [placementKey('c510', 0, 1)]: 'l1' },
+    });
+    return addStudy(closeHours(d, 'tMC', [[1, 1]]), 'tMC', 2, 1);
+  };
+
+  it('dersi olan ve kapalı günü atlıyor, zaten soru çözümü olanı saymıyor', () => {
+    expect(studyDays(week(), 'tMC', 1)).toEqual({ added: [3], skipped: [0, 1] });
+    // Another hour of the same teacher: every day but none skipped.
+    expect(studyDays(week(), 'tMC', 0)).toEqual({ added: [0, 1, 2, 3], skipped: [] });
+  });
+
+  it('yalnız eklenebilen günlere koyuyor, başka öğretmene ve saate dokunmuyor', () => {
+    const d = addStudyEveryDay(week(), 'tMC', 0);
+    expect(Object.keys(activeStudy(d)).sort()).toEqual([
+      'tMC|0|0',
+      'tMC|1|0',
+      'tMC|2|0',
+      'tMC|2|1',
+      'tMC|3|0',
+    ]);
+    expect(activePlacements(d)).toEqual(activePlacements(week()));
+    expect(d.unavailable).toEqual(week().unavailable);
+  });
+
+  it('hepsi tek durum değişikliğinde (tek geri al adımı), kaldırılınca önceki durum aynen dönüyor', () => {
+    const before = week();
+    const after = addStudyEveryDay(before, 'tMC', 0);
+    // Only the study map changed; removing what was added brings it back.
+    let back = after;
+    for (const g of [0, 1, 2, 3]) back = removeStudy(back, 'tMC', g, 0);
+    expect(back).toEqual(before);
+  });
+
+  it('eklenecek gün yoksa durum aynısı', () => {
+    let d = week();
+    d = addStudyEveryDay(d, 'tMC', 1);
+    expect(addStudyEveryDay(d, 'tMC', 1)).toBe(d);
+    expect(addStudyEveryDay(d, 'yok', 0)).toBe(d);
   });
 });

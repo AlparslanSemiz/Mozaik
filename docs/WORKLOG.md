@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta), brotli payı 329 B. Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi, brotli payı 76 B. Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,20 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · Soru çözüm saatleri, B6 `Her gün bu saat` (`soru-cozum/toplu`)
+
+Önce `soru-cozum/ciktilar`'da (4dd7641) 2026-11-19 girdisinin açığı kapandı: yalnız soru çözümü olan öğretmenin sayfası
+Çıktı özetinde artık "tamamen boş" sayılmıyor (sınıf sayfaları değişmedi, B9; gerileme testi `programScreen.test.tsx`).
+Bu dalda B6'nın ilk maddesi: boş saatin tık menüsünde ikinci madde `Her gün bu saat`. `studyDays` (dersi ya da kapalı saati
+olan gün atlanır, `studyBlocker` tek indeksle; zaten soru çözümü olan gün sayılmaz) ve `addStudyEveryDay` (tek durum değişikliği,
+tek geri al adımı). Bildirim: "Soru çözüm saati {n} güne eklendi." ve varsa "Atlanan: Salı, Pazar.", `Geri al` ile. Tıklanan
+günden başka eklenebilen gün yoksa madde görünmez (`MenuFacts.everyDay`). `Kaldır` menüsü değişmedi. "Boş saatleri göster"
+yazılmadı (babayla denenmeden). Dört sözlüğe üç cümle. **Boyut:** brotli 311 782 → 311 924 B (eşik 312 000, pay 76 B), ham
+1 206 115 → 1 207 541 B. İlk sürüm 312 102 B ile eşiği aştı; bildirimden öğretmen adı ve saat çıkarıldı, atlananlar cümlesi
+kısaldı (satır zaten görünür). **Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check, vitest, hizli, build +
+size-limit, Playwright `soru-cozum` + `yazdir` (`lockf -k -t 1800 ~/.mozaik-agir.lock`). **Açık:** "Bu öğretmenin boş saatlerini
+göster"; klavyeyle boş saate menü yolu hâlâ yok.
 
 ## 2026-11-19 · Soru çözüm saatleri, çıktılar B8 + B10 (`soru-cozum/ciktilar`)
 

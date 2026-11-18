@@ -199,6 +199,25 @@ describe('ızgara', () => {
     expect(describeMenu(withOne, buildIndex(withOne), 'teacher', null).slot).toBeNull();
   });
 
+  it('"Her gün bu saat" yalnız başka bir güne de eklenebiliyorsa (B6)', () => {
+    const d = makeWorld({
+      days: 2,
+      hours: 4,
+      teachers: [{ id: 'oMC', short: 'MÇ' }],
+      lessons: [{ id: 'L1', classId: 's510', teacherId: 'oMC', weeklyHours: 1 }],
+      placements: { [placementKey('s510', 0, 2)]: 'L1' },
+      unavailable: { [closedKey('oMC', 1, 3)]: 1 },
+    });
+    const everyDay = (view: 'teacher' | 'class', day: number, hour: number) =>
+      describeMenu(d, buildIndex(d), view, { rowId: 'oMC', day, hour }).everyDay;
+    expect(everyDay('teacher', 0, 1)).toBe(true);
+    // Day 0 has a lesson at hour 2: only day 1 could take it.
+    expect(everyDay('teacher', 1, 2)).toBe(false);
+    // Day 1 is closed at hour 3: only day 0.
+    expect(everyDay('teacher', 0, 3)).toBe(false);
+    expect(everyDay('class', 0, 1)).toBe(false);
+  });
+
   it('öğretmen görünümünde hücrenin sınıfı o saatteki dersten', () => {
     const d = makeWorld({
       teachers: [{ id: 'oMC', short: 'MÇ' }],
