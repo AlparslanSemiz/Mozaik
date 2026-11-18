@@ -306,7 +306,7 @@ export default function Print({
             ...drawnTeachers.map((teacher) => (
               <Sheet
                 key={teacher.id}
-                sheet={teacherSheet(state, ix, spans, teacher, options)}
+                sheet={teacherSheet(state, ix, spans, teacher, options, t)}
                 head={head}
                 colored={colored}
               />

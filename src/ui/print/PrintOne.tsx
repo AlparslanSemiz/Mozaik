@@ -67,7 +67,7 @@ export function PrintOne({
     const spans = blockSpans(state);
     if (kind === 'teacher') {
       const teacher = ix.teacherById.get(id);
-      return teacher === undefined ? null : teacherSheet(state, ix, spans, teacher, options);
+      return teacher === undefined ? null : teacherSheet(state, ix, spans, teacher, options, t);
     }
     const group = ix.classById.get(id);
     return group === undefined ? null : classSheet(state, ix, spans, group, options, t);

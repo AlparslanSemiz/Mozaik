@@ -1802,6 +1802,7 @@ const EN: Sozluk = {
   "Tam": "Full",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "So that nobody comes in for nothing on a day they are at school. Counted only in Timetable status.",
   "Kapatmak ya da açmak istediğiniz saate tıklayın.": "Click the hour you want to close or open.",
+  "Soru çözüm": "Question-solving",
   "Soru çözüm saati": "Question-solving hour",
   "SÇ": "QS",
   "Kaldır": "Remove",

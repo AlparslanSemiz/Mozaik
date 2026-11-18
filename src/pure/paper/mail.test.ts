@@ -4,6 +4,7 @@ import { MAILTO_SINIRI, teacherMail } from '.';
 import { t } from '../../leaf/i18n';
 import type { State } from '../../leaf/model';
 import { makeWorld } from '../worlds';
+import { replaceActiveGrid } from '../grid';
 
 function mailOf(state: State, teacher = 0) {
   return teacherMail(state, buildIndex(state), blockSpans(state), state.teachers[teacher]!, t);
@@ -39,6 +40,24 @@ function packed(days: number, hours: number, className = (i: number) => `${410 +
 }
 
 describe('öğretmenin haftası e-posta olarak', () => {
+  it('soru çözüm saati kendi satırında, ders satırları değişmeden (B8)', () => {
+    const w = makeWorld({
+      days: 2,
+      hours: 3,
+      lessons: [{ id: 'x1', classId: 's510', teacherId: 'oMC', weeklyHours: 1 }],
+      placements: { 's510|1|0': 'x1' },
+    });
+    const lines = (d: State) => {
+      const mail = mailOf(d);
+      if (typeof mail === 'string') throw new Error(mail);
+      return mail.body.split('\n');
+    };
+    const plain = lines(w);
+    const withStudy = lines(replaceActiveGrid(w, { study: { 'oMC|1|2': 1 } }));
+    expect(withStudy.filter((l) => !l.includes('Soru çözüm'))).toEqual(plain);
+    expect(withStudy.filter((l) => /^  3\. saat .*  Soru çözüm$/.test(l))).toHaveLength(1);
+  });
+
   it('kısa bir hafta tam biçimde: gün, ders numarası, zil saati, sınıf ve derslik', () => {
     const w = makeWorld({
       days: 2,

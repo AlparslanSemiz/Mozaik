@@ -5,6 +5,8 @@
 // is what sending a teacher their timetable needs (B3.8).
 
 import { blockSpans, buildIndex, placementKey } from '../constraints';
+import { replaceActiveGrid } from '../grid';
+import { closedKey } from '../../leaf/model';
 import { classSheet, paperName, sheetHead, teacherSheet, type SheetOptions } from './index';
 import { translate } from '../../leaf/i18n/i18n';
 import type { State } from '../../leaf/model/types';
@@ -46,7 +48,7 @@ function sheets(d: State, options: SheetOptions) {
   return {
     c510: classSheet(d, ix, spans, d.classes[1]!, options, t),
     c511: classSheet(d, ix, spans, d.classes[0]!, options, t),
-    mc: teacherSheet(d, ix, spans, d.teachers[0]!, options),
+    mc: teacherSheet(d, ix, spans, d.teachers[0]!, options, t),
   };
 }
 
@@ -127,6 +129,28 @@ describe('kâğıt modeli', () => {
     expect(sheets(named, { ...ALL, cellBottom: false }).c510.legend).toEqual([]);
     // A short form that IS the name explains nothing.
     expect(sheets(world(), ALL).c510.legend).toEqual([]);
+  });
+
+  it('soru çözümü öğretmen kâğıdında ayrı hücre, sınıf kâğıdında yok, ders sayısı aynı (B8, B9)', () => {
+    // MÇ: Çarşamba 1 is a study hour, Çarşamba 2 one that was closed later.
+    const plain = world();
+    const d = replaceActiveGrid(
+      { ...plain, unavailable: { [closedKey('oMC', 1, 1)]: 1 } },
+      { study: { [closedKey('oMC', 1, 0)]: 1, [closedKey('oMC', 1, 1)]: 1 } },
+    );
+    const on = sheets(d, ALL);
+    const çar = on.mc.days[1]!.cells;
+    expect(çar.slice(0, 2)).toEqual([
+      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: true },
+      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: true },
+    ]);
+    const lessons = (s: typeof on.mc) =>
+      s.days.flatMap((x) => x.cells).filter((c) => c.top !== null && !c.study).length;
+    expect(lessons(on.mc)).toBe(lessons(sheets(plain, ALL).mc));
+    expect(JSON.stringify([on.c510, on.c511])).toEqual(
+      JSON.stringify([sheets(plain, ALL).c510, sheets(plain, ALL).c511]),
+    );
+    expect(JSON.stringify([on.c510, on.c511])).not.toContain('Soru');
   });
 
   it('kaydedilen dosyanın adı: kim ve hangi gün, Windows’un kabul etmediği harfsiz', () => {

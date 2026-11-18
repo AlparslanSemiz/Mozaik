@@ -1815,6 +1815,7 @@ const ES: Sozluk = {
   "Tam": "Completo",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Que nadie venga al centro para nada el día que viene. Solo cuenta en el Estado del horario.",
   "Kapatmak ya da açmak istediğiniz saate tıklayın.": "Pulse la hora que quiera cerrar o abrir.",
+  "Soru çözüm": "Problemas",
   "Soru çözüm saati": "Hora de resolución de problemas",
   "SÇ": "RP",
   "Kaldır": "Quitar",

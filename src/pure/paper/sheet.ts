@@ -16,7 +16,7 @@ import {
   teacherSubjects,
 } from '../entities';
 import { closedKey, placementKey, type Index } from '../constraints';
-import { activePlacements } from '../grid';
+import { activePlacements, activeStudy } from '../grid';
 import { cellSpan } from './cut';
 import { dayStamp } from '../../leaf/app';
 import type { Vars } from '../../leaf/i18n';
@@ -51,6 +51,8 @@ export interface SheetCell {
   top: string | null;
   /** null = no second line at all (empty hour, or `cellBottom` off). */
   bottom: string | null;
+  /** A teacher's question-solving hour (v20, B8): not a lesson, drawn apart. */
+  study?: true;
 }
 
 export interface SheetDay {
@@ -204,14 +206,20 @@ export function classSheet(
   return sheet;
 }
 
-/** A teacher's week, the same shape. */
+/**
+ * A teacher's week, the same shape, with their question-solving hours (B8):
+ * "Soru çözüm" in an hour with no lesson, even one closed since. Only here;
+ * a class's sheet never has one (B9).
+ */
 export function teacherSheet(
   state: State,
   ix: Index,
   spans: Map<string, number>,
   teacher: Teacher,
   options: SheetOptions,
+  t: Translate,
 ): Sheet {
+  const study = activeStudy(state);
   return {
     id: teacher.id,
     color: teacher.color,
@@ -234,6 +242,17 @@ export function teacherSheet(
         // and this sheet is only another way of reading it.
         const span = cellSpan(spans, state, group?.id ?? '', g, s, day.longBreakAfter);
         if (span === 0) return;
+        if (group === undefined && study[closedKey(teacher.id, g, s)] !== undefined) {
+          cells.push({
+            span,
+            breakAfter: breakAfter(day.longBreakAfter, s),
+            color: null,
+            top: t('Soru çözüm'),
+            bottom: null,
+            study: true,
+          });
+          return;
+        }
         cells.push({
           span,
           breakAfter: breakAfter(day.longBreakAfter, s + span - 1),

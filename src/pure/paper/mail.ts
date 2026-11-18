@@ -59,13 +59,21 @@ interface Entry {
   room: string;
 }
 
-function entries(state: State, ix: Index, spans: Map<string, number>, teacher: Teacher): Entry[] {
-  const sheet = teacherSheet(state, ix, spans, teacher, {
-    clock: false,
-    school: false,
-    credits: false,
-    cellBottom: true,
-  });
+function entries(
+  state: State,
+  ix: Index,
+  spans: Map<string, number>,
+  teacher: Teacher,
+  t: Translate,
+): Entry[] {
+  const sheet = teacherSheet(
+    state,
+    ix,
+    spans,
+    teacher,
+    { clock: false, school: false, credits: false, cellBottom: true },
+    t,
+  );
   const out: Entry[] = [];
   sheet.days.forEach((day, g) => {
     let s = 0;
@@ -96,7 +104,7 @@ export function teacherMail(
   teacher: Teacher,
   t: Translate,
 ): TeacherMail | 'empty' | 'tooLong' {
-  const week = entries(state, ix, spans, teacher);
+  const week = entries(state, ix, spans, teacher, t);
   if (week.length === 0) return 'empty';
   const { days, hours, bell, schoolName } = state.settings;
   const label = (e: Entry) =>

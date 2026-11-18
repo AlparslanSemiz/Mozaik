@@ -44,7 +44,7 @@ export function sheetFile(
   const group = kind === 'class' ? ix.classById.get(id) : undefined;
   const sheet =
     teacher !== undefined
-      ? teacherSheet(state, ix, spans, teacher, options)
+      ? teacherSheet(state, ix, spans, teacher, options, t)
       : group !== undefined
         ? classSheet(state, ix, spans, group, options, t)
         : null;

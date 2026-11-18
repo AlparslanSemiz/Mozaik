@@ -1816,6 +1816,7 @@ const DE: Sozluk = {
   "Tam": "Voll",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Wer an die Schule kommt, soll nicht für wenig kommen. Zählt nur im Status des Stundenplans.",
   "Kapatmak ya da açmak istediğiniz saate tıklayın.": "Klicken Sie auf die Stunde, die Sie sperren oder freigeben möchten.",
+  "Soru çözüm": "Aufgaben",
   "Soru çözüm saati": "Aufgabenstunde",
   "SÇ": "AS",
   "Kaldır": "Entfernen",
