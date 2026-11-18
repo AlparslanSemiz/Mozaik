@@ -78,8 +78,12 @@ export function attachRoving(box: HTMLElement, opts: RovingOptions): () => void 
     if (to !== from) go(to);
   }
 
-  function pointerdown() {
+  function pointerdown(e: PointerEvent) {
     pressed = true;
+    // A pressed item that cannot take focus (an empty hour) is still where the
+    // reader is: a menu it opened hands focus back to the box, and that must
+    // land here, not on the first cell.
+    last = opts.item(e.target as Element) ?? last;
     setTimeout(() => {
       pressed = false;
     }, 0);

@@ -251,3 +251,27 @@ test.describe('96. Klavyeyle müsaitlik', () => {
     await expect(closed).toHaveCount(1);
   });
 });
+
+test('fareyle açılan boş saat menüsü Esc ile kapanınca odak tıklanan saatte, ilk hücrede değil', async ({
+  page,
+}) => {
+  await loadWorld(
+    page,
+    makeWorld({
+      days: 2,
+      hours: 3,
+      teachers: [{ id: 'tA', short: 'Ali Bey' }],
+      classes: [{ id: 'c1', name: '510', roomId: null }],
+      lessons: [{ id: 'l1', classId: 'c1', teacherId: 'tA', weeklyHours: 1 }],
+      placements: { 'c1|0|0': 'l1' },
+    }),
+  );
+  const cell = page.locator(`${grid} td[data-day="1"][data-hour="2"]`);
+  await cell.click();
+  const menu = page.getByRole('menu');
+  await expect(menu.getByRole('menuitem').first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(cell).toBeFocused();
+  await expect(cell).toHaveAttribute('aria-label', /^Çarşamba 3\. saat, .+, boş$/);
+});
