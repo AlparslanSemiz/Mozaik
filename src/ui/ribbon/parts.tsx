@@ -47,6 +47,8 @@ export interface StripContext extends RibbonProps {
   dialogs: ReturnType<typeof useDialogs>;
   /** A notice, and the undo its "Geri al" button runs (SD1). */
   notify: ReturnType<typeof useToast>;
+  /** Said to a screen reader only, for what the eye sees anyway (A4's mark). */
+  announce: (text: string) => void;
   undoIf: (expected: PlanState) => boolean;
   /** Before a deletion: the plan as it is, where a reload finds it (SD1).
       `quiet` for a relaid week: kept, never offered at the next start. */

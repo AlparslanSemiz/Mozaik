@@ -50,7 +50,7 @@
 
 import { useDeferredValue, useMemo } from 'react';
 import { describeStrip } from '../../pure/program';
-import { useDialogs, useKeepBefore, useT, useToast, useUndoIf } from '../common';
+import { useAnnounce, useDialogs, useKeepBefore, useT, useToast, useUndoIf } from '../common';
 import type { RibbonProps, StripContext } from './parts';
 import { peopleStrip } from './PeopleStrip';
 import { printStrip } from './PrintStrip';
@@ -62,6 +62,7 @@ export default function Ribbon(props: RibbonProps) {
   const t = useT();
   const dialogs = useDialogs();
   const notify = useToast();
+  const announce = useAnnounce();
   const undoIf = useUndoIf();
   const keepBefore = useKeepBefore();
   // The Program strip's counts walk every lesson's blocks (~4.5 ms on the
@@ -82,7 +83,7 @@ export default function Ribbon(props: RibbonProps) {
   // having only if it gives the row back whole. The way back is in the top bar.
   if (!open) return null;
 
-  const c: StripContext = { ...props, t, dialogs, notify, undoIf, keepBefore, strip };
+  const c: StripContext = { ...props, t, dialogs, notify, announce, undoIf, keepBefore, strip };
   if (ui.tab === 'program') return programStrip(c);
   if (ui.tab === 'teachers' || ui.tab === 'classes') return peopleStrip(c);
   if (ui.tab === 'print') return printStrip(c);

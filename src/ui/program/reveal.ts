@@ -50,7 +50,7 @@ function mark(el: HTMLElement) {
  * cells are one mark too: the strip's "N sabit ders" (A4) lights every pinned
  * card's cell where it stands, without scrolling.
  */
-export function markAll(els: Iterable<Element | null>) {
+function markAll(els: Iterable<Element | null>) {
   for (const old of document.querySelectorAll('[data-reveal]')) old.removeAttribute('data-reveal');
   const marked = [...els].filter((el) => el !== null);
   for (const el of marked) el.setAttribute('data-reveal', '');
@@ -58,6 +58,27 @@ export function markAll(els: Iterable<Element | null>) {
   unmark = window.setTimeout(() => {
     for (const el of marked) el.removeAttribute('data-reveal');
   }, MARK_MS);
+}
+
+/**
+ * A4's "N sabit ders": every pinned card's cell, and when none of them is on
+ * screen the first one brought in (no `behavior`: the grid's own scroll
+ * setting decides, so less motion is no motion, pitfall 57).
+ */
+export function markPinned() {
+  const cells = [...document.querySelectorAll('table.grid .card.pinned')].map((c) =>
+    c.closest('td')!,
+  );
+  markAll(cells);
+  const box = document.querySelector('.grid-wrap')?.getBoundingClientRect();
+  const seen = (r: DOMRect) =>
+    box !== undefined &&
+    r.right > box.left &&
+    r.left < box.right &&
+    r.bottom > box.top &&
+    r.top < box.bottom;
+  if (!cells.some((td) => seen(td.getBoundingClientRect())))
+    cells[0]?.scrollIntoView({ block: 'center', inline: 'center' });
 }
 
 /**

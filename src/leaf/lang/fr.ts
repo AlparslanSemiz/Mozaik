@@ -1270,6 +1270,7 @@ const FR: Sozluk = {
   "Bütün dersleri sabitle": "Épingler tous les cours",
   "Bütün sabitlemeleri kaldır": "Tout détacher",
   "{n} sabit ders": "{n} {n:cours épinglé|cours épinglés}",
+  "{n} sabit ders vurgulandı.": "{n} {n:cours épinglé mis en évidence|cours épinglés mis en évidence}.",
   "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş": "Le cours de {sinif} le {gun}, heure {saat}, est épinglé",
   "{ust} {alt}: buraya sabitle": "{ust} {alt} : épingler ici",
   "{ust} {alt}: sabitlemeyi kaldır": "{ust} {alt} : détacher",

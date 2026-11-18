@@ -1263,6 +1263,7 @@ const ES: Sozluk = {
   "Bütün dersleri sabitle": "Fijar todas las clases",
   "Bütün sabitlemeleri kaldır": "Soltar todas las fijaciones",
   "{n} sabit ders": "{n} {n:clase fijada|clases fijadas}",
+  "{n} sabit ders vurgulandı.": "{n} {n:clase fijada resaltada|clases fijadas resaltadas}.",
   "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş": "La clase del grupo {sinif} el {gun} a la hora {saat} está fijada",
   "{ust} {alt}: buraya sabitle": "{ust} {alt}: fijar aquí",
   "{ust} {alt}: sabitlemeyi kaldır": "{ust} {alt}: soltar",

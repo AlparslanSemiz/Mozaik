@@ -11,5 +11,5 @@ export { default as Program } from './Program';
 export { default as ProblemList } from './ProblemList';
 export { InspectorProvider, useInspect } from './Inspector';
 export { LessonEditProvider, useLessonEdit } from './LessonEdit';
-export { markAll } from './reveal';
+export { markPinned } from './reveal';
 export { KIND_ICON, STEPS, classIcon, lessonIcon, teacherIcon } from './steps';

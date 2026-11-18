@@ -1264,6 +1264,7 @@ const DE: Sozluk = {
   "Bütün dersleri sabitle": "Alle Stunden anheften",
   "Bütün sabitlemeleri kaldır": "Alle Anheftungen lösen",
   "{n} sabit ders": "{n} {n:angeheftete Stunde|angeheftete Stunden}",
+  "{n} sabit ders vurgulandı.": "{n} {n:angeheftete Stunde|angeheftete Stunden} hervorgehoben.",
   "{sinif} sınıfının {gun} {saat}. saatindeki ders sabitlenmiş": "Die Stunde von {sinif} am {gun}, {saat}. Stunde, ist angeheftet",
   "{ust} {alt}: buraya sabitle": "{ust} {alt}: hier anheften",
   "{ust} {alt}: sabitlemeyi kaldır": "{ust} {alt}: Anheftung lösen",

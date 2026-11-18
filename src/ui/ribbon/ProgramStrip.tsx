@@ -17,7 +17,7 @@ import type { ProgramColorMode, View } from '../../platform/prefs';
 import { activeProgram, keepPinnedOnly, removeProgram } from '../../pure/grid';
 import { sanitize, togglePinAll } from '../../pure/constraints';
 import { describeStrip, movedNotice } from '../../pure/program';
-import { classIcon, markAll, teacherIcon } from '../program';
+import { classIcon, markPinned, teacherIcon } from '../program';
 import { DateChip } from '../dated';
 import { MoreItem, MoreMenu, MoreRadio, MoreSep, MoreSub } from '../common';
 import { Group, ICON, Sep, Spacer, type StripContext } from './parts';
@@ -186,6 +186,7 @@ export function programStrip({
   setProgramColor,
   t,
   notify,
+  announce,
   undoIf,
   keepBefore,
   strip,
@@ -344,11 +345,10 @@ export function programStrip({
       {pinnedBlocks > 0 && (
         <button
           className="btn"
-          onClick={() =>
-            markAll(
-              [...document.querySelectorAll('table.grid .card.pinned')].map((c) => c.closest('td')),
-            )
-          }
+          onClick={() => {
+            markPinned();
+            announce(t('{n} sabit ders vurgulandı.', { n: pinnedBlocks }));
+          }}
         >
           <Pin {...ICON} />
           {t('{n} sabit ders', { n: pinnedBlocks })}
