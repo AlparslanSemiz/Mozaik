@@ -141,8 +141,8 @@ describe('kâğıt modeli', () => {
     const on = sheets(d, ALL);
     const çar = on.mc.days[1]!.cells;
     expect(çar.slice(0, 2)).toEqual([
-      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: true },
-      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: true },
+      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: 'SÇ' },
+      { span: 1, breakAfter: false, color: null, top: 'Soru çözüm', bottom: null, study: 'SÇ' },
     ]);
     const lessons = (s: typeof on.mc) =>
       s.days.flatMap((x) => x.cells).filter((c) => c.top !== null && !c.study).length;

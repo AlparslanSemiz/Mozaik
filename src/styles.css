@@ -6183,6 +6183,17 @@ table.print td.p-study .p-top {
   font-style: italic;
 }
 
+/* Four to a sheet a column is ~26 px wide and no language's word fits it
+   (German "Aufgaben" ran into the next hour): the grid's abbreviation there. */
+table.print td .p-short,
+.print-area[data-per='4'] td.p-study .p-top:not(.p-short) {
+  display: none;
+}
+
+.print-area[data-per='4'] td.p-study .p-short {
+  display: block;
+}
+
 /* Start-end time under the lesson number in the printed hour column. */
 
 /* Who the codes are, on a class sheet. The LAST child of `.print-page`, so

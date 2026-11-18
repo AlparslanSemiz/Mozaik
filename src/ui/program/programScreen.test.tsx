@@ -801,7 +801,8 @@ describe('soru çözüm saatleri (B5, B7, B9)', () => {
   it('bütün öğretmen sayfaları soru çözümünü taşıyor, aynı baskıdaki sınıf sayfaları taşımıyor (B10, B9)', () => {
     drawPrint(studying(), 'both');
     const pages = [...container.querySelectorAll('.print-page')];
-    const study = (page: Element) => [...page.querySelectorAll('td.p-study')].map(text);
+    const study = (page: Element) =>
+      [...page.querySelectorAll('td.p-study .p-top:not(.p-short)')].map(text);
     const of = (title: string) => pages.find((p) => text(p.querySelector('h2')).includes(title))!;
     expect(study(of('ZK (ZK)'))).toEqual(['Soru çözüm']);
     expect(study(of('Ayşe Yılmaz (AY)'))).toEqual(['Soru çözüm']);

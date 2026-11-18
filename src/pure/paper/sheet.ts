@@ -51,8 +51,12 @@ export interface SheetCell {
   top: string | null;
   /** null = no second line at all (empty hour, or `cellBottom` off). */
   bottom: string | null;
-  /** A teacher's question-solving hour (v20, B8): not a lesson, drawn apart. */
-  study?: true;
+  /**
+   * A teacher's question-solving hour (v20, B8): not a lesson, drawn apart.
+   * The grid's abbreviation, written instead of `top` four to a sheet, where the
+   * word does not fit a column.
+   */
+  study?: string;
 }
 
 export interface SheetDay {
@@ -249,7 +253,7 @@ export function teacherSheet(
             color: null,
             top: t('Soru çözüm'),
             bottom: null,
-            study: true,
+            study: t('SÇ'),
           });
           return;
         }

@@ -91,6 +91,7 @@ export default function Sheet({ sheet, head, colored }: Props) {
                   {cell.top !== null && (
                     <>
                       <span className="p-top">{cell.top}</span>
+                      {cell.study && <span className="p-top p-short">{cell.study}</span>}
                       {cell.bottom !== null && <span className="p-bottom">{cell.bottom}</span>}
                     </>
                   )}
