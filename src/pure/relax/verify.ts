@@ -24,7 +24,7 @@ import {
   placedBlocks,
 } from '../constraints';
 import { setAvailability, setTeacherLimit, updateLesson } from '../entities';
-import { activePinned, activePlacements, replaceActiveGrid } from '../grid';
+import { activePinned, activePlacements, activeStudy, replaceActiveGrid } from '../grid';
 import { fixedCells } from '../solver';
 import { DEFAULTS, type RelaxOptions, type Suggestion } from './options';
 
@@ -149,6 +149,10 @@ export function verifySuggestion(
   for (const key of Object.keys(applied.unavailable)) {
     if (base.unavailable[key] === undefined) problems.push(`yeni kapalı saat: ${key}`);
   }
+  // A question-solving hour is not a closed hour: no change may name one to open.
+  const study = activeStudy(base);
+  for (const key of named)
+    if (study[key] !== undefined) problems.push(`soru çözüm saati açıldı: ${key}`);
 
   // 1b. A lesson changed hands only where a change says so, and only within its subject.
   const handed = new Map(
