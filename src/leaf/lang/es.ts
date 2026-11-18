@@ -1829,6 +1829,8 @@ const ES: Sozluk = {
   "Her gün bu saat": "Cada día a esta hora",
   "Soru çözüm saati {n} güne eklendi.": "Hora de resolución de problemas añadida en {n} {n:día|días}.",
   "Atlanan: {gunler}.": "Omitidos: {gunler}.",
+  "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "¿Mover la clase de {ders} del grupo {sinif} al {gun}, hora {saat}?",
+  "Kaydır ve koy": "Mover y colocar",
 };
 
 registerSozluk("es", ES);

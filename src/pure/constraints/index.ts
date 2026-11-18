@@ -34,6 +34,7 @@ export {
   type SwapResult,
   type DropRequest,
 } from './drop';
+export { findNudge, applyNudge, nudgeText, type Nudge, type NudgeRequest } from './nudge';
 export { closedConflicts, type ClosedConflict } from './closed';
 export { studyBlocker, addStudy, addStudyEveryDay, removeStudy } from './study';
 export { sanitize } from './sanitize';

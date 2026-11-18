@@ -68,8 +68,8 @@ export interface KeyMove {
   place: (day: number, hour: number) => string;
   /** Said once, when the card is picked up: what is in the hand and which keys put it down. */
   intro: string;
-  /** Enter on a refused cell: the reason, said again. */
-  onRefuse: (why: string) => void;
+  /** Enter on a refused cell: the reason, said again, with the drag and the cell (A3). */
+  onRefuse: (why: string, data?: DragData, day?: number, hour?: number) => void;
   /** Ended without a drop: Esc, Tab, a click or another key. `byTab`: focus is already leaving. */
   onCancel: (byTab: boolean) => void;
   /** Let go on a droppable cell, after `drop()` has run. */
@@ -151,7 +151,7 @@ const REFUSAL_STAYS = 5500;
 export function useDrag(
   drop: (data: DragData, day: number, hour: number) => void,
   /** The pointer let go on a cell that refuses: why. The keyboard says the same through `KeyMove.onRefuse`. */
-  onRefuse?: (why: string) => void,
+  onRefuse?: (why: string, data?: DragData, day?: number, hour?: number) => void,
 ) {
   const data = useRef<DragData | null>(null);
   const ghost = useRef<HTMLDivElement | null>(null);
@@ -661,7 +661,7 @@ export function useDrag(
         } else {
           const why = verdict?.blocked ?? t('Bu hücreye bırakılamaz');
           refusal.current.why = why;
-          onRefuse?.(why);
+          onRefuse?.(why, d, target.day, target.hour);
         }
       }
       finish();
@@ -808,7 +808,12 @@ export function useDrag(
           finish();
           keys.onDrop(stop.day, stop.hour);
         } else {
-          keys.onRefuse(verdict?.blocked ?? t('Bu hücreye bırakılamaz'));
+          keys.onRefuse(
+            verdict?.blocked ?? t('Bu hücreye bırakılamaz'),
+            dragging,
+            stop.day,
+            stop.hour,
+          );
         }
       } else if (e.ctrlKey || e.metaKey || e.altKey) {
         // Ctrl+Z, Alt+5 and the rest would change the plan or the screen under
@@ -821,7 +826,10 @@ export function useDrag(
       e.preventDefault();
       e.stopPropagation();
     };
-    const onPointer = () => end();
+    // A press on a notice (A3's "Kaydır ve koy") ends the move quietly: a
+    // "vazgeçildi" notice would push the button out from under the pointer.
+    const onPointer = (e: PointerEvent) =>
+      (e.target as Element | null)?.closest?.('.toast') ? finish() : end();
 
     window.addEventListener('keydown', onKeys, { capture: true });
     window.addEventListener('pointerdown', onPointer, { capture: true });
