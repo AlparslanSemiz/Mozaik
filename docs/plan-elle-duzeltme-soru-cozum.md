@@ -75,7 +75,7 @@ bildirim yalnız sebebi söyler. Fare ve klavye (Enter) aynı ret yolundan geçe
 **Yapıldı: A4** (`elle/degisiklik`, 2026-11-19): şeritte tarih çipinin yanında, yalnız sabit blok varken
 `12 sabit ders`. Sözcük "elle" değil "sabit": `pinned` elle konanı (A1, A3) `Bütün dersleri sabitle`'den ayırmıyor ve
 şema değişmedi, yani sayı sabit blokları sayar (`describeStrip().pinnedBlocks`; iki saatlik blok bir ders). Basınca
-ızgaradaki sabit kartların hücreleri Kontrol'ün `Göster`'inin işaretiyle (`data-reveal`, `markAll`) 2,4 sn işaretlenir;
+ızgaradaki sabit kartların hücreleri Kontrol'ün `Göster`'inin işaretiyle (`data-reveal`, `markPinned`) 2,4 sn işaretlenir;
 az hareket tercihinde işaret yanıp sönmez, durur. Ayrı ekran yok.
 
 ---
@@ -91,7 +91,7 @@ geçmediğini sabitleyen test). Gün ya da saat kalkınca anahtarlar `placements
 silinir. Yapılmayan: B6, A3, A4, A5 (A3 sonra yapıldı, yukarıda).
 
 **Yapıldı: B8, B10** (`soru-cozum/ciktilar`, 2026-11-19): öğretmen kâğıdı (Yazdır, kişinin sayfasından
-Yazdır, PDF, WhatsApp'a giden PDF, e-posta metni) dersi olmayan saatte `Soru çözüm` basar; italik, başlık grisi
+Yazdır, PDF, WhatsApp'a giden PDF, e-posta metni) dersi olmayan saatte `Soru çözümü` basar (sayfa başına dörtte `SÇ`; inceleme turu 1); italik, başlık grisi
 zemin. B10 "bütün öğretmenler" Yazdır'ın Öğretmenler kapsamıdır: tek tablo yok (tuzak 8). Açık bırakılanlar WORKLOG 2026-11-19'da.
 
 **Yapıldı: B6'nın ilk maddesi** (`soru-cozum/toplu`, 2026-11-19): boş saatin tık menüsünde ikinci madde `Her gün bu saat`

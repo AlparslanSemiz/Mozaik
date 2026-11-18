@@ -216,9 +216,10 @@ export function taughtOn(d: State, iso: string) {
  * The date's hours that change: its teacher is away, or a change was made to
  * it on its own. Each comes with the teachers free then (not teaching, not
  * covering another hour, not closed, not in a question-solving hour, not
- * away; a class away frees its teacher), best first: the same subject, then the fewest covers this week,
- * then those at school that day anyway; and with the hours of the same day the
- * lesson could move to.
+ * away; a class away frees its teacher), best first: the same subject, then
+ * the fewest covers this week, then those at school that day anyway; and with
+ * the hours of the same day the lesson could move to (its teacher's
+ * question-solving hours left out too).
  */
 export function coverRows(d: State, iso: string): CoverRow[] {
   const day = dayOf(d, iso);
