@@ -87,3 +87,33 @@ test('klavyeyle taşırken başka bildirimin düğmesi taşımayı bitirir, sonr
   // Before the fix the stale place of the keyboard's move rode along: "…sabitlendi: Çarşamba 2. saat."
   await expect(page.locator('.toast').last()).toContainText('Matematik yerleşti ve sabitlendi. ');
 });
+
+test('klavyeyle Kaydır ve koy: odak yerleşen dersin hücresine gidiyor, sayfanın başına değil', async ({
+  page,
+}) => {
+  await loadWorld(page, world);
+  await page.locator('.pool-card').first().focus();
+  await page.keyboard.press('t');
+  await expect(page.locator('.reason-bar')).toContainText('alındı');
+  // The target walks from the first droppable hour (Salı 2.) to Salı 1., refused.
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  const offer = page.locator('.toast', { hasText: 'kaydırılsın mı?' });
+  await expect(offer).toBeVisible();
+  // Tab leaves the move; the notice's button is reached from the pool card.
+  await page.keyboard.press('Tab');
+  await offer.getByRole('button', { name: 'Kaydır ve koy' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.toast').last()).toContainText('yerleşti ve sabitlendi');
+  // Before the fix: the pool card it came from was placed, so focus fell to the page's top.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const td = document.activeElement?.closest<HTMLElement>('td');
+        return td
+          ? `${td.dataset.row}|${td.dataset.day}|${td.dataset.hour}`
+          : document.activeElement?.tagName;
+      }),
+    )
+    .toBe('tMC|0|0');
+});

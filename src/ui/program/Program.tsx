@@ -257,6 +257,14 @@ function Program({
         run,
         expected: state,
         apart: true,
+        // The card it was picked up from is placed now, so gone a frame later:
+        // then the lesson's new cell, not the page's top.
+        land: () =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+              if (document.activeElement === document.body) focusCellSoon(data!.rowId, day, hour);
+            }),
+          ),
       });
     },
     [change, ix, notify, state, undoIf, t],

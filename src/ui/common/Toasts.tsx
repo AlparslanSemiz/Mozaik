@@ -57,6 +57,8 @@ export interface ToastAction {
   expected?: unknown;
   /** Ctrl+Z does not reverse this one (a plan switch is no history step): no hidden "Ctrl+Z" line. */
   apart?: boolean;
+  /** Called after the press, once focus went back where it came from: that place may be about to go (a placed pool card). */
+  land?: () => void;
 }
 
 interface Toast {
@@ -352,6 +354,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       const done = toast.action?.run();
                       drop(toast.id);
                       if (cameFrom.current?.isConnected === true) cameFrom.current.focus();
+                      toast.action?.land?.();
                       if (done === false) {
                         notify(
                           t('Arada başka bir değişiklik oldu. Ctrl+Z ile adım adım geri alın.'),
