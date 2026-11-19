@@ -137,6 +137,7 @@ test.describe('İkame', () => {
 
   test('tarihli değişiklikleri taşıyan plan dosyası yeniden açılıyor, hafta geri alınıyor', async ({
     page,
+    browserName,
   }) => {
     const w = {
       ...world(),
@@ -150,7 +151,14 @@ test.describe('İkame', () => {
     expect((JSON.parse(before) as State).dated).toEqual(w.dated);
 
     const chip = page.getByRole('button', { name: 'Bu hafta: 17–18 Kasım, 1 değişiklik' });
-    await chip.click();
+    // WebKit (Safari, iPad) does not focus a button on a click or a tap, so a
+    // dialog opened by the mouse has no opener to go back to and the keyboard
+    // lands on <main> (useReturnFocus's fallback). Opened from the keyboard,
+    // the way back to the chip is the one to check there.
+    if (browserName === 'webkit') {
+      await chip.focus();
+      await page.keyboard.press('Enter');
+    } else await chip.click();
     const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
     await expect(day.getByRole('combobox', { name: 'Yerine: 1 · 510' })).toHaveValue('-');
     await day.getByRole('button', { name: 'Bu haftanın değişikliklerini sil' }).click();
@@ -247,20 +255,25 @@ test.describe('İkame', () => {
     await page.getByRole('button', { name: /^Bu hafta/ }).click();
     const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
     const box = day.getByLabel('Son gün: Ayşe Yılmaz');
-    await box.focus();
-    // The day's segment. Esc on a typed draft takes the draft back, and only
-    // that. Chromium's only: Firefox reports no value for the "2" (no draft),
-    // so its Esc closes the window as anywhere else.
-    await page.keyboard.press('Tab');
-    if (browserName === 'chromium') {
+    // The day's segment. Playwright's Chromium and Firefox lay the box out as
+    // month/day/year whatever the locale, so the day is one Tab in; WebKit
+    // follows tr-TR (day.month.year) and starts on the day.
+    const toDay = async () => {
+      await box.focus();
+      if (browserName !== 'webkit') await page.keyboard.press('Tab');
+    };
+    await toDay();
+    // Esc on a typed draft takes the draft back, and only that. Not in
+    // Firefox: it reports no value for the "2" (no draft), so its Esc closes
+    // the window as anywhere else. WebKit, like Chromium, reports the 2nd.
+    if (browserName !== 'firefox') {
       await page.keyboard.type('2');
       await page.keyboard.press('Escape');
       await expect(day).toBeVisible();
       await expect(box).toHaveValue('2026-11-18');
       // "2" and "5" as two keys, from the box's start again.
       await box.blur();
-      await box.focus();
-      await page.keyboard.press('Tab');
+      await toDay();
     }
     await page.keyboard.type('25', { delay: 150 });
     // Typed, not forgotten: the box shows it, and the row is still there.

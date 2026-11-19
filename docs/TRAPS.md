@@ -815,8 +815,8 @@ tam bir tarihtir. Tarih sayfasının `Son gün`ü her değeri yazıyordu; 28 Eki
 Kasım yokluğu 2 Kasım'da bitti, 4, 10 ve 17 Kasım'ın ikameleri sessizce silindi
 ve satır sayfadan gitti (inceleme 3, bulgu 1). Değeri yazmamak da çare değil:
 kontrollü kutu kayıttaki değere geri döner, yazılan rakam unutulur. Firefox
-değer tamamlanınca bir kez atar, WebKit yazarken hiç atmaz; yani Firefox'ta
-geçen test bunu göstermez. Çare: `ui/dated/DateBox.tsx`, bir tuş basılıyken gelen
+değer tamamlanınca bir kez atar; yani Firefox'ta geçen test bunu göstermez.
+WebKit (Safari, iPad) Chromium gibi her bölümde atar (aşağıda). Çare: `ui/dated/DateBox.tsx`, bir tuş basılıyken gelen
 değer taslaktır, Enter'da ya da kutudan çıkınca yazılır, tuşsuz gelen hemen (takvim
 seçici için aşağıya bak); ikame kaldıran yazış bunu sayıp `Geri al`'la söyler (tuzak 5'in
 "önce say" ilkesi). Test: `e2e/ikame.spec.ts` "Son gün rakam rakam" (Chromium'da
@@ -834,6 +834,14 @@ kapandığı an. Playwright fareyle takvimin içine tıklayamaz (tıklama sayfay
 fareyle açtığı takvim de klavyeyi almadı; test klavyeyle açar (`ikame.spec.ts` "takvimde
 oklarla"), tek tıklık seçimin yolu `fill` (açık takvim yok, hemen yazılır). Gerçek
 farenin günü `:open` iken mi sonra mı bildirdiği ölçülmedi; iki sırada da tek yazış.
+**WebKit notu (2026-11-19):** "WebKit yazarken hiç atmaz" ve "Playwright WebKit'te kutu
+klavyeyle değişmiyor" ikisi de yanlıştı. Ölçüm (Playwright WebKit 2388, Mac): kutu
+klavyeyle değişiyor, "2" ile 2 Kasım, "5" ile 25 Kasım, her tuşta bir `input`, yani
+Safari'de de `DateBox`'ın taslağı olmasa ara tarih yazılırdı; taslak orada da tutuyor,
+Enter bir kez yazar. Testin kırmızısı bölüm sırasıydı: Playwright'ın Chromium ve
+Firefox'u kutuyu dile bakmadan ay/gün/yıl dizer, gün bir Tab içeride; WebKit tr-TR'ye
+uyar (gün.ay.yıl), kutuya odaklanınca gün seçili, Tab ayı seçer. Test WebKit'te Tab'sız
+(`ikame.spec.ts` "Son gün rakam rakam"). `:open` WebKit'te yok, takvim testi orada atlanır.
 
 ## Düzen ölçümü ve hangi kutuya bakıldığı
 
