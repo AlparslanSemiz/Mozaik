@@ -225,7 +225,7 @@ dosya adının `Mozaik-*` olup olmayacağı TODO §8'de açık bir soru.
 | `ders-programi-ilk-adimlar` | Okul'daki Başlarken listesi açık mı, daraltılmış mı, kapatılmış mı, ve Yazdır'a basıldı mı; tek bir JSON kaydı |
 | `ders-programi-baski` | kâğıt seçenekleri, tek bir JSON kaydı |
 | `ders-programi-yenilik-gorulen` | görülen sürüm notu |
-| `ders-programi-oneri-olcum` | bu makinedeki son 20 öneri aramasının ölçümü (`relaxLog.ts`) |
+| `ders-programi-oneri-olcum` | bu makinedeki son 20 öneri aramasının ölçümü (`relaxLog.ts`); okurken sayıları sayı olmayan satır düşer (TODO RK14) |
 | `ders-programi-son-dosya` | son plan dosyasının zamanı ve ondan sonraki ilk değişikliğin zamanı, tek bir JSON kaydı (`fileSaved.ts`) |
 
 Bu listenin tamamı Ayarlar → Hakkında'daki "Veriler nerede" tablosunda görünür, ve
