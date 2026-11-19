@@ -150,6 +150,33 @@ describe('parseLibrary — bozuk veri hiçbir zaman boş ekran üretmiyor', () =
     expect(lib.activeId).toBe('a');
   });
 
+  it('nesne olmayan üst düzey ve dizi olmayan plans varsayılana düşüyor', () => {
+    // §8f (b): the gate before the loop. A number, a string or a plans field that
+    // is an object rather than a list must not come back as a library with no plan.
+    for (const junk of [42, 'metin', true, undefined, { plans: { id: 'a', name: 'bir' } }]) {
+      expect(normalizeLibrary(junk)).toEqual(defaultLibrary());
+    }
+  });
+
+  it('plans içindeki nesne olmayan girdiler atlanıyor, yanındaki plan kalıyor', () => {
+    const lib = normalizeLibrary({
+      activeId: 'a',
+      plans: [null, 5, 'a', [], { id: 'a', name: 'bir' }],
+    });
+    expect(lib).toEqual({ activeId: 'a', plans: [{ id: 'a', name: 'bir', draft: false }] });
+  });
+
+  it('dizgi olmayan activeId ilk plana çekiliyor', () => {
+    const lib = normalizeLibrary({
+      activeId: 2,
+      plans: [
+        { id: '1', name: 'bir' },
+        { id: '2', name: 'iki' },
+      ],
+    });
+    expect(lib.activeId).toBe('1');
+  });
+
   it('taslak işareti yalnız gerçek true ile geliyor', () => {
     const lib = normalizeLibrary({
       plans: [
@@ -203,6 +230,56 @@ describe('kitaplık işlemleri', () => {
   });
 });
 
+// §8f (a) and (c): each change touches the named plan and nothing else. With
+// the condition `p.id === id` made `true`, every assertion above stayed green,
+// because two() has only one plan besides the one being changed.
+describe('kitaplık işlemleri — yalnız adı geçen plan değişiyor', () => {
+  const three = (): Library => ({
+    activeId: 'b',
+    plans: [
+      { id: 'a', name: 'Bir', draft: false },
+      { id: 'b', name: 'İki', draft: true },
+      { id: 'c', name: 'Üç', draft: false },
+    ],
+  });
+
+  it('renamePlan yalnız o planın adını değiştiriyor', () => {
+    const lib = renamePlan(three(), 'b', 'Yeni');
+    expect(lib.plans).toEqual([
+      { id: 'a', name: 'Bir', draft: false },
+      { id: 'b', name: 'Yeni', draft: true },
+      { id: 'c', name: 'Üç', draft: false },
+    ]);
+    expect(lib.activeId).toBe('b');
+  });
+
+  it('setDraft yalnız o planın işaretini değiştiriyor', () => {
+    expect(setDraft(three(), 'a', true).plans.map((p) => p.draft)).toEqual([true, true, false]);
+    expect(setDraft(three(), 'b', false).plans.map((p) => p.draft)).toEqual([false, false, false]);
+  });
+
+  it('removePlan yalnız o planı siliyor, öbürleri sırasıyla kalıyor', () => {
+    const lib = removePlan(three(), 'c');
+    expect(lib).toEqual({
+      activeId: 'b',
+      plans: [
+        { id: 'a', name: 'Bir', draft: false },
+        { id: 'b', name: 'İki', draft: true },
+      ],
+    });
+  });
+
+  it('removePlan olmayan bir kimlikle kitaplığın kendisini döndürüyor', () => {
+    const lib = three();
+    expect(removePlan(lib, 'yok')).toBe(lib);
+  });
+
+  it('olmayan bir kimlikle renamePlan ve setDraft hiçbir planı değiştirmiyor', () => {
+    expect(renamePlan(three(), 'yok', 'Ad').plans).toEqual(three().plans);
+    expect(setDraft(three(), 'yok', true).plans).toEqual(three().plans);
+  });
+});
+
 describe('ad çakışması', () => {
   it('uniquePlanName aynı adı iki kez vermiyor', () => {
     // Two identical options in the top bar's picker means picking the wrong one.
@@ -210,6 +287,11 @@ describe('ad çakışması', () => {
     expect(uniquePlanName(two(), '1. plan')).toBe('1. plan 2');
     expect(uniquePlanName(two(), 'deneme')).toBe('deneme 2'); // Turkish case-fold
     expect(uniquePlanName(two(), '   ')).toBe('Plan');
+  });
+
+  it('uniquePlanName baştaki ve sondaki boşluğu kırpıyor, çakışmayı kırpılmış adla soruyor', () => {
+    expect(uniquePlanName(two(), '  Yeni  ')).toBe('Yeni');
+    expect(uniquePlanName(two(), '  1. plan ')).toBe('1. plan 2');
   });
 
   it('üçüncü kez de çakışmıyor', () => {
