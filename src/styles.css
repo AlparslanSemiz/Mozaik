@@ -7124,6 +7124,12 @@ input.search-box:focus-visible {
   color: var(--text);
 }
 
+/* Nothing to clear: the box stays, so typing the first letter does not widen
+   the search (B1.6); see ListTools.tsx. */
+.search-clear:disabled {
+  visibility: hidden;
+}
+
 /* The sort DIRECTION button, with no sort chosen.
    Hidden rather than drawn-disabled, and the box kept rather than the element
    dropped: both halves were measured, and the reasoning is in ListTools.tsx.

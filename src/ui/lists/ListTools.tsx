@@ -69,15 +69,18 @@ export default function ListTools<T>({
             placeholder={t('Ara…')}
             onChange={(e) => setQuery({ ...query, text: e.target.value })}
           />
-          {query.text !== '' && (
-            <button
-              className="search-clear"
-              aria-label={t('Aramayı temizle')}
-              onClick={() => setQuery({ ...query, text: '' })}
-            >
-              <X size={14} strokeWidth={2.4} />
-            </button>
-          )}
+          {/* Always in the box, hidden while there is nothing to clear: the
+              button appearing with the first letter made the box 27 px wider
+              and pushed the sort menu along (B1.6, measured at 1920x1080). The
+              same construction as the sort direction below. */}
+          <button
+            className="search-clear"
+            disabled={query.text === ''}
+            aria-label={t('Aramayı temizle')}
+            onClick={() => setQuery({ ...query, text: '' })}
+          >
+            <X size={14} strokeWidth={2.4} />
+          </button>
         </div>
 
         <label className="field">
