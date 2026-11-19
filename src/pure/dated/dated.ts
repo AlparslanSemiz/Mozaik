@@ -291,6 +291,24 @@ export function coverRows(d: State, iso: string): CoverRow[] {
 }
 
 /**
+ * The question-solving hours (v20) the date loses: those of its teachers away
+ * that day. Shown beside the covers and never covered; no chooser, and they
+ * are no change to count.
+ */
+export function studyRows(d: State, iso: string): Array<{ hour: number; teacherId: Id }> {
+  const day = dayOf(d, iso);
+  const order = new Map(d.teachers.map((t, i) => [t.id, i]));
+  return Object.keys(activeStudy(d))
+    .flatMap((key) => {
+      const [teacherId, k, h] = key.split('|');
+      return Number(k) === day && isAway(d, teacherId!, iso)
+        ? [{ hour: Number(h), teacherId: teacherId! }]
+        : [];
+    })
+    .sort((a, b) => a.hour - b.hour || order.get(a.teacherId)! - order.get(b.teacherId)!);
+}
+
+/**
  * The date's week as it is taught: a copy of the plan with that week's changes
  * laid over the base grid, to be drawn and never edited. A covered hour is the
  * lesson under its substitute; `moved` holds the cells that changed and

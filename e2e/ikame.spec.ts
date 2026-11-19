@@ -181,4 +181,37 @@ test.describe('İkame', () => {
     await expect(bar).toBeHidden();
     await expect(page.locator('.card.mark-moved')).toHaveCount(0);
   });
+  test('gelmeyenin soru çözüm saati ayrı satır: ikame istemiyor, sayılmıyor, kâğıtta da var', async ({
+    page,
+  }) => {
+    // Ayşe studies on Tuesday at the third hour and is away that day.
+    const base = world();
+    const w = {
+      ...base,
+      programs: base.programs.map((p) => ({ ...p, study: { 'tAY|0|2': 1 as const } })),
+      dated: { absent: [{ id: 'tAY', from: '2026-11-17', to: '2026-11-17' }], covers: [] },
+    };
+    await loadWorld(page, w);
+    // The absence is the week's one change; the hour adds none.
+    await page.getByRole('button', { name: 'Bu hafta: 17–18 Kasım, 1 değişiklik' }).click();
+    const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
+    const rows = day.locator('table.list tbody tr');
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(1)).toHaveText('3Soru çözüm saatiAyşe Yılmazİkame gerekmez');
+    // No chooser for it: the one chooser is the lesson's.
+    await expect(day.getByRole('combobox', { name: /^Yerine:/ })).toHaveCount(1);
+
+    await day.getByRole('button', { name: 'Yazdır' }).click();
+    const paper = page.locator('.print-one-box');
+    await expect(paper.locator('tr').nth(2)).toHaveText(
+      '3Soru çözüm saatiAyşe Yılmazİkame gerekmez',
+    );
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await expect(paper).toHaveCount(0);
+
+    // Another day: Ayşe is here on Wednesday, nothing to list.
+    await day.getByLabel('Tarih').fill('2026-11-18');
+    await expect(page.getByRole('dialog', { name: 'Çarşamba 18 Kasım' })).toBeVisible();
+    await expect(page.getByText('Bu gün değişen ders yok.')).toBeVisible();
+  });
 });

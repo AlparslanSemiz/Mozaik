@@ -1730,6 +1730,7 @@ const EN: Sozluk = {
   "Seçilmedi": "Not chosen",
   "Son gün": "Last day",
   "Yerine": "Covered by",
+  "İkame gerekmez": "No cover needed",
   "Değişen": "Changed",
   "Temel haftaya dön": "Back to the usual week",
   "{n}. saate": "To period {n}",

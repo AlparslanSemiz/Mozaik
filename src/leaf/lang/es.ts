@@ -1743,6 +1743,7 @@ const ES: Sozluk = {
   "Seçilmedi": "Sin elegir",
   "Son gün": "Último día",
   "Yerine": "Sustituye",
+  "İkame gerekmez": "Sin sustitución",
   "Değişen": "Cambiada",
   "Temel haftaya dön": "Volver a la semana habitual",
   "{n}. saate": "A la hora {n}",

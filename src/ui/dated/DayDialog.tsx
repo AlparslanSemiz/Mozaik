@@ -20,6 +20,7 @@ import {
   moveAway,
   setAwayEnd,
   setCover,
+  studyRows,
   taughtOn,
   weekChanges,
 } from '../../pure/dated';
@@ -91,6 +92,8 @@ export function DayDialog({
     state.teachers.find((x) => x.id === id)?.name ?? state.classes.find((x) => x.id === id)?.name;
   const rows = date === null ? [] : coverRows(state, iso);
   const taught = date === null ? [] : taughtOn(state, iso);
+  // An away teacher's question-solving hour: its own row, needing no cover (plan B, "İkame ile ilişkisi").
+  const study = date === null ? [] : studyRows(state, iso);
   const away = state.dated.absent.flatMap((a, i) =>
     a.from <= iso && iso <= a.to ? [{ ...a, i }] : [],
   );
@@ -113,19 +116,28 @@ export function DayDialog({
   };
   const hourOf = (h: number) => state.settings.hours[h] ?? '';
   const moveTo = (h: number) => t('{n}. saate', { n: hourOf(h) });
+  /** The table's rows in hour order: a cover row, or (`r` undefined) a question-solving hour. */
+  const lines = [
+    ...rows.map((r) => ({ hour: r.hour, r, who: r.teacherId })),
+    ...study.map((x) => ({ hour: x.hour, r: undefined, who: x.teacherId })),
+  ].sort((a, b) => a.hour - b.hour);
   const paper = [
     [t('Saat'), t('Sınıf'), t('Öğretmen'), t('Yerine'), t('Derslik')],
-    ...rows.map((r) => [
-      state.settings.hours[r.hour] ?? '',
-      nameOf(r.classId) ?? '',
-      nameOf(r.teacherId) ?? '',
-      r.to !== undefined
-        ? moveTo(r.to)
-        : r.cover === null
-          ? t('Boş geçsin')
-          : (nameOf(r.cover) ?? ''),
-      room(r.classId),
-    ]),
+    ...lines.map(({ hour, r, who }) =>
+      r === undefined
+        ? [hourOf(hour), t('Soru çözüm saati'), nameOf(who) ?? '', t('İkame gerekmez'), '']
+        : [
+            hourOf(hour),
+            nameOf(r.classId) ?? '',
+            nameOf(who) ?? '',
+            r.to !== undefined
+              ? moveTo(r.to)
+              : r.cover === null
+                ? t('Boş geçsin')
+                : (nameOf(r.cover) ?? ''),
+            room(r.classId),
+          ],
+    ),
   ];
 
   return (
@@ -154,7 +166,7 @@ export function DayDialog({
                   Yazdır, sending `paper` (the same rows) by WhatsApp or e-mail. */}
               <button
                 className="btn primary"
-                disabled={rows.length === 0}
+                disabled={paper.length === 1}
                 onClick={() => setPrinting(true)}
               >
                 <Printer size={16} strokeWidth={2} aria-hidden="true" />
@@ -256,7 +268,7 @@ export function DayDialog({
               ))}
           </select>
 
-          {rows.length === 0 ? (
+          {paper.length === 1 ? (
             <p className="hint">
               {person !== undefined &&
               away.some((a) => a.id === person) &&
@@ -274,58 +286,66 @@ export function DayDialog({
                 </tr>
               </thead>
               <tbody>
-                {rows.map((r, i) => (
-                  <tr key={`${r.hour}|${r.classId}`}>
-                    {paper[i + 1]!.slice(0, 3).map((c, j) => (
-                      <td key={j}>{c}</td>
-                    ))}
-                    <td>
-                      <select
-                        aria-label={`${t('Yerine')}: ${state.settings.hours[r.hour]} · ${nameOf(r.classId)}`}
-                        value={
-                          r.to !== undefined
-                            ? `>${r.to}`
-                            : r.cover === undefined
-                              ? ''
-                              : (r.cover ?? '-')
-                        }
-                        onChange={(e) => {
-                          const v = e.target.value;
-                          change((d) =>
-                            v[0] === '>'
-                              ? setCover(d, iso, r.classId, r.hour, null, Number(v.slice(1)))
-                              : setCover(
-                                  d,
-                                  iso,
-                                  r.classId,
-                                  r.hour,
-                                  v === '' ? undefined : v === '-' ? null : v,
-                                ),
-                          );
-                        }}
-                      >
-                        <option value="">{t('Seçilmedi')}</option>
-                        <option value="-">{t('Boş geçsin')}</option>
-                        {r.options.map((o) => (
-                          <option key={o.id} value={o.id}>
-                            {[
-                              nameOf(o.id),
-                              subjectLabel(o.subject),
-                              o.week > 0 ? t('bu hafta {n}', { n: o.week }) : '',
-                            ]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </option>
-                        ))}
-                        {r.hours.map((h) => (
-                          <option key={h} value={`>${h}`}>
-                            {moveTo(h)}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
-                  </tr>
-                ))}
+                {lines.map(({ r }, i) =>
+                  r === undefined ? (
+                    <tr key={i}>
+                      {paper[i + 1]!.slice(0, 4).map((c, j) => (
+                        <td key={j}>{c}</td>
+                      ))}
+                    </tr>
+                  ) : (
+                    <tr key={`${r.hour}|${r.classId}`}>
+                      {paper[i + 1]!.slice(0, 3).map((c, j) => (
+                        <td key={j}>{c}</td>
+                      ))}
+                      <td>
+                        <select
+                          aria-label={`${t('Yerine')}: ${state.settings.hours[r.hour]} · ${nameOf(r.classId)}`}
+                          value={
+                            r.to !== undefined
+                              ? `>${r.to}`
+                              : r.cover === undefined
+                                ? ''
+                                : (r.cover ?? '-')
+                          }
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            change((d) =>
+                              v[0] === '>'
+                                ? setCover(d, iso, r.classId, r.hour, null, Number(v.slice(1)))
+                                : setCover(
+                                    d,
+                                    iso,
+                                    r.classId,
+                                    r.hour,
+                                    v === '' ? undefined : v === '-' ? null : v,
+                                  ),
+                            );
+                          }}
+                        >
+                          <option value="">{t('Seçilmedi')}</option>
+                          <option value="-">{t('Boş geçsin')}</option>
+                          {r.options.map((o) => (
+                            <option key={o.id} value={o.id}>
+                              {[
+                                nameOf(o.id),
+                                subjectLabel(o.subject),
+                                o.week > 0 ? t('bu hafta {n}', { n: o.week }) : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </option>
+                          ))}
+                          {r.hours.map((h) => (
+                            <option key={h} value={`>${h}`}>
+                              {moveTo(h)}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
+                    </tr>
+                  ),
+                )}
               </tbody>
             </table>
           )}

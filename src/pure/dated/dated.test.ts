@@ -14,6 +14,7 @@ import {
   moveAway,
   setAwayEnd,
   setCover,
+  studyRows,
   taughtOn,
   weekChanges,
   weekView,
@@ -220,6 +221,26 @@ describe('ikame önerisi', () => {
     });
     expect(coverRows(own(school()), SALI)[0]!.hours).toEqual([2]);
     expect(coverRows(own(addStudy(school(), 'AY', 0, 2)), SALI)[0]!.hours).toEqual([]);
+  });
+
+  it('gelmeyenin o günkü soru çözüm saati ayrı satır, ikame istemiyor ve sayılmıyor', () => {
+    // AY studies on Tuesday at the third hour and Wednesday at the first; CD on Tuesday at the first.
+    const study = addStudy(addStudy(addStudy(school(), 'AY', 0, 2), 'AY', 1, 0), 'CD', 0, 0);
+    const d = addAway(study, 'AY', SALI);
+    expect(studyRows(d, SALI)).toEqual([{ hour: 2, teacherId: 'AY' }]);
+    // Not a cover row, not a change: the chip's count and the rows are those without it.
+    const plain = addAway(school(), 'AY', SALI);
+    expect(coverRows(d, SALI).map((r) => r.hour)).toEqual([0, 1]);
+    expect(weekChanges(d, SALI)).toBe(weekChanges(plain, SALI));
+    // Another day: AY is here on Wednesday, so its hour there is no row; nobody away, no row.
+    expect(studyRows(d, '2026-11-18')).toEqual([]);
+    expect(studyRows(addAway(study, 'AY', '2026-11-18'), '2026-11-18')).toEqual([
+      { hour: 0, teacherId: 'AY' },
+    ]);
+    expect(studyRows(study, SALI)).toEqual([]);
+    // A class away is no teacher: nothing; a day without lessons: nothing.
+    expect(studyRows(addAway(study, 'c510', SALI), SALI)).toEqual([]);
+    expect(studyRows(addAway(study, 'AY', '2026-11-16'), '2026-11-16')).toEqual([]);
   });
 
   it('gezideki sınıfın saatleri ikame istemiyor ve öğretmeni boş sayılıyor', () => {

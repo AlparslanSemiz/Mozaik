@@ -1750,6 +1750,7 @@ const FR: Sozluk = {
   "Seçilmedi": "Non choisi",
   "Son gün": "Dernier jour",
   "Yerine": "Remplacé par",
+  "İkame gerekmez": "Pas de remplacement",
   "Değişen": "Modifié",
   "Temel haftaya dön": "Revenir à la semaine habituelle",
   "{n}. saate": "À l’heure {n}",

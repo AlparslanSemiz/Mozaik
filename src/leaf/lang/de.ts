@@ -1744,6 +1744,7 @@ const DE: Sozluk = {
   "Seçilmedi": "Nicht gewählt",
   "Son gün": "Letzter Tag",
   "Yerine": "Vertreten durch",
+  "İkame gerekmez": "Keine Vertretung nötig",
   "Değişen": "Geändert",
   "Temel haftaya dön": "Zurück zur normalen Woche",
   "{n}. saate": "In Stunde {n}",
