@@ -112,7 +112,7 @@ Kayıt [DECISIONS.md](DECISIONS.md)'de.
 (önce D) → e-posta → Roboders turları (§1). (Eyotek turu ve Eyotek'e gönderme 2026-11-16'da kalktı.)
 Mutasyon parçaları (B7.24) haftalık koşunun işi, özelliği beklemez.
 
-**Yayın kapısı: TP7 ve B7.37 (2026-10-24, Alp).** Gerçek Windows exe'de B7.37'nin yolları
+**Yayın kapısı: TP7 ve B7.44 (2026-10-24, Alp).** Gerçek Windows exe'de B7.44'ün yolları
 (okunamayan plan, boş açılış, klasöre yazım ve budama) ve güncelleme yolu (eski sürümden
 yenisine, TP7) sınanıp yeşil olmadan etiket yok. Bugün ikisi de yalnız sahte Tauri köprüsünde
 ve Linux exe'de koştu.
@@ -919,7 +919,7 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       ve işaret kalkıyor; doluysa yazılmıyor, silinmiyor, klasöre de yazılmıyor ve kırmızı
       şerit "Kayıtlı plan açılışta okunamadı. Üzerine yazılmadı." diyor. Birim (5), hata
       enjeksiyonlu E2E (2) ve mutasyon kanıtı (birim 6/6, E2E 4/4 kırmızı).
-      **Kalan:** klasör kapısının testi `src/platform/storage/useFolder.test.tsx`'te (B7.37, 2026-10-24); VK1'in
+      **Kalan:** klasör kapısının testi `src/platform/storage/useFolder.test.tsx`'te (B7.44, 2026-10-24); VK1'in
       klasör kapısının testi hâlâ yok. Açılıştaki `writeLibrary` aynı boş okumada
       varsayılan tek planlı listeyi yazar, birden çok planı olan birinin listesi düşer (planların
       anahtarları durur); kapsam dışı, dokunulmadı. Gerçek tetikleyicide (aynı pencerenin
@@ -974,7 +974,8 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       üç `main` koşusunda yeşil; kurulu dosyanın özeti tutuyordu, veri eksiksiz. İzlenecek.
       (5) G1 (imza), G2 (iş akışı izinleri, CLI sabitleme), V1, V3–V7 denetim raporunda, bu dala
       girmedi.
-- [~] **B7.37 Okunamayan plan ve boş açılış: A1, A2 ve oturum yedekleri (denetim, 2026-10-24).**
+- [~] **B7.44 Okunamayan plan ve boş açılış: A1, A2 ve oturum yedekleri (denetim, 2026-10-24).**
+      2026-11-19'a kadar B7.37 (numara iki maddedeydi, tarihli kayıtlarda o adla).
       Numarası B7.33–B7.36'dan sonra, çünkü o numaralar `tb8-eksik-plan` ve
       `tb1-dosyadan-ac` dallarında; yeri B7.30'un yanı, çünkü aynı ailenin devamı. Denetimin
       raporu `~/GitHub/Mozaikler/Mozaik-analiz/scratch/analiz/RAPOR.md` §1 (A1, A2) ve §3
@@ -1071,7 +1072,8 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       tekrarlanan kimlik taşıyan dosyayı "okunamadı" diye reddediyor, paket yolu da aynı kuralla.
       `fuzz.test.ts`'in `wholeness`'ı kimlikleri soruyor (fuzz boş kimliği kendiliğinden buldu)
       ve dört elle yazılmış durum; `fixtures.test.ts`'in fikstürleri hâlâ açılıyor.
-- [x] **B7.39 Bu Mac'te `npm run hizli` kırmızı (2026-11-15, test ve CI denetimi).** Node 26'da
+- [x] **B7.46 Bu Mac'te `npm run hizli` kırmızı (2026-11-15, test ve CI denetimi).** 2026-11-19'a
+      kadar B7.39 (numara iki maddedeydi, tarihli kayıtlarda o adla). Node 26'da
       depolama testleri ve `rowOrder` jsdom'un `localStorage`'ını görmüyordu (Node 25+ kendi
       global'ini tanımlıyor), `src/agir.test.ts` ise `flock`, `/proc` ve `setsid` istiyor.
       **Yapıldı (2026-11-15, `bakim/test-ci`):** `vite.config.ts` Node 25 ve sonrasında test
@@ -1092,7 +1094,8 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       süre hâlâ iki kat oynuyor. Test değiştirilmedi. Sıradaki: birkaç gün daha ölç; en yavaşı
       %75'i geçerse senaryo küçük bir dünyaya iner ya da test `haftalik.yml`'e gider ve push'ta
       küçük bir ikizi koşar; `setTimeout` büyütülmez.
-- [ ] **B7.38 `klasorleme`'nin main'de karşılığı olmayan testlerini taşı (2026-10-24).**
+- [ ] **B7.45 `klasorleme`'nin main'de karşılığı olmayan testlerini taşı (2026-10-24).**
+      2026-11-19'a kadar B7.38 (numara iki maddedeydi, tarihli kayıtlarda o adla).
       Dal silindi. Kalıcı kaynağı bundle: `~/GitHub/Mozaikler/_arsiv/dallar-2026-10-24-3.bundle`
       (`d202775`); yerel `arsiv/klasorleme` etiketi yalnız bu checkout'ta. Geri almak için
       (bundle dalı uzak izleme adıyla taşıyor):
@@ -2044,7 +2047,7 @@ testi o commit'te sıradan bir teste döner.
       yazımı bırakıyor ve durum "bekliyor"da kalıyor; okunabilen plana geri dönülen oturumlarda
       yapılan iş klasöre inmiyor, profil silinirse kaybolur. `main`'den gelen davranış; çaresi metni
       pakete ham koymak ya da ekranda "klasöre yazılmıyor" demek. Koddan ve incelemenin denemesinden.
-      İncelemenin bulduğu, TB1'den eski bir delik B7.37'de.
+      İncelemenin bulduğu, TB1'den eski bir delik B7.44'te.
 - [ ] **TB2 `LimitBox`'ın üst sınırı klavyeyle aşılıyor (2026-10-09).** Kutu `max=16` taşıyor
       ama `onBlur` yalnız alt sınırı kırpıyor: 40 yazılınca `onSet(40)` (analizin bileşen
       denemesi, gerçek Chromium). Günde en fazla 40 saat kabul ediliyor. Veri kaybı değil.
@@ -2245,8 +2248,8 @@ panelinde yalnız ilk yol açık ve tek satır ilerleme, Dersler'deki kutuların
       birleşmedi; WORKLOG): beş görev sekmesi (K1; Müsaitlik kişi sayfasına, Dersler Öğretmenler ve
       Sınıflar'ın şeridine, Derslikler, Branşlar ve Ayarlar Okul bilgileri'ne), ikinci diziliş bir
       plan (K2), Kontrol çipin açtığı sorun listesi (K3). Sonra babanın bir oturumu izlenir.
-- [ ] **SD9 · Daha fazla menüsü ekran okuyucuyla ve Windows UI Automation'la (2026-11-16,
-      `sade/asama-3b`).** `kurulum-windows`'ta Okul bilgileri → More (fareyle açıldı) → About
+- [ ] **SD10 · Daha fazla menüsü ekran okuyucuyla ve Windows UI Automation'la (2026-11-16,
+      `sade/asama-3b`).** 2026-11-19'a kadar SD9 (numara iki maddedeydi, tarihli kayıtlarda o adla). `kurulum-windows`'ta Okul bilgileri → More (fareyle açıldı) → About
       menü kaleminin Invoke'u bölümü değiştirmedi (Chromium'un erişilebilirlik "varsayılan
       eylemi"; yerelde düz bir `click()` ve gerçek tıklama çalışıyor, sebep bulunamadı). Betik
       artık o zaman pencereyi yazdırıp Hakkında'ya Ctrl+K "update" ile gidiyor. Yapılacak:

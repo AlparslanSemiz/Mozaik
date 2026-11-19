@@ -179,7 +179,7 @@ try {
   console.log(uiaBas(ADLAR.hakkinda, { tam: true }));
   // Waits for Hakkında to be drawn: the press above has to have opened it.
   // On the runner the menu item's Invoke has left the section where it was
-  // (kurulum-windows, 2026-11-16, TODO SD9); then the window's names are
+  // (kurulum-windows, 2026-11-16, TODO SD10); then the window's names are
   // printed for the record and Hakkında is reached the way a person with a
   // keyboard does: Ctrl+K, "update" (the English label, "See the update"),
   // Enter.
