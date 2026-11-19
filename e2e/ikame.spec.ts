@@ -51,6 +51,7 @@ test.describe('İkame', () => {
 
   test('Bugün yok… o günü açıyor, seçilen ikame kayda giriyor, taban hafta değişmiyor', async ({
     page,
+    browserName,
   }) => {
     await loadWorld(page, world(), 'Öğretmenler');
     await openSetup(page, 'Öğretmenler');
@@ -84,9 +85,16 @@ test.describe('İkame', () => {
       'Bekir Kaya · Fizik',
       'Cem Doğan · Kimya',
     ]);
+    // Firefox's content process crashes ("Page crashed") under axe's
+    // `aria-dialog-name` and `hidden-content` once the date page has changed
+    // its date (by `fill` or a plain script setting the value, with or without
+    // the fixed clock, date inputs removed or not); before the change, and in
+    // Chromium, the same scan is clean. A page cannot crash a browser, so it is
+    // the browser's; Firefox runs the rest of the scan (2026-11-19, cila/gece).
+    const firefoxCrash = browserName === 'firefox' ? ['aria-dialog-name', 'hidden-content'] : [];
     const scan = await new AxeBuilder({ page })
       .include('[role=dialog]')
-      .disableRules(['color-contrast'])
+      .disableRules(['color-contrast', ...firefoxCrash])
       .analyze();
     expect(scan.violations.map((v) => v.id)).toEqual([]);
 
