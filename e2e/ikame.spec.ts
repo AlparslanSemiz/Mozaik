@@ -283,4 +283,67 @@ test.describe('İkame', () => {
     // The page stayed open under the notice, and the row is back.
     await expect(box).toHaveValue('2026-11-25');
   });
+
+  // Review 4, finding 1 (pitfall 223): Chromium's calendar sends an `input`
+  // for every arrow inside it, with no key on the page. 18 → ← 17 → ← 16
+  // wrote both, the row left under the open calendar. Now what the calendar
+  // shows is a draft until it closes on a choice, written once.
+  const shortened = {
+    absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-18' }],
+    covers: [
+      { date: '2026-11-04', classId: 'c510', hour: 1, teacherId: 'tBK' },
+      { date: '2026-11-10', classId: 'c510', hour: 0, teacherId: 'tBK' },
+      { date: '2026-11-17', classId: 'c510', hour: 0, teacherId: 'tBK' },
+    ],
+  };
+  test('takvimde oklarla gezinmek yazmıyor; seçim tek seferde, bildirimle', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Chromium’un takvimi');
+    const w = { ...world(), dated: shortened };
+    await loadWorld(page, w);
+    await page.getByRole('button', { name: /^Bu hafta/ }).click();
+    const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
+    const box = day.getByLabel('Son gün: Ayşe Yılmaz');
+    const dated = async () => (JSON.parse(await savedText(page)) as State).dated;
+
+    // Opened with the keyboard, walked two days back: shown, not written.
+    await box.focus();
+    await page.keyboard.press('Alt+ArrowDown');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expect(box).toHaveValue('2026-11-16');
+    expect(await dated()).toEqual(shortened);
+    // Enter chooses: one write, one notice, one way back to the 18th.
+    await page.keyboard.press('Enter');
+    await expect(
+      page.getByText('Ayşe Yılmaz için son gün Pazartesi 16 Kasım; 1 ikame kalktı.'),
+    ).toBeVisible();
+    await expect.poll(dated).toEqual({
+      absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-16' }],
+      covers: shortened.covers.slice(0, 2),
+    });
+    await expect(box).toHaveCount(0);
+    await page.getByRole('button', { name: 'Geri al', exact: true }).last().click();
+    await expect.poll(dated).toEqual(shortened);
+    await expect(box).toHaveValue('2026-11-18');
+
+    // Esc in the calendar takes the walk back, and only that.
+    await box.focus();
+    await page.keyboard.press('Alt+ArrowDown');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Escape');
+    await expect(day).toBeVisible();
+    await expect(box).toHaveValue('2026-11-18');
+    expect(await dated()).toEqual(shortened);
+    await box.blur();
+    // A date chosen outside the calendar's walk (the mouse's one click) is written at once.
+    await box.fill('2026-11-16');
+    await expect(
+      page.getByText('Ayşe Yılmaz için son gün Pazartesi 16 Kasım; 1 ikame kalktı.'),
+    ).toBeVisible();
+    await expect.poll(async () => (await dated()).covers.length).toBe(2);
+  });
 });
