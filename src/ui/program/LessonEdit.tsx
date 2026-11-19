@@ -136,35 +136,31 @@ function LessonSheet({
       !(await confirm({
         title: t('Ders {ad} sınıfına taşınsın mı?', { ad: to.name }),
         body:
-          preview.returned === 0 && preview.unpinned === 0
+          (preview.returned === 0 && preview.unpinned === 0
             ? t('Yerleşmiş saatler olduğu gibi taşınır.')
             : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
                 n: preview.returned,
                 s: preview.unpinned,
-              }),
+              })) + others(preview.elsewhere, false),
         confirmLabel: t('Taşı'),
-        danger: preview.returned > 0 || preview.unpinned > 0,
+        danger: preview.returned + preview.elsewhere + preview.unpinned > 0,
       }))
     ) {
       return;
     }
-    // Hours, of every program, as `transferLesson` counts them; and the same
-    // way back when something went to the tray or a pin went: the week before
-    // is kept and the notice's Geri al names exactly this state (SD1).
     const said =
-      preview.returned === 0
+      (preview.returned === 0
         ? t('Ders {ad} sınıfına taşındı.', { ad: to.name })
         : t('Ders {ad} sınıfına taşındı. {n} saat havuza döndü.', {
             ad: to.name,
             n: preview.returned,
-          });
-    const next = preview.state;
-    const costly = preview.returned > 0 || preview.unpinned > 0;
-    if (costly) keepBefore(state, said);
-    change((d) => (d === state ? next : moveLessonToClass(d, lesson.id, classId).state), said);
-    if (costly) {
-      toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
-    } else toast(said);
+          })) + others(preview.elsewhere, true);
+    settle(
+      said,
+      preview.state,
+      preview.returned + preview.elsewhere + preview.unpinned > 0,
+      (d) => moveLessonToClass(d, lesson.id, classId).state,
+    );
   }
 
   /** The same question for the other end. `Inspector` asks it from the entity
@@ -178,26 +174,51 @@ function LessonSheet({
       !(await confirm({
         title: t('Ders {kim} öğretmenine geçsin mi?', { kim: to.short }),
         body:
-          preview.returned === 0
+          (preview.returned === 0
             ? t('Yerleşmiş saatler olduğu gibi kalır.')
-            : t('{n} saat havuza döner.', { n: preview.returned }),
+            : t('{n} saat havuza döner.', { n: preview.returned })) +
+          others(preview.elsewhere, false),
         confirmLabel: t('Aktar'),
-        danger: preview.returned > 0,
+        danger: preview.returned + preview.elsewhere > 0,
       }))
     ) {
       return;
     }
     const said =
-      preview.returned === 0
+      (preview.returned === 0
         ? t('Ders {kim} öğretmenine geçti.', { kim: to.short })
         : t('Ders {kim} öğretmenine geçti. {n} saat havuza döndü.', {
             kim: to.short,
             n: preview.returned,
-          });
-    const next = preview.state;
-    if (preview.returned > 0) keepBefore(state, said);
-    change((d) => (d === state ? next : transferLesson(d, lesson.id, teacherId).state), said);
-    if (preview.returned > 0) {
+          })) + others(preview.elsewhere, true);
+    settle(
+      said,
+      preview.state,
+      preview.returned + preview.elsewhere > 0,
+      (d) => transferLesson(d, lesson.id, teacherId).state,
+    );
+  }
+
+  /** The plan's other programs, said apart from the open one's tray (review 4). */
+  function others(n: number, done: boolean): string {
+    if (n === 0) return '';
+    return (
+      ' ' +
+      (done
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
+        : t('Bu plandaki öteki programlarda da {n} saat kalkacak.', { n }))
+    );
+  }
+
+  /**
+   * Writes the previewed state as one step. When hours or pins went, of any
+   * program, the week before is kept and the notice's Geri al names exactly
+   * this state (SD1), as `Inspector.hand()` does.
+   */
+  function settle(said: string, next: State, costly: boolean, redo: (d: State) => State) {
+    if (costly) keepBefore(state, said);
+    change((d) => (d === state ? next : redo(d)), said);
+    if (costly) {
       toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
     } else toast(said);
   }

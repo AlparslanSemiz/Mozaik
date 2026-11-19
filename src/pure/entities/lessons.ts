@@ -87,18 +87,20 @@ export function updateLesson(d: State, id: Id, fields: Partial<Lesson>): State {
  * teacher's two fields, and the new teacher's fields are their own. Carried
  * over blindly, a lesson silently changes subject.
  *
- * Returns the HOURS of the open program's blocks that could NOT be re-placed,
- * so the caller can say how many went back to the tray.
+ * Returns the HOURS that could NOT be re-placed: `returned` of the open
+ * program, the tray the reader is looking at, and `elsewhere` of the plan's
+ * other programs, said apart (review 4: a sum of both told of a tray nobody
+ * could see).
  */
 export function transferLesson(
   d: State,
   id: Id,
   teacherId: Id,
-): { state: State; returned: number } {
+): { state: State; returned: number; elsewhere: number } {
   const lesson = d.lessons.find((x) => x.id === id);
   const next = d.teachers.find((x) => x.id === teacherId);
   if (lesson === undefined || next === undefined || lesson.teacherId === teacherId) {
-    return { state: d, returned: 0 };
+    return { state: d, returned: 0, elsewhere: 0 };
   }
 
   // Which of the new teacher's fields teaches what this lesson was under. Not
@@ -109,6 +111,7 @@ export function transferLesson(
 
   const lessons = d.lessons.map((x) => (x.id === id ? { ...x, teacherId, second } : x));
   let returned = 0;
+  let elsewhere = 0;
   const originalActive = d.activeProgramId;
   let work: State = { ...d, lessons };
 
@@ -128,17 +131,19 @@ export function transferLesson(
       const ix = buildIndex(grid);
       if (blocker(grid, ix, id, block.day, block.hour, block.size) === null) {
         grid = place(grid, id, block.day, block.hour, block.size);
-      } else {
+      } else if (program.id === originalActive) {
         // Hours (audit 4, finding 3), and of EVERY program: an alternative
         // program's blocks that go back are lost the same way, so they ask the
         // question, keep the week before and get "Geri al" too (review 3,
-        // finding 2; counting the open one only said "olduğu gibi kalır").
+        // finding 2), counted apart from the open one's (review 4).
         returned += block.size;
+      } else {
+        elsewhere += block.size;
       }
     }
     work = grid;
   }
-  return { state: sanitize({ ...work, activeProgramId: originalActive }), returned };
+  return { state: sanitize({ ...work, activeProgramId: originalActive }), returned, elsewhere };
 }
 
 /**
@@ -165,22 +170,23 @@ export function transferLesson(
  * of the teacher's branches this is are facts about the lesson, and neither
  * end of it moved.
  *
- * Returns the HOURS, of every program, that could NOT be re-placed, and the
- * pins lifted — the same count `transferLesson` gives.
+ * Returns the HOURS that could NOT be re-placed, the open program's and the
+ * other programs' apart, and the pins lifted: the counts `transferLesson` gives.
  */
 export function moveLessonToClass(
   d: State,
   id: Id,
   classId: Id,
-): { state: State; returned: number; unpinned: number } {
+): { state: State; returned: number; elsewhere: number; unpinned: number } {
   const lesson = d.lessons.find((x) => x.id === id);
   const next = d.classes.find((x) => x.id === classId);
   if (lesson === undefined || next === undefined || lesson.classId === classId) {
-    return { state: d, returned: 0, unpinned: 0 };
+    return { state: d, returned: 0, elsewhere: 0, unpinned: 0 };
   }
 
   const lessons = d.lessons.map((x) => (x.id === id ? { ...x, classId } : x));
   let returned = 0;
+  let elsewhere = 0;
   let unpinned = 0;
   const originalActive = d.activeProgramId;
   let work: State = { ...d, lessons };
@@ -213,16 +219,23 @@ export function moveLessonToClass(
       const ix = buildIndex(grid);
       if (blocker(grid, ix, id, block.day, block.hour, block.size) === null) {
         grid = place(grid, id, block.day, block.hour, block.size);
-      } else {
-        // Hours, of every program: the rule `transferLesson` keeps. A block
-        // counted as one said "1 ders" for two hours, and the question and
-        // the notice have to name the same thing the tray gains.
+      } else if (program.id === originalActive) {
+        // Hours, the open program's and the others' apart: the rule
+        // `transferLesson` keeps. A block counted as one said "1 ders" for two
+        // hours, and the question has to name what the tray gains.
         returned += block.size;
+      } else {
+        elsewhere += block.size;
       }
     }
     work = grid;
   }
-  return { state: sanitize({ ...work, activeProgramId: originalActive }), returned, unpinned };
+  return {
+    state: sanitize({ ...work, activeProgramId: originalActive }),
+    returned,
+    elsewhere,
+    unpinned,
+  };
 }
 
 export function deleteLesson(d: State, id: Id): State {

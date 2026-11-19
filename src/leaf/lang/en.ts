@@ -1819,6 +1819,7 @@ const EN: Sozluk = {
   "Kaydır ve koy": "Move and place",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "The {ne} lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
   "{n} saat havuza döner.": "{n} {n:hour goes|hours go} back to the tray.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "{n} {n:hour|hours} also went back to the tray in the other timetables in this plan.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "The lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "Class {ad} is out this day; its lessons that day will not be held.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "The hours the same class has of the same lesson in one day.",

@@ -1833,6 +1833,7 @@ const DE: Sozluk = {
   "Kaydır ve koy": "Verschieben und einsetzen",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Der Unterricht {ne} ging an {kim}. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "{n} saat havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "Auch in den anderen Stundenplänen dieses Plans {n:ging|gingen} {n} {n:Stunde|Stunden} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Die Stunde ist an {kim} gegangen. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "Klasse {ad} fehlt an diesem Tag; der Unterricht dieses Tages findet nicht statt.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Die Stunden, die dieselbe Klasse an einem Tag im selben Fach hat.",

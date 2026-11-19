@@ -1832,6 +1832,7 @@ const ES: Sozluk = {
   "Kaydır ve koy": "Mover y colocar",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase de {ne} pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{n} saat havuza döner.": "{n} {n:hora vuelve|horas vuelven} a la bandeja.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "También {n:volvió|volvieron} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "El grupo {ad} no viene este día; las clases de ese día no se darán.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Las horas que el mismo grupo tiene de la misma asignatura en un día.",

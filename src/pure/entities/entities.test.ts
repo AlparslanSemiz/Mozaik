@@ -807,7 +807,7 @@ describe('transferLesson', () => {
 
   // Audit 4, finding 3: the answer counted BLOCKS ("2 ders havuza döndü"); it
   // counts hours. Review 3, finding 2: of every program, not the open one only.
-  it('havuza dönen SAAT olarak ve bütün programlarda sayılıyor', () => {
+  it('havuza dönen SAAT olarak, açık programınki ve öteki programlarınki ayrı', () => {
     let d = twoClasses();
     d = addLesson(d, {
       classId: d.classes[0]!.id,
@@ -834,8 +834,10 @@ describe('transferLesson', () => {
       ],
     };
 
-    const { returned } = transferLesson(d, moving, d.teachers[1]!.id);
-    expect(returned).toBe(4);
+    // Review 4: said apart, the open program's tray and the others'.
+    const { returned, elsewhere } = transferLesson(d, moving, d.teachers[1]!.id);
+    expect(returned).toBe(2);
+    expect(elsewhere).toBe(2);
   });
 
   // Review 3, finding 2: only the ALTERNATIVE program has a clash. Counting
@@ -867,8 +869,11 @@ describe('transferLesson', () => {
       programs: [...d.programs, { ...blankProgram('p2', 'Seçenek 2'), placements: other }],
     };
 
-    const { state, returned } = transferLesson(d, moving, d.teachers[1]!.id);
-    expect(returned).toBe(2);
+    const { state, returned, elsewhere } = transferLesson(d, moving, d.teachers[1]!.id);
+    // Review 4: the open program's tray gains nothing; the other one's hours
+    // are counted apart, so the sentence does not name a tray nobody sees.
+    expect(returned).toBe(0);
+    expect(elsewhere).toBe(2);
     // The open program keeps it; the other one sends it back.
     expect(activeProgram(state).placements).toEqual(open);
     const p2 = state.programs.find((p) => p.id === 'p2')!.placements;
@@ -1036,10 +1041,10 @@ describe('moveLessonToClass', () => {
     );
   });
 
-  // Night polish, item 1: the rule `transferLesson` has kept since review 3. A
-  // 2-hour block counted as "1 ders", and an alternative program's blocks were
-  // counted the same way; now HOURS, of every program.
-  it('havuza dönen SAAT olarak ve bütün programlarda sayılıyor', () => {
+  // Night polish, item 1: the rule `transferLesson` keeps. A 2-hour block
+  // counted as "1 ders", and an alternative program's blocks were summed with
+  // the open one's; now HOURS, of every program, the open one's apart.
+  it('havuza dönen SAAT olarak sayılıyor, öteki programlarınki ayrı', () => {
     let d = school();
     d = addTeacher(d, {
       name: 'Ayşe Var',
@@ -1072,8 +1077,9 @@ describe('moveLessonToClass', () => {
       ],
     };
 
-    const { state, returned } = moveLessonToClass(d, moving, d.classes[1]!.id);
-    expect(returned).toBe(4);
+    const { state, returned, elsewhere } = moveLessonToClass(d, moving, d.classes[1]!.id);
+    expect(returned).toBe(2);
+    expect(elsewhere).toBe(2);
     for (const program of state.programs) {
       expect(Object.values(program.placements).filter((x) => x === moving)).toEqual([]);
     }
