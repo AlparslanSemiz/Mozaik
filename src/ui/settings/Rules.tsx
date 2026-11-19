@@ -5,6 +5,7 @@ import { type RuleLevel, type RuleName, paletteColor } from '../../leaf/model';
 import { buildIndex, findViolations, type Violation } from '../../pure/constraints';
 import { updateLimits, updateRules } from '../../pure/entities';
 import { HelpHead, type PanelProps, T, useT } from '../common';
+import { MAX_LIMIT } from '../common/LimitBox';
 import { useInspect } from '../program';
 
 /** The four limit boxes, in the order they are shown. */
@@ -121,16 +122,21 @@ export default function Rules({ state, change }: PanelProps) {
                       type="number"
                       aria-labelledby={`${idBase}-${rule.name}`}
                       min={0}
-                      max={16}
+                      max={MAX_LIMIT}
                       className="num"
                       defaultValue={state.settings.limits[rule.name]}
-                      onBlur={(e) =>
-                        change((d) =>
-                          updateLimits(d, {
-                            [rule.name]: Math.max(0, Number(e.target.value) || 0),
-                          }),
-                        )
-                      }
+                      onBlur={(e) => {
+                        // `max` only stops the arrows: a typed 40 landed as
+                        // 40, the same hole as LimitBox's (TODO TB2). Kept to
+                        // a whole number from 0 to a day's hours, and the box
+                        // shows what was kept.
+                        const kept = Math.min(
+                          MAX_LIMIT,
+                          Math.max(0, Math.round(Number(e.target.value) || 0)),
+                        );
+                        e.target.value = String(kept);
+                        change((d) => updateLimits(d, { [rule.name]: kept }));
+                      }}
                     />
                   </td>
                   <td>

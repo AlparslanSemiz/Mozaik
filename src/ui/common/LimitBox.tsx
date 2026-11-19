@@ -1,7 +1,7 @@
 import { useT } from './T';
 
 /** A day holds at most sixteen hours (`hourLabels`), so no limit says more. */
-const MAX_LIMIT = 16;
+export const MAX_LIMIT = 16;
 
 /**
  * One limit box. Empty means "fall back to the wider number", and that number
