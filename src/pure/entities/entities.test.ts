@@ -1135,6 +1135,53 @@ describe('moveLessonToClass', () => {
     );
   });
 
+  // Review 5: "da" (also) was said whenever the open program lost anything,
+  // so a pin lifted here and hours gone elsewhere asked "öteki programlarda DA
+  // 2 saat", of a program whose tray did not change.
+  it('"da" yalnız açık program da saat kaybederken', () => {
+    let d = school();
+    d = addTeacher(d, {
+      name: 'Ayşe Var',
+      short: 'AV',
+      subject: 'Fizik',
+      subject2: '',
+      gender: '',
+    });
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    d = addLesson(d, {
+      classId: d.classes[1]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    const moving = d.lessons[0]!.id;
+    const from = d.classes[0]!.id;
+    d = place(d, moving, 0, 0, 2);
+    // The other program: the class it goes to is busy there, not here.
+    const busy = place(d, d.lessons[1]!.id, 0, 0, 2);
+    d = setBlockPinned(setBlockPinned(d, from, 0, 0, true), from, 0, 1, true);
+    d = {
+      ...d,
+      programs: [...d.programs, { ...activeProgram(busy), id: 'p2', name: 'Seçenek 2' }],
+    };
+
+    const loss = moveLessonToClass(d, moving, d.classes[1]!.id);
+    expect([loss.returned, loss.elsewhere, loss.unpinned, loss.unpinnedElsewhere]).toEqual([
+      0, 2, 2, 0,
+    ]);
+    expect(handQuestion(loss)).toBe(
+      '2 sabitleme kalkar. Bu plandaki öteki programlarda 2 saat havuza dönecek.',
+    );
+    expect(handNotice('Ders 511 sınıfına taşındı.', loss)).toBe(
+      'Ders 511 sınıfına taşındı. 2 sabitleme kalktı. Bu plandaki öteki programlarda 2 saat havuza döndü.',
+    );
+  });
+
   it('bilinmeyen ders ya da sınıf hiçbir şeyi değiştirmiyor', () => {
     const d = withLesson();
     expect(moveLessonToClass(d, 'yok', d.classes[1]!.id).state).toBe(d);

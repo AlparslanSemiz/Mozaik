@@ -312,7 +312,7 @@ function othersSaid(l: HandLoss, done: boolean): string {
   }
   // "da" (also) only when the open program loses the same kind too.
   if (s === 0) {
-    const da = done ? l.returned > 0 : open > 0;
+    const da = l.returned > 0;
     return done
       ? da
         ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
