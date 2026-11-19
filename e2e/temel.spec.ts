@@ -731,13 +731,20 @@ test.describe('29. Hata yolları', () => {
     await page.goto(FILE);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
 
-    // Filtered to its own sentence: with every write throwing, the autosave can
-    // fail before this looks (on Windows it does) and the "storage full" strip
-    // (VK2) appears beside it. That second strip is TODO B7.31.
     const warning = page.locator('.save-warning').filter({ hasText: 'otomatik kayıt çalışmıyor' });
     await expect(warning).toBeVisible();
     await expect(warning).toContainText('otomatik kayıt çalışmıyor');
     await expect(warning).toContainText('Kaydet');
+
+    // ONE strip, not two (TODO B7.31). A change makes the autosave try, every
+    // write throws, and the store reports "full"; the "storage full" strip
+    // (VK2) used to appear beside this one with the wrong reason. The store
+    // debounces by 400 ms, so the wait lets that write happen and fail.
+    await page.getByRole('button', { name: /Örnek okulu yükle/ }).click();
+    await answerDialog(page);
+    await page.waitForTimeout(1500);
+    await expect(page.locator('.save-warning')).toHaveCount(1);
+    await expect(page.getByText('depolama alanı dolu')).toHaveCount(0);
   });
 });
 

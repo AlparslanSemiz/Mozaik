@@ -122,8 +122,10 @@ export default function Notices({
 
       {/* A SAVE THAT FAILED IS SAID WHERE IT FAILED (VK2). The probe above
       runs once at startup with one byte, and the storage can fill up
-      later; the autosave's own answer is what this reads. */}
-      {saveTrouble === 'dolu' && (
+      later; the autosave's own answer is what this reads. Not while the
+      strip above is up (B7.31): with no storage at all every autosave fails
+      too, and "full" would be the wrong reason for the same advice. */}
+      {saveTrouble === 'dolu' && canSave && (
         <div className="save-warning" role="alert">
           ⚠{' '}
           <T k="**Son değişiklik bu bilgisayara kaydedilemedi:** depolama alanı dolu. İşinizi kaybetmemek için **Kaydet** düğmesine basın." />
