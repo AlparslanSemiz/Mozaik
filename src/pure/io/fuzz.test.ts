@@ -11,10 +11,9 @@
 // and cut at any byte. The paste side gets rows of cells joined the three ways
 // Excel and a hand-written list join them.
 //
-// A lesson's weekly hours were taken at any size (TB6) until 2026-11-19: a
-// file's are now clamped and `wholeness` asks for it. One answer is still
-// pinned as BİLİNEN KUSUR: the paste's hours have no ceiling (TB9), and the
-// paste property steps around exactly that. `readPlanFile`
+// A lesson's weekly hours were taken at any size until 2026-11-19: a file's
+// are now clamped (TB6) and a paste's refused above `WEEK_CEILING` (TB9), and
+// the properties ask for both. `readPlanFile`
 // used to THROW on some broken files (TB1); since 2026-10-24 it refuses them,
 // and the properties hold it to never throwing.
 //
@@ -27,7 +26,7 @@ import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { readPlanFile } from './parseState';
-import { parseClasses, parseLessons, parseRooms, parseTeachers, splitGrid } from './import';
+import { parseClasses, parseLessons, parseRooms, parseTeachers } from './import';
 import { buildBundle, parseBundle } from './bundle';
 import { readBundlePlans } from './parseState';
 import { WEEK_CEILING } from '../../leaf/model';
@@ -302,36 +301,30 @@ describe('fuzz · Excel’den yapıştırma (import.ts)', () => {
     'alınan her dersin saati pozitif tam sayı ve blokları saate sığıyor',
     { timeout: TIMEOUT },
     () => {
-      let skipped = 0;
       fc.assert(
         fc.property(paste, (text) => {
-          // A cell that reads as a huge number is TB9 (pinned below): the block
-          // list is built from it and the run would spend minutes filling it.
-          // The first fuzz run found it on its own this way (hex and exponent
-          // spellings that `Number` accepts).
-          if (splitGrid(text).some((cells) => Number((cells[2] ?? '').replace(',', '.')) > 1000)) {
-            skipped++;
-            return;
-          }
+          // A cell that read as a huge number was TB9: the block list was built
+          // from it and the run spent minutes filling it. The first fuzz run
+          // found it on its own (hex and exponent spellings `Number` accepts).
           for (const row of parseLessons(text).accepted) {
             expect(Number.isInteger(row.weeklyHours) && row.weeklyHours > 0).toBe(true);
+            expect(row.weeklyHours).toBeLessThanOrEqual(WEEK_CEILING);
             for (const b of row.blocks) expect(b === 2 || b === 3).toBe(true);
             expect(row.blocks.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(row.weeklyHours);
           }
         }),
         { numRuns: RUNS, seed: 20261009 },
       );
-      expect(skipped, 'üreteç neredeyse hep dev sayı üretiyor').toBeLessThan(RUNS / 10);
     },
   );
 
-  it('BİLİNEN KUSUR (TB9): yapıştırılan haftalık saatin üst sınırı yok', () => {
-    // A week has at most days × hours slots; a hundred thousand hours is a typo,
-    // and the block list is built from it (`Array(hours / block)`). At ten
-    // million it is five million entries. Fixed, this row lands in `errors`.
-    const read = parseLessons('411\tMÇ\t100000\t2');
-    expect(read.accepted[0]?.weeklyHours).toBe(100000);
-    expect(read.accepted[0]?.blocks).toHaveLength(50000);
+  // TB9 (2026-10-09). A hundred thousand hours is a typo, and the block list was
+  // built from it (`Array(hours / block)`): at ten million, five million
+  // entries. Such a row is refused, said so, and the rows beside it are taken.
+  it('TB9: yapıştırılan dev haftalık saat reddediliyor, yanındaki satır alınıyor', () => {
+    const read = parseLessons(`411\tMÇ\t100000\t2\n412\tMÇ\t1e7\t2\n413\tMÇ\t${WEEK_CEILING}\t2`);
+    expect(read.accepted.map((r) => r.className)).toEqual(['413']);
+    expect(read.errors).toHaveLength(2);
   });
 });
 

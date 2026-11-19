@@ -220,9 +220,8 @@ tam sayı ve blokları ikilik ya da üçlük ve saate sığıyor. Açılan dosya
 yoksa "açılmadı" bedava yeşil olurdu. Dört mutasyonla sınandı (DK11 kapısı, `sanitize`'in
 süzgeci, boş ad, blok kırpması). `readPlanFile` hiçbir bozulmada istisna atmıyor (TODO TB1,
 2026-10-24'e kadar bozuk bir ders satırında atıyordu). Açılan her dersin haftalık saati 1 ile
-`WEEK_CEILING` (ya da haftanın kendi saati, büyükse) arasında bir tam sayı (TODO TB6). Bir cevap
-"BİLİNEN KUSUR" diye çivili: yapıştırılan saatin üst sınırının olmaması (TB9); yapıştırma
-değişmezi tam onun etrafından geçer.
+`WEEK_CEILING` (ya da haftanın kendi saati, büyükse) arasında bir tam sayı (TODO TB6), ve
+yapıştırmada alınan her dersin saati `WEEK_CEILING`'i geçmiyor (TB9).
 
 "Bütün planları dosyadan aç"ın yolu (`readBundlePlans`) TB8'in düzeltmesiyle geldi (2026-10-23):
 bozuk bir planın yanındaki tam plan hep açılıyor, bozuk olan ya reddediliyor ya bütün, dört
