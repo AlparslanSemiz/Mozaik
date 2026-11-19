@@ -805,9 +805,9 @@ describe('transferLesson', () => {
     expect(ix.teacherBusy.size).toBe(2);
   });
 
-  // Audit 4, finding 3: the question counts the open program's HOURS, and the
-  // answer counted blocks of every program ("2 ders havuza döndü").
-  it('havuza dönen SAAT olarak ve yalnız açık programda sayılıyor', () => {
+  // Audit 4, finding 3: the answer counted BLOCKS ("2 ders havuza döndü"); it
+  // counts hours. Review 3, finding 2: of every program, not the open one only.
+  it('havuza dönen SAAT olarak ve bütün programlarda sayılıyor', () => {
     let d = twoClasses();
     d = addLesson(d, {
       classId: d.classes[0]!.id,
@@ -824,7 +824,7 @@ describe('transferLesson', () => {
     const moving = d.lessons[0]!.id;
     d = place(d, moving, 0, 0, 2);
     d = place(d, d.lessons[1]!.id, 0, 1, 1);
-    // A second program with the same two blocks: it must not be counted.
+    // A second program with the same two blocks: its hours go back too.
     const first = activeProgram(d);
     d = {
       ...d,
@@ -835,7 +835,44 @@ describe('transferLesson', () => {
     };
 
     const { returned } = transferLesson(d, moving, d.teachers[1]!.id);
+    expect(returned).toBe(4);
+  });
+
+  // Review 3, finding 2: only the ALTERNATIVE program has a clash. Counting
+  // the open one only said "Yerleşmiş saatler olduğu gibi kalır" and kept no
+  // copy of the week before, while the other program lost the block.
+  it('yalnız alternatif programda havuza dönen de sayılıyor', () => {
+    let d = twoClasses();
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    d = addLesson(d, {
+      classId: d.classes[1]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    const moving = d.lessons[0]!.id;
+    d = place(d, moving, 0, 0, 2);
+    const open = activeProgram(d).placements;
+    // The other program also holds the new teacher's block on the same hours.
+    const other = { ...open };
+    other[placementKey(d.classes[1]!.id, 0, 0)] = d.lessons[1]!.id;
+    other[placementKey(d.classes[1]!.id, 0, 1)] = d.lessons[1]!.id;
+    d = {
+      ...d,
+      programs: [...d.programs, { ...blankProgram('p2', 'Seçenek 2'), placements: other }],
+    };
+
+    const { state, returned } = transferLesson(d, moving, d.teachers[1]!.id);
     expect(returned).toBe(2);
+    // The open program keeps it; the other one sends it back.
+    expect(activeProgram(state).placements).toEqual(open);
+    const p2 = state.programs.find((p) => p.id === 'p2')!.placements;
+    expect(Object.values(p2).filter((x) => x === moving)).toEqual([]);
   });
 
   it('çakışmayan blok YERİNDE kalıyor', () => {

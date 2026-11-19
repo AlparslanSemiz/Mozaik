@@ -128,10 +128,11 @@ export function transferLesson(
       const ix = buildIndex(grid);
       if (blocker(grid, ix, id, block.day, block.hour, block.size) === null) {
         grid = place(grid, id, block.day, block.hour, block.size);
-      } else if (program.id === originalActive) {
-        // Hours, and the open program's only: the question asked before the
-        // move counts the open program's hours, so the answer after it has to
-        // (audit 4, finding 3). Other programs' blocks still go back, unsaid.
+      } else {
+        // Hours (audit 4, finding 3), and of EVERY program: an alternative
+        // program's blocks that go back are lost the same way, so they ask the
+        // question, keep the week before and get "Geri al" too (review 3,
+        // finding 2; counting the open one only said "olduğu gibi kalır").
         returned += block.size;
       }
     }
