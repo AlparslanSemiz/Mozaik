@@ -7,6 +7,7 @@
  * this draws controls and reports what was chosen.
  */
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Search, X } from 'lucide-react';
+import { useRef } from 'react';
 import {
   canReorder,
   facetCounts,
@@ -55,6 +56,7 @@ export default function ListTools<T>({
   const t = useT();
   const filtering = isFiltering(query);
   const facets = config.facets ?? [];
+  const box = useRef<HTMLInputElement>(null);
 
   return (
     <div className="list-tools">
@@ -62,6 +64,7 @@ export default function ListTools<T>({
         <div className="search">
           <Search size={16} strokeWidth={2} aria-hidden="true" />
           <input
+            ref={box}
             type="text"
             className="search-box"
             value={query.text}
@@ -77,7 +80,12 @@ export default function ListTools<T>({
             className="search-clear"
             disabled={query.text === ''}
             aria-label={t('Aramayı temizle')}
-            onClick={() => setQuery({ ...query, text: '' })}
+            onClick={() => {
+              setQuery({ ...query, text: '' });
+              // The button hides once there is nothing to clear; focus goes
+              // back to the box instead of falling to the page.
+              box.current?.focus();
+            }}
           >
             <X size={14} strokeWidth={2.4} />
           </button>
