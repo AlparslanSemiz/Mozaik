@@ -3,6 +3,7 @@
 
 import { type FolderRun, KEEP_DAILY, MAIN_NAME, storageKind } from '../../platform/storage';
 import { HelpHead, T, useT } from '../common';
+import { clockStamp } from '../../leaf/app';
 
 /**
  * "Nereye kaydedilsin" (task B4).
@@ -136,12 +137,10 @@ export function Folder({ folder }: { folder: FolderRun }) {
             )}
             {s.kind === 'yazildi' && (
               <>
-                <b>{s.name}</b> klasörüne yazıldı, saat{' '}
-                {s.at.toLocaleTimeString('tr-TR', {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })}
-                .{' '}
+                <T
+                  k="**{klasor}** klasörüne yazıldı, saat {saat}."
+                  vars={{ klasor: s.name, saat: clockStamp(s.at) }}
+                />{' '}
                 {s.files.map((name, i) => (
                   <span key={name}>
                     {i > 0 && ' · '}
@@ -154,7 +153,7 @@ export function Folder({ folder }: { folder: FolderRun }) {
               <>
                 <b>{s.name}</b>: {s.text}{' '}
                 {s.plan === undefined &&
-                  'Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.'}
+                  t('Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.')}
               </>
             )}
           </p>

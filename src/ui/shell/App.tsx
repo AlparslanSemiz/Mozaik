@@ -57,7 +57,7 @@ import { useMainScroll, useProgramScrollKeep } from './useMainScroll';
 import { useShortcuts } from './useShortcuts';
 import { usePaletteActions } from './usePaletteActions';
 import { openPlanFile } from './openPlanFile';
-import { emptyState } from '../../pure/entities';
+import { emptyState, programLabel } from '../../pure/entities';
 import { movedNotice } from '../../pure/program';
 import { activeProgram, blankProgram, DEFAULT_PROGRAM_ID, switchProgram } from '../../pure/grid';
 import { openChecklist } from '../../platform/prefs';
@@ -298,8 +298,8 @@ export default function App() {
   // nothing can be lost by it (it is not a step of the undo history: the old
   // plan is the way back).
   const copyForNewTerm = useCallback(() => {
-    const name = plans.library.plans.find((p) => p.id === plans.planId)?.name ?? 'Plan';
-    plans.createPlan(`${name} (yeni dönem)`, {
+    const name = plans.library.plans.find((p) => p.id === plans.planId)?.name ?? t('Plan');
+    plans.createPlan(t('{ad} (yeni dönem)', { ad: name }), {
       ...state,
       programs: [blankProgram()],
       activeProgramId: DEFAULT_PROGRAM_ID,
@@ -348,13 +348,13 @@ export default function App() {
   // is a second plan, holding this one's data and week; the plan picker in
   // the top bar appears with it.
   const copyPlan = useCallback(() => {
-    const name = plans.library.plans.find((p) => p.id === plans.planId)?.name ?? 'Plan';
+    const name = plans.library.plans.find((p) => p.id === plans.planId)?.name ?? t('Plan');
     const program = activeProgram(state);
     // In an old file with several programs this is how one of them becomes a
     // plan of its own, named after it, and is renamed from then on like any
     // plan (Planlar ve yedek). A copy and not a move: the old one goes with
     // its own "· Sil", which Geri al brings back.
-    const own = state.programs.length > 1 ? `${name} · ${program.name}` : null;
+    const own = state.programs.length > 1 ? `${name} · ${programLabel(program.name)}` : null;
     plans.createPlan(own ?? t('{ad} kopyası', { ad: name }), {
       ...state,
       programs: [program],

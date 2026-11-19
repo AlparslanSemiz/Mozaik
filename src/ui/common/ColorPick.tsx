@@ -56,8 +56,8 @@ export default function ColorPick({ value, owner, onChange }: Props) {
         style={{ background: paletteColor(value) }}
         // The index rides in the NAME now that it is off the face of the
         // swatch: "MÇ rengi" alone could not tell two teachers apart out loud.
-        aria-label={`${owner} rengi: ${value + 1}`}
-        title={`Renk ${value + 1}`}
+        aria-label={t('{ad} rengi: {n}', { ad: owner, n: value + 1 })}
+        title={t('Renk {n}', { n: value + 1 })}
         onClick={() => setOpen(true)}
       />
 
@@ -75,7 +75,7 @@ export default function ColorPick({ value, owner, onChange }: Props) {
             if (e.target === dialog.current) setOpen(false);
           }}
         >
-          <h3>{owner} rengi</h3>
+          <h3>{t('{ad} rengi', { ad: owner })}</h3>
           <div className="swatches">
             {Array.from({ length: PALETTE_SIZE }, (_, i) => (
               <button

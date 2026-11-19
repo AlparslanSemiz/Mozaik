@@ -5,7 +5,15 @@
 // from index 1 to index 0 — without remapping, every lesson would appear to
 // have been taught a day earlier and nobody would notice (docs/TRAPS.md pitfall 11).
 
-import { buildIndex, closedKey, place, placementKey, setBlockPinned } from '../constraints';
+import {
+  blockerDetail,
+  buildIndex,
+  closedKey,
+  place,
+  placementKey,
+  setBlockPinned,
+} from '../constraints';
+import { lessonName } from '../feasibility';
 import { lessonSubject } from '../../leaf/model/subjects';
 import {
   addClass,
@@ -33,6 +41,7 @@ import {
   renameSubject,
   subjectKey,
   moveLessonToClass,
+  moveClassToRoom,
   handNotice,
   handQuestion,
   transferLesson,
@@ -1770,6 +1779,41 @@ describe('entityWeek', () => {
     expect(week[0]![0]!.color).toBe(0);
   });
 
+  // TODO §8d: three places read `teacher.subject` and ignored `second`, so a
+  // lesson taught under the teacher's OTHER subject was named by her first.
+  it('ikinci branştan verilen ders üç yerde de İKİNCİ branşla anılıyor', () => {
+    let d = emptyState();
+    d = addRoom(d, 'A');
+    d = addTeacher(d, {
+      name: 'Ayşe Var',
+      short: 'AV',
+      subject: 'Matematik',
+      subject2: 'Fizik',
+      gender: '',
+    });
+    d = addTeacher(d, { name: 'Can Er', short: 'CE', subject: 'Kimya', subject2: '', gender: '' });
+    d = addClass(d, '510', d.rooms[0]!.id);
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 1,
+      blocks: [],
+      second: true,
+    });
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 1,
+      blocks: [],
+    });
+    d = place(d, d.lessons[0]!.id, 0, 0, 1);
+    const ix = buildIndex(d);
+
+    expect(entityWeek(d, 'class', d.classes[0]!.id)[0]![0]!.bottom).toBe('Fzk');
+    expect(lessonName(ix, d.lessons[0]!.id)).toBe('510 · AV Fizik');
+    expect(blockerDetail(d, ix, d.lessons[1]!.id, 0, 0, 1)?.message).toContain('Fizik');
+  });
+
   it('dersliğin haftası onu KULLANAN sınıfı yazar', () => {
     const d = school();
     const week = entityWeek(d, 'room', d.rooms[0]!.id);
@@ -1994,6 +2038,113 @@ describe('reorderList', () => {
   });
 });
 import { activeProgram, blankProgram } from '../grid/programs';
+
+// TODO §8d: a class's room changed on its page with `updateClass` alone, and an
+// hour that met another class of the new room became a quiet room clash.
+describe('moveClassToRoom', () => {
+  // 510 in room A, 511 in room B, one 2-hour lesson each, both on Monday.
+  function school(): State {
+    let d = emptyState();
+    d = addRoom(d, 'A');
+    d = addRoom(d, 'B');
+    d = addTeacher(d, {
+      name: 'Mehmet Çelik',
+      short: 'MÇ',
+      subject: 'Matematik',
+      subject2: '',
+      gender: '',
+    });
+    d = addTeacher(d, {
+      name: 'Ayşe Var',
+      short: 'AV',
+      subject: 'Fizik',
+      subject2: '',
+      gender: '',
+    });
+    d = addClass(d, '510', d.rooms[0]!.id);
+    d = addClass(d, '511', d.rooms[1]!.id);
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    d = addLesson(d, {
+      classId: d.classes[1]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 1,
+      blocks: [],
+    });
+    d = place(d, d.lessons[0]!.id, 0, 0, 2);
+    d = place(d, d.lessons[1]!.id, 0, 1, 1);
+    return d;
+  }
+
+  it('yeni derslikte ÇAKIŞAN blok havuza dönüyor, öteki sınıfın saati kalıyor', () => {
+    const d = school();
+    const { state, returned, elsewhere } = moveClassToRoom(d, d.classes[0]!.id, d.rooms[1]!.id);
+    expect(state.classes[0]!.roomId).toBe(d.rooms[1]!.id);
+    // The whole block goes, not only its clashing hour.
+    expect(returned).toBe(2);
+    expect(elsewhere).toBe(0);
+    const placements = activeProgram(state).placements;
+    expect(Object.values(placements).filter((x) => x === d.lessons[0]!.id)).toEqual([]);
+    expect(placements[placementKey(d.classes[1]!.id, 0, 1)]).toBe(d.lessons[1]!.id);
+  });
+
+  it('çakışma yoksa saatler yerinde, dersliksiz sınıfta hiç yargı yok', () => {
+    let d = school();
+    d = {
+      ...d,
+      programs: [{ ...activeProgram(d), placements: { ...activeProgram(d).placements } }],
+    };
+    const free = moveClassToRoom(d, d.classes[0]!.id, null);
+    expect(free.returned + free.elsewhere + free.unpinned).toBe(0);
+    expect(free.state.classes[0]!.roomId).toBeNull();
+    // The other class's lesson elsewhere in the week: nothing meets.
+    const moved = place(
+      { ...d, programs: [{ ...activeProgram(d), placements: {} }] },
+      d.lessons[1]!.id,
+      1,
+      0,
+      1,
+    );
+    const quiet = moveClassToRoom(moved, d.classes[0]!.id, d.rooms[1]!.id);
+    expect(quiet.returned).toBe(0);
+    expect(moveClassToRoom(d, d.classes[0]!.id, d.rooms[0]!.id).state).toBe(d);
+  });
+
+  it('yeni dersliğin KAPALI saatine düşen blok da havuza dönüyor', () => {
+    let d = school();
+    d = {
+      ...d,
+      classes: d.classes.filter((c) => c.name !== '511'),
+      lessons: d.lessons.slice(0, 1),
+    };
+    d = setAvailability(d, d.rooms[1]!.id, [{ day: 0, hour: 1 }], true);
+    const { returned } = moveClassToRoom(d, d.classes[0]!.id, d.rooms[1]!.id);
+    expect(returned).toBe(2);
+  });
+
+  it('SABİTLEME kalkıyor ve öteki programın saati ayrı sayılıyor', () => {
+    let d = school();
+    d = setBlockPinned(d, d.classes[0]!.id, 0, 0, true);
+    d = {
+      ...d,
+      programs: [
+        ...d.programs,
+        { ...blankProgram('p2', 'Seçenek 2'), placements: { ...activeProgram(d).placements } },
+      ],
+    };
+    const loss = moveClassToRoom(d, d.classes[0]!.id, d.rooms[1]!.id);
+    expect(loss.returned).toBe(2);
+    expect(loss.unpinned).toBe(2);
+    expect(loss.elsewhere).toBe(2);
+    expect(loss.unpinnedElsewhere).toBe(0);
+    expect(activeProgram(loss.state).pinned).toEqual({});
+    expect(handQuestion(loss)).not.toBe('');
+  });
+});
 
 // TODO B5.11: the father's answers to a suggestion are the plan's data (schema
 // v15). They name teachers, lessons and days like the grid does, so they move

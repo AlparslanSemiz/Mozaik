@@ -183,7 +183,7 @@ export default function Paste<T>({
                 setResult(null);
               }}
             >
-              {result.accepted.length} satırı ekle
+              {t('{n} satırı ekle', { n: result.accepted.length })}
             </button>
           )}
         </>

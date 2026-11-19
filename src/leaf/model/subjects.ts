@@ -49,7 +49,15 @@ export function hasTwoSubjects(t: Pick<Teacher, 'subject' | 'subject2'>): boolea
  */
 export function lessonSubject(d: State, lesson: Pick<Lesson, 'teacherId' | 'second'>): string {
   const teacher = d.teachers.find((t) => t.id === lesson.teacherId);
-  if (teacher === undefined) return '';
+  return teacher === undefined ? '' : teacherLessonSubject(teacher, lesson);
+}
+
+/** The same answer when the teacher is already in hand (an `Index` lookup):
+    the constraint engine asks it per cell and cannot walk `d.teachers`. */
+export function teacherLessonSubject(
+  teacher: Pick<Teacher, 'subject' | 'subject2'>,
+  lesson: Pick<Lesson, 'second'>,
+): string {
   const subjects = teacherSubjects(teacher);
   return (lesson.second ? subjects[1] : subjects[0]) ?? subjects[0] ?? '';
 }

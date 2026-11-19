@@ -215,7 +215,7 @@ export default function School({ state, change }: PanelProps) {
                     <td>
                       <input
                         type="checkbox"
-                        aria-label={name}
+                        aria-label={dayLabel(name)}
                         checked={day !== undefined}
                         onChange={(e) => void toggleDay(name, e.target.checked)}
                       />

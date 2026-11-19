@@ -107,7 +107,7 @@ function charsAt(key: string): number {
 export function storageReport(lib: Library): StorageReport {
   const rows: StorageRow[] = lib.plans.map((plan) => ({
     key: planKey(plan.id),
-    what: plan.draft ? `${plan.name} (taslak)` : plan.name,
+    what: plan.draft ? t('{ad} (taslak)', { ad: plan.name }) : plan.name,
     chars: charsAt(planKey(plan.id)),
   }));
 

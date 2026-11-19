@@ -1248,10 +1248,11 @@ const DE: Sozluk = {
   //
   // The tray's order and filter, the pin ON a card, the timetable library
   // behind one button, and an entity sheet that edits. Written by hand, the
-  // way every entry here is: `i18n.test.ts` can tell us a key is DEAD, never
-  // that one is missing - an untranslated sentence falls back to correct
-  // Turkish and says nothing (pitfall 87).
-  Seçenek: "Variante",
+  // way every entry here is: `i18n.test.ts` tells us a key is DEAD, and that
+  // one is missing when the sentence is written into t() or <T k> as it is;
+  // a key that arrives in a variable still falls back to correct Turkish and
+  // says nothing (pitfall 87).
+  "Seçenek {n}": "Variante {n}",
   Kaydet: "Speichern",
   "Öğretmeni düzenle": "Lehrkraft bearbeiten",
   "Sınıfı düzenle": "Klasse bearbeiten",
@@ -1852,6 +1853,28 @@ const DE: Sozluk = {
   "{n} altında": "{n} darunter",
   "Örnek okul": "Beispielschule",
   "Neden bekliyor?": "Warum wartet sie?",
+  "Oklarla gezin. T taşır, P sabitler, Enter menüyü açar, Delete havuza kaldırır. Bütün kısayollar: ?": "Mit den Pfeiltasten bewegen. T verschiebt, P heftet an, Enter öffnet das Menü, Entf legt ins Ablagefach. Alle Tastenkombinationen: ?",
+  "Bu bilgisayar": "Dieser Computer",
+  "{ad} (taslak)": "{ad} (Entwurf)",
+  "{ad} taslağı": "Entwurf von {ad}",
+  "{ad} → yeni plan": "{ad} → neuer Plan",
+  "{ad} (yeni dönem)": "{ad} (neues Halbjahr)",
+  "{ad} rengi: {n}": "Farbe von {ad}: {n}",
+  "Renk {n}": "Farbe {n}",
+  "{ad} rengi": "Farbe von {ad}",
+  "{n} satırı ekle": "{n} {n:Zeile|Zeilen} hinzufügen",
+  "…ve {n} tane daha. Aramak için yazın.": "…und {n} weitere. Zum Suchen tippen.",
+  "{ad} ({kisa}) · Haftalık ders programı": "{ad} ({kisa}) · Wochenstundenplan",
+  "**{n} sınıfın dersliği yok** ({adlar}). Derslik çakışması onlar için hiç kontrol edilmez.": "**{n} {n:Klasse hat|Klassen haben} keinen Raum** ({adlar}). Raumkonflikte werden für sie nie geprüft.",
+  "Bu öğretmen için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.": "Für diese Lehrkraft ist noch kein Unterricht eingetragen. Tragen Sie ihn in der Zeile oben ein.",
+  "Bu sınıf için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.": "Für diese Klasse ist noch kein Unterricht eingetragen. Tragen Sie ihn in der Zeile oben ein.",
+  "**{klasor}** klasörüne yazıldı, saat {saat}.": "In den Ordner **{klasor}** geschrieben, um {saat}.",
+  "Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.": "Wählen Sie den Ordner erneut. Bis dahin liegt Ihre Arbeit nur im Browser.",
+  "Renkli": "Farbig",
+  "Siyah-beyaz": "Schwarz-weiß",
+  "{ad} sınıfı {oda} dersliğine geçecek": "Klasse {ad} wechselt in Raum {oda}",
+  "{ad} sınıfı {oda} dersliğine geçti.": "Klasse {ad} ist jetzt in Raum {oda}.",
+  "Dersliği değiştir": "Raum wechseln",
 };
 
 registerSozluk("de", DE);

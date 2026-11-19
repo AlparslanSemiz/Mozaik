@@ -11,7 +11,15 @@ import {
   teacherSubjects,
 } from '../../leaf/model';
 import { t } from '../../leaf/i18n';
-import { blocker, buildIndex, place, placedBlocks, placementKey, sanitize } from '../constraints';
+import {
+  blocker,
+  buildIndex,
+  closedKey,
+  place,
+  placedBlocks,
+  placementKey,
+  sanitize,
+} from '../constraints';
 import { activePinned, activePlacements, mapProgramGrids, replaceActiveGrid } from '../grid';
 import { newId } from './identity';
 
@@ -247,6 +255,70 @@ export function moveLessonToClass(
     unpinned,
     unpinnedElsewhere,
   };
+}
+
+/**
+ * Gives a CLASS another room, and judges the hours it already has (TODO §8d).
+ *
+ * `updateClass(d, id, { roomId })` alone wrote the new room and judged
+ * nothing: every placed hour that met another class of the new room became a
+ * room clash on the grid, quietly. So each of the class's placed blocks is
+ * offered the new room as it stands; a block that meets another class there,
+ * or an hour the room is closed, goes back to the tray, with its pins, in every program
+ * (the rooms are the plan's, only the grids differ). Nothing else is judged:
+ * the class, its teachers and its hours did not move.
+ *
+ * The other class keeps its hour: it was there first, and the change being
+ * made is this one's.
+ */
+export function moveClassToRoom(
+  d: State,
+  classId: Id,
+  roomId: Id | null,
+): Required<HandLoss> & { state: State } {
+  const group = d.classes.find((x) => x.id === classId);
+  const loss = { returned: 0, elsewhere: 0, unpinned: 0, unpinnedElsewhere: 0 };
+  if (group === undefined || group.roomId === roomId) return { state: d, ...loss };
+
+  const classes = d.classes.map((x) => (x.id === classId ? { ...x, roomId } : x));
+  const mates =
+    roomId === null ? [] : classes.filter((x) => x.roomId === roomId && x.id !== classId);
+  const originalActive = d.activeProgramId;
+  let work: State = { ...d, classes };
+  if (roomId !== null) {
+    for (const program of d.programs) {
+      let grid: State = { ...work, activeProgramId: program.id };
+      const placements = { ...activePlacements(grid) };
+      const pinned = { ...activePinned(grid) };
+      const open = program.id === originalActive;
+      // Another class of the room at that hour, or the room itself closed then:
+      // the two room questions `blocker()` asks of a drop.
+      const taken = (day: number, hour: number) =>
+        d.unavailable[closedKey(roomId, day, hour)] !== undefined ||
+        mates.some((m) => placements[placementKey(m.id, day, hour)] !== undefined);
+      for (const lesson of grid.lessons) {
+        if (lesson.classId !== classId) continue;
+        for (const block of placedBlocks(grid, lesson)) {
+          const hours = Array.from({ length: block.size }, (_, k) => block.hour + k);
+          if (!hours.some((h) => taken(block.day, h))) continue;
+          for (const h of hours) {
+            const key = placementKey(classId, block.day, h);
+            delete placements[key];
+            if (pinned[key] !== undefined) {
+              delete pinned[key];
+              if (open) loss.unpinned++;
+              else loss.unpinnedElsewhere++;
+            }
+          }
+          if (open) loss.returned += block.size;
+          else loss.elsewhere += block.size;
+        }
+      }
+      grid = replaceActiveGrid(grid, { placements, pinned });
+      work = grid;
+    }
+  }
+  return { state: sanitize({ ...work, activeProgramId: originalActive }), ...loss };
 }
 
 /** What handing a lesson over costs: hours back to the tray and pins lifted,

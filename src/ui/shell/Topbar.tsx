@@ -24,6 +24,7 @@ import { APP_NAME, tarihYazisi } from '../../leaf/app';
 import type { State } from '../../leaf/model';
 import { nearestStep, SCALE_STEPS, type Tab } from '../../platform/prefs';
 import { downloadBackup } from '../../platform/storage';
+import { programLabel } from '../../pure/entities';
 import type { health } from '../../pure/feasibility';
 import type { PlanControls } from '../common';
 import { MoreItem, MoreMenu, MoreRadio, MoreSep, MoreSub, useT } from '../common';
@@ -259,12 +260,12 @@ export default function Topbar({
               p.id === plans.planId && state.programs.length > 1 ? (
                 state.programs.map((program) => (
                   <option key={program.id} value={`${p.id} ${program.id}`}>
-                    {p.name} · {program.name}
+                    {p.name} · {programLabel(program.name)}
                   </option>
                 ))
               ) : (
                 <option key={p.id} value={p.id}>
-                  {p.draft ? `${p.name} (taslak)` : p.name}
+                  {p.draft ? t('{ad} (taslak)', { ad: p.name }) : p.name}
                 </option>
               ),
             )}

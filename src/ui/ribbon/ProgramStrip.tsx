@@ -16,6 +16,7 @@ import {
 import type { ProgramColorMode, View } from '../../platform/prefs';
 import { activeProgram, keepPinnedOnly, removeProgram } from '../../pure/grid';
 import { sanitize, togglePinAll } from '../../pure/constraints';
+import { programLabel } from '../../pure/entities';
 import { describeStrip, movedNotice } from '../../pure/program';
 import { classIcon, markPinned, teacherIcon } from '../program';
 import { DateChip } from '../dated';
@@ -218,9 +219,9 @@ export function programStrip({
     const hours = Object.keys(currentProgram.placements).length;
     const said =
       hours === 0
-        ? t('{ne} silindi.', { ne: currentProgram.name })
+        ? t('{ne} silindi.', { ne: programLabel(currentProgram.name) })
         : t('{ne} silindi, yerleşmiş {n} saati de kalktı.', {
-            ne: currentProgram.name,
+            ne: programLabel(currentProgram.name),
             n: hours,
           });
     const next = sanitize(removeProgram(state, currentProgram.id));
@@ -368,7 +369,7 @@ export function programStrip({
         <MoreSep />
         {state.programs.length > 1 && (
           <MoreItem icon={<Trash2 size={15} />} danger disabled={busy} onSelect={deleteCurrent}>
-            {currentProgram.name} · {t('Sil')}
+            {programLabel(currentProgram.name)} · {t('Sil')}
           </MoreItem>
         )}
         <MoreSub icon={<PaletteIcon size={15} />} label={t('Renkler neye göre')}>

@@ -3,7 +3,13 @@
 
 import { t } from '../../leaf/i18n';
 import { subjectLabel } from '../../leaf/lang';
-import { type Id, type State, lessonSubject, teacherSubjects } from '../../leaf/model';
+import {
+  type Id,
+  type State,
+  lessonSubject,
+  teacherLessonSubject,
+  teacherSubjects,
+} from '../../leaf/model';
 import { buildIndex, closedKey, placementKey } from '../constraints';
 import { activePlacements } from '../grid';
 import { openHours } from './availability';
@@ -76,7 +82,10 @@ export function entityWeek(d: State, kind: InspectKind, id: Id): WeekCell[][] {
         kind === 'class'
           ? {
               top: teacher?.short ?? '?',
-              bottom: teacher === undefined ? '' : subjectShort(d.settings, teacher.subject),
+              bottom:
+                teacher === undefined
+                  ? ''
+                  : subjectShort(d.settings, teacherLessonSubject(teacher, lesson)),
               color: teacher?.color ?? null,
               closed,
               conflict: closed,

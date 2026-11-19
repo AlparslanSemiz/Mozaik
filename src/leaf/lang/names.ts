@@ -87,6 +87,16 @@ export function subjectLabel(subject: string): string {
 }
 
 /**
+ * A program's name ON SCREEN. `Seçenek 2` is the name Mozaik gives a new
+ * program and it is stored as written, like a day's name; the screen says it
+ * in the interface language. A name somebody typed is drawn as typed.
+ */
+export function programLabel(name: string): string {
+  const m = /^Seçenek (\d+)$/.exec(name);
+  return m === null ? name : t('Seçenek {n}', { n: m[1]! });
+}
+
+/**
  * A day's name ON SCREEN — which is not the same thing as a day's name.
  */
 export function dayLabel(name: string): string {

@@ -2,7 +2,8 @@
 // length most of its blocks have.
 
 import { t } from '../../leaf/i18n';
-import type { Id, State } from '../../leaf/model';
+import { type Id, type State, teacherLessonSubject } from '../../leaf/model';
+import { subjectLabel } from '../../leaf/lang';
 import { type BlockCode, type Index, blockerDetail, pendingBlocks } from '../constraints';
 
 /** "412 — AV Fizik": how a lesson is named wherever the user is told about it. */
@@ -10,7 +11,8 @@ export function lessonName(ix: Index, lessonId: Id): string {
   const lesson = ix.lessonById.get(lessonId);
   const group = lesson && ix.classById.get(lesson.classId);
   const teacher = lesson && ix.teacherById.get(lesson.teacherId);
-  return `${group?.name ?? '?'} · ${teacher?.short ?? '?'} ${teacher?.subject ?? ''}`.trim();
+  const subject = teacher && lesson ? subjectLabel(teacherLessonSubject(teacher, lesson)) : '';
+  return `${group?.name ?? '?'} · ${teacher?.short ?? '?'} ${subject}`.trim();
 }
 
 /**

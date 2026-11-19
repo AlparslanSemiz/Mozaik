@@ -19,6 +19,7 @@ import {
   closedKey,
   lessonSubject,
   placementKey,
+  teacherLessonSubject,
 } from '../../leaf/model';
 import { activePlacements, activeStudy } from '../grid';
 import {
@@ -126,7 +127,8 @@ export function blockerDetail(
     const busyLessonId = placements[placementKey(group.id, day, h)];
     if (busyLessonId !== undefined) {
       const other = ix.lessonById.get(busyLessonId);
-      const otherSubject = other && ix.teacherById.get(other.teacherId)?.subject;
+      const otherTeacher = other && ix.teacherById.get(other.teacherId);
+      const otherSubject = otherTeacher && teacherLessonSubject(otherTeacher, other);
       return {
         code: 'classBusy',
         message: t('{sinif} sınıfının {gun} {saat}. saatte {ders} var', {

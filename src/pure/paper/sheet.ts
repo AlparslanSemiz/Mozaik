@@ -12,6 +12,7 @@ import {
   dayLabel,
   lessonSubject,
   shortDay,
+  subjectLabel,
   subjectShort,
   teacherSubjects,
 } from '../entities';
@@ -227,13 +228,13 @@ export function teacherSheet(
   return {
     id: teacher.id,
     color: teacher.color,
-    title: `${teacher.name} (${teacher.short}) · Haftalık ders programı`,
+    title: t('{ad} ({kisa}) · Haftalık ders programı', { ad: teacher.name, kisa: teacher.short }),
     // Both subjects on the teacher's own sheet: the credit line says who this
     // person is, and half of that is not who they are. The CELLS on the same
     // page still each name the one subject that lesson is taught under.
     sub: credits(
       options.school ? state.settings.schoolName : '',
-      options.credits ? teacherSubjects(teacher).join(' · ') : '',
+      options.credits ? teacherSubjects(teacher).map(subjectLabel).join(' · ') : '',
     ),
     days: state.settings.days.map((day, g) => {
       const cells: SheetCell[] = [];
