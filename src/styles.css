@@ -3889,11 +3889,14 @@ main:focus {
   padding-block: var(--h2-pad);
 }
 
-/* The same row inside a `.panel-head`, as margin: on one line it changes
-   nothing (the head's min-height already is the row), but when a narrow rail
-   wraps the "?" under the word the first flex line was only as tall as the
-   text, and the heading rose 2.1 px above the one beside it (3.2 px at %150;
-   P7, B2.2). Margin and not padding, so the rule (::before) keeps its length. */
+/* The same row inside a `.panel-head`, as margin: when the head is one line
+   it changes nothing (the head's min-height already is the row), but when a
+   narrow rail wraps the "?" under the word the first flex line was only as
+   tall as the text, and the heading rose 2.1 px above the one beside it
+   (3.2 px at %150; P7, B2.2). A head whose own words wrap grows by the same
+   few px, in both columns alike. Margin and not padding, so the rule
+   (::before) keeps its length. Same specificity as the `margin-top: 0` rule
+   above it: it wins by coming later, so it stays below that rule. */
 .panel > .panel-head > h2:first-child {
   margin-block: calc((var(--row-ctl-h) - var(--fs-xl) * var(--lh-head)) / 2);
 }
@@ -4547,8 +4550,8 @@ table.list td input[aria-invalid='true']:hover:not(:disabled) {
   min-height: 0;
   /* Not stretched to the grid's 3rem row: that floor and the head's 10px
      margin only agree at %100, and at %150 the row was 4.6px taller than the
-     head, so the centred heading sat 2.3px below the rail's (P7, B2.2). */
-  align-self: start;
+     head, so the centred heading sat 2.3px below the rail's (P7, B2.2). The
+     alignment itself is in the second `.add-panel-head` block below. */
 }
 
 .panel-head .btn {
@@ -4560,6 +4563,7 @@ table.list td input[aria-invalid='true']:hover:not(:disabled) {
 .add-panel-head {
   justify-content: flex-start;
   align-items: center;
+  align-self: start;
 }
 
 .add-panel-head > .help-btn + * {
