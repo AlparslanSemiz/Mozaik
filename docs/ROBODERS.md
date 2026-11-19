@@ -1,15 +1,15 @@
-# Roboders — rakip incelemesi
+# Roboders: rakip incelemesi
 
 Asıl rakip Roboders'in, yani babanın bugün kullandığı programın incelemesi.
 
 Roboders babanın bugün fiilen kullandığı program (kullanıcı, 2026-10-08).
 Özellik bilgisinin ikinci kaynağı [ASC.md](ASC.md).
 
-**Ürünün adı `Roboders`**, `Robodersi` değil — ikincisi Türkçenin belirtme
+**Ürünün adı `Roboders`**, `Robodersi` değil, ikincisi Türkçenin belirtme
 hâli. Bu dosyanın adı da o yüzden `ROBODERS.md`.
 
 > **DURUM: R5 bitti, R6'nın araçları hazır (Tur 0, 2026-10-08), canlı tur ve R7 BAŞLAMADI.** Aşağıdakilerin tamamı ürünün
-> **kendi tanıtım sayfasından** okundu. Programın **içi görülmedi** — ve
+> **kendi tanıtım sayfasından** okundu. Programın **içi görülmedi**, ve
 > görülemez de, sebebi aşağıda. Yani bu dosya bir **özellik envanteri
 > değil**, envanterin önündeki kapının tarifi.
 >
@@ -17,7 +17,7 @@ hâli. Bu dosyanın adı da o yüzden `ROBODERS.md`.
 
 ---
 
-## Ne olduğu — ölçülen
+## Ne olduğu: ölçülen
 
 | Soru | Cevap |
 |---|---|
@@ -55,13 +55,13 @@ Sayfanın kendi kelimeleriyle:
 - Kullanıcı yönetimi: 1 ana kullanıcı + 3 sınırlı kullanıcı
 - Uzak masaüstü desteği ve canlı eğitim
 
-## Uygulamanın İÇİ — fotoğraftan görüldü (2026-08-31)
+## Uygulamanın İÇİ: fotoğraftan görüldü (2026-08-31)
 
 Kullanıcı `docs/Örnek Fotolar/` altına **33 telefon fotoğrafı** koydu
 (2026-08-27 09:53–10:06) ve bir kısmı Roboders'in **çalışan hâli**, babanın
 kendi verisiyle. Yani aşağıdakiler tanıtım metni değil, **ekran**.
 
-**Canlı hesaba dokunmadan görüldü** — güvenlik sözleşmesinin en iyi hâli.
+**Canlı hesaba dokunmadan görüldü**: güvenlik sözleşmesinin en iyi hâli.
 
 ### Kabuk
 
@@ -86,16 +86,16 @@ roboders        · Projeler · Hesabım        [TR] [koyu tema] [çalıştır] [
   `430E` · `431E` · `432F` · `450C` · `451C` · `510A` · `511A` · `530D` ·
   `531D` · `310G` · `311G` · `320H` · `433F` · `453H`), sütun = gün × saat.
   **Bizde satır = öğretmen** (sınıfa geçilebiliyor). Sınıf adı **kod + derslik
-  harfi** birleşik — bizim `ClassGroup.roomId`'mizin ta kendisi.
+  harfi** birleşik, bizim `ClassGroup.roomId`'mizin ta kendisi.
 - **Kart = ders kısaltması + öğretmen kısaltması** (`MAT1 AV` · `Türkç DE` ·
   `Kimya İSAY` · `GEO KY`). Bizim kart biçimimizle **aynı fikir**.
 - **Renk BRANŞA göre**, öğretmene göre değil. Bizde tersi (ekranda hep
   öğretmen rengi). Bu, `B4.2`'nin *"neye göre boyanacağı seçilebilsin"*
   maddesini doğruluyor: rakip başka bir eksen seçmiş.
-- **Kapalı saatler pembe `x`** ile, ve **çok fazlalar** — babanın okulunda
+- **Kapalı saatler pembe `x`** ile, ve **çok fazlalar**: babanın okulunda
   kapalılık kuralın kendisi. Bizim gri taramamızın karşılığı.
 - **Altta havuz** var: `410A Kim` · `412B Tür` · `415D Kimya` · `432F Tür`…
-  Yani bekleyen kartlar tepsisi **onlarda da alta konmuş** — bizim
+  Yani bekleyen kartlar tepsisi **onlarda da alta konmuş**: bizim
   2026-08-27'de ölçerek verdiğimiz kararla aynı yer.
 
 ### Raporlar
@@ -104,24 +104,24 @@ roboders        · Projeler · Hesabım        [TR] [koyu tema] [çalıştır] [
   **saat + ders + öğretmenin TAM adı**, branşa göre renkli. Bu tam olarak
   `B3.5`, ve artık neye benzemesi gerektiği de belli.
 
-### Görülmeyen — ve tahmin edilmeyecek
+### Görülmeyen ve tahmin edilmeyecek
 
 Kısıt tanımlama ekranları · öğretmen/sınıf/ders giriş formları · ayarlar ·
 `Yayınla` fazının ne yaptığı · e-posta dağıtım ekranı · Eyotek aktarımı.
 Bunlar `R6`'nın işi ve **boş bırakılıyorlar** (tuzak 65 · 101).
 
-## Bize ne söylüyor — ilk okuma
+## Bize ne söylüyor: ilk okuma
 
 Bunlar **karar değil**, R8'e girecek adaylar.
 
 | Onlarda | Bizde | Not |
 |---|---|---|
-| Birden çok proje | **var** — plan kitaplığı | Aynı fikir |
+| Birden çok proje | **var**: plan kitaplığı | Aynı fikir |
 | Öğretmenlere e-posta ile dağıtım | **yok** → `B3.4`, `B3.8` | Rakip de yapıyor: madde güçlendi. Baba istiyor (2026-10-08). Nasıl yaptıkları açık soru, aşağıda |
 | Yazdırma | **var** | |
 | Ders · sınıf · öğretmen raporu | **var** (sınıf + öğretmen) | |
 | **Derslik programı raporu** | **YOK** | **Yeni aday.** Kâğıda "G dersliğinde bu hafta ne var" diye bakan bir sayfa bizde hiç yok |
-| **Ders bazlı rapor** | **YOK** | Ne olduğu belirsiz — ekran görülmeden yazılmaz |
+| **Ders bazlı rapor** | **YOK** | Ne olduğu belirsiz, ekran görülmeden yazılmaz |
 | Eyotek içe/dışa aktarma | yok → `B3.8` | 2026-08-31'de "olmayacak" yazıyordu. 2026-10-08'de baba Eyotek'e gönderme istedi ve onu engelleyen ilke kalktı. İçe aktarma talebi → `B6.2` (aSc XML) |
 | Çok kullanıcı / yetki | yok | "Yapılmıyor" listesinden 2026-10-08'de çıktı, istenmedi |
 | Bulut | yok | İlke 2026-10-08'de kalktı, istenmedi (TODO §8a'daki sorular açık) |
@@ -177,7 +177,7 @@ babaya giden soru [TODO.md](TODO.md) B5.8 ve §8b'de. Roboders'teki açık saatl
 aynı veriyi Mozaik'in çözücüsü 2026-09-24'ten beri yaklaşık bir saniyede diziyor
 (tuzak 122 ve 125).
 
-## ⛔ R6 GÜVENLİK SÖZLEŞMESİ — SALT OKUNUR, İSTİSNASIZ
+## ⛔ R6 GÜVENLİK SÖZLEŞMESİ: SALT OKUNUR, İSTİSNASIZ
 
 > **Hesaptaki veri babanın GERÇEK verisi ve ASLA değiştirilmeyecek.**
 > Kullanıcı, 2026-08-31: *"sakın bir şeyleri değiştirme roboderste onlar
@@ -209,20 +209,20 @@ geri alma yolu yok. Bir tıklama bir dönemi götürebilir.
 **Bu yüzden Roboders envanteri aSc'ninki kadar derin OLMAYACAK, ve bu kabul
 edilmiş bir bedel.** aSc'de kendi kurduğumuz sahte bir okulda her düğmeye
 basabiliyorduk; burada gerçek bir okulun canlı verisi var. Eksik kalan her
-şey `R7`'de **"görülmedi"** diye işaretlenir — tahmin edilerek doldurulmaz
+şey `R7`'de **"görülmedi"** diye işaretlenir, tahmin edilerek doldurulmaz
 (tuzak 65 · 101).
 
 ## R6'nın önündeki engeller
 
-**HESAP VAR** (kullanıcı, 2026-08-31). Yani ilk yazdığım engel — hesap
-açılması ve 5 günlük sayacın hemen başlaması — **düştü**. `R6` artık bir
+**HESAP VAR** (kullanıcı, 2026-08-31). Yani ilk yazdığım engel, hesap
+açılması ve 5 günlük sayacın hemen başlaması, **düştü**. `R6` artık bir
 kayıt işi değil, bir **oturum** işi.
 
 Kalan iki engel, ikisi de erişimle ilgili değil **yöntemle**:
 
 1. **Playwright bu depoda görünür kuruluyor.** `.mcp.json`:
    `@playwright/mcp --browser chromium`, `--headless` **yok**. Yani R6 ekranda
-   bir Chromium penceresi açar ve odağı alır — kullanıcı başka bir iş
+   bir Chromium penceresi açar ve odağı alır, kullanıcı başka bir iş
    yaparken koşturulamaz. Bu bir zamanlama kararı. MCP tarayıcısı Roboders
    korumasından da geçmez, o yüzden Roboders'e hiç açılmaz (tuzak 145).
 2. **Oturum nasıl açılacak?** Şifrenin sohbete yazılmasına gerek yok ve
@@ -231,7 +231,7 @@ Kalan iki engel, ikisi de erişimle ilgili değil **yöntemle**:
 
 **Karşılaştırma hâlâ geçerli:** aSc bu makinede kuruluydu (`C:\TimeTables`),
 süresizdi ve 19 bölümün 528 yardım konusu **dosya olarak** elimizdeydi.
-Roboders'te bunların hiçbiri yok — ne yerel kurulum, ne yardım dökümü. Yani
+Roboders'te bunların hiçbiri yok: ne yerel kurulum, ne yardım dökümü. Yani
 Roboders'in envanteri **yalnız ekrana bakarak** çıkacak, ve turun eksiksiz
 olması aSc'dekinden daha önemli: geri dönüp "dosyaya bakayım" diyeceğimiz bir
 yer yok.
@@ -240,7 +240,7 @@ yer yok.
 sürmekte olan bir deneme mi**. İkincisiyse turun kaç günü kaldığı turun
 kapsamını belirler.
 
-## R6'nın araçları — Tur 0 (2026-10-08)
+## R6'nın araçları: Tur 0 (2026-10-08)
 
 Sözleşme artık kodla tutuluyor. Playwright MCP Roboders için **kullanılmaz**: bizim
 korumamızdan geçmiyor. Tur yalnız şu üç betikle yapılır, ve Roboders'e gitmeden önce
@@ -336,34 +336,34 @@ doğrular. Yeni cihaz uyarısı bilinmiyor. Eyotek ve e-posta akışına kullan�
 birlikte bakılacak, ve tur onun "başla" demesine kadar Roboders'i açmıyor. Babanın
 Eyotek hesabı da var; inceleme boyunca Roboders'e de Eyotek'e de yazılmaz.
 
-## Doğrulanmamış — R7b'de DÜŞTÜ (2026-08-31)
+## Doğrulanmamış: R7b'de DÜŞTÜ (2026-08-31)
 
 Aramada `nöbet`, `kulüp` ve *"bir derse bir ana öğretmen ve birden çok yardımcı
 öğretmen"* satırları çıkmıştı, kaynağı **büyük ihtimalle Eyotek'in kendi modül
-sayfaları** sanılıyordu — Roboders'in değil, Eyotek Roboders'in entegre olduğu
+sayfaları** sanılıyordu, Roboders'in değil, Eyotek Roboders'in entegre olduğu
 okul yönetim sistemi.
 
 **Ölçüldü, hipotez doğrulandı.** `site:roboders.com` ile kısıtlanmış arama
-(`nöbet kulüp yardımcı öğretmen`) **sıfır sonuç** verdi — bu üç kavramdan
+(`nöbet kulüp yardımcı öğretmen`) **sıfır sonuç** verdi, bu üç kavramdan
 hiçbiri `roboders.com`'un kendi sayfalarında geçmiyor. Sınırsız aramada çıkan
 sonuçların **hiçbiri** `roboders.com` değildi; hepsi `eyotek.com.tr`'nin kendi
 modül sayfalarıydı (`Ders ve Nöbet Programı Modülü`, `Sorum Var`, `Öğrenci`,
 `Kullanıcı Yetkilendirme` gibi) ve web aramasının kendi özet cümleleri bu
-sayfaların içeriğini Roboders'e ait gibi **birbirine karıştırıyordu** —
+sayfaların içeriğini Roboders'e ait gibi **birbirine karıştırıyordu**,
 hiçbirinin doğrudan alıntısı ya da `roboders.com` kaynağı yoktu.
 
 **Sonuç: üçü de Roboders envanterinden düşer.** `roboders.com`'un tek gerçek
 sayfasında (`R5`'te ölçüldü, `/ozellikler` 404) bu üç özellik hiç
-geçmiyor — bu, aracın kendisinde olmadığı anlamına gelmez, yalnızca **tanıtım
+geçmiyor; bu, aracın kendisinde olmadığı anlamına gelmez, yalnızca **tanıtım
 sayfasından çıkarılamayacağı** anlamına gelir. `R6` (canlı hesap turu)
 bunları yine de görebilir, ama tahmin edilerek buraya yazılmayacaklar
 (tuzak 65 · 101).
 
 > **Nöbet ayrıca babaya sorulacak bir soru** (§8b) ve cevabı Eyotek'in bir
-> modülü olmasından çıkmaz — babanın okulunda nöbet varsa, o ihtiyaç
+> modülü olmasından çıkmaz, babanın okulunda nöbet varsa, o ihtiyaç
 > Roboders'in sunup sunmadığından bağımsız olarak Mozaik'e girebilir.
 
-## Açık sorular — gönderme (2026-10-08)
+## Açık sorular: gönderme (2026-10-08)
 
 Baba, Roboders'te tek tıkla her öğretmenin kendi programının Eyotek sistemine
 gittiğini söylüyor, ve Mozaik'ten öğretmenlere e-postayla da göndermek istiyor
@@ -420,7 +420,7 @@ görülmedi; R6'nın canlı yarısını bekliyor. Babaya ve Turtek'e gidecek sor
 
 ## Yeniden üretmek
 
-R5 tamamen web'den, sessizce yapıldı — açılan bir tarayıcı penceresi yok:
+R5 tamamen web'den, sessizce yapıldı, açılan bir tarayıcı penceresi yok:
 
 ```
 WebSearch  "Robodersi ders programı hazırlama"   -> roboders.com bulundu

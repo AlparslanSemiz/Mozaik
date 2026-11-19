@@ -90,7 +90,7 @@ başlarsa kapı olmaktan çıkar, o yüzden sıraya girmesi sıfıra inmesini be
 `src/agir.test.ts`'in `pgrep`'i. Bir paket değiller.
 
 `boyut` da `kontrol`'ün parçası ve derlemeden hemen sonra koşuyor: eşik
-`.size-limit.json`'da, bugünkü değerin biraz üstünde, ve iki tane — çift
+`.size-limit.json`'da, bugünkü değerin biraz üstünde, ve iki tane, çift
 tıklanan dosyanın ham boyu ile siteden inen brotli hâli. **Eşik değişirse
 gerekçesi WORKLOG'a yazılır**, çünkü sessizce yükseltilen bir eşik hiç olmayan
 bir eşiktir. İlk eşiklerde ikisinde de on üç kilobayt kadar pay vardı (`8ef234c`).
@@ -167,7 +167,7 @@ yalnız derlemede ve iki yapılandırmada da koşar.
 
 `sinir` `kontrol`'ün parçası, çünkü sıfır bulguyla başlıyor ve saniyenin biraz
 üstünde koşuyor. Ölçtüğü şey çalışma zamanı grafiği: `import type` derlemede
-silindiği için grafikte yok, ve bu bilerek — döngüyü kıran üç desenden biri tam
+silindiği için grafikte yok, ve bu bilerek, döngüyü kıran üç desenden biri tam
 olarak o. Kural ile grafiğin yapılandırması `.dependency-cruiser.cjs`'te. Biçim değişikliği
 yalnız başına commit'lenir ve `.git-blame-ignore-revs`'e yazılır. `git blame`'in onu
 atlaması için bir kez `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
