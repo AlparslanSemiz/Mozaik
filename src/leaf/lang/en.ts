@@ -1780,6 +1780,8 @@ const EN: Sozluk = {
   "Dersleri yerleştirmek için Kalanı diz düğmesine basın.": "To place the lessons, press the Place the rest button.",
   "Renkler neye göre": "Colours by",
   "{ad} bugün yok olarak işaretlendi.": "{ad} was marked as away today.",
+  "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} is away until {gun}; {n} {n:cover|covers} removed.",
+  "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} is now away on {gun}; {n} {n:cover|covers} removed.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} was saved in the Downloads folder.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Note: the lesson was {eski}, {kim} teaches {yeni}; the lesson will show as {yeni}.",
   "Okulun adı, zili, öğretmenleri ve sınıfları.": "The school’s name, bell, teachers and classes.",

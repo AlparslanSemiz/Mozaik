@@ -1793,6 +1793,8 @@ const ES: Sozluk = {
   "Dersleri yerleştirmek için Kalanı diz düğmesine basın.": "Para colocar las clases, pulse el botón Colocar el resto.",
   "Renkler neye göre": "Colores según",
   "{ad} bugün yok olarak işaretlendi.": "{ad} se marcó como ausente hoy.",
+  "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} falta hasta el {gun}; {n} {n:sustitución quitada|sustituciones quitadas}.",
+  "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} ahora falta el {gun}; {n} {n:sustitución quitada|sustituciones quitadas}.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} se guardó en la carpeta Descargas.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Atención: la clase era de {eski}, {kim} enseña {yeni}; la clase aparecerá como {yeni}.",
   "Okulun adı, zili, öğretmenleri ve sınıfları.": "El nombre, el timbre, los profesores y los grupos de la escuela.",

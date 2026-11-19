@@ -131,3 +131,82 @@ describe('DayDialog Son gün', () => {
     expect(writes.map((x) => x.dated.absent[0]!.to)).toEqual(['2026-11-19']);
   });
 });
+
+// Review 3, finding 1 (pitfall 223): Chromium fires `input` for every typed
+// segment, so "25" typed into the day was first the 2nd, and that 2nd was
+// written: the absence ended early and the covers after it went, silently.
+describe('DayDialog Son gün yazılırken', () => {
+  function covered(): State {
+    const d = makeWorld({
+      days: 5,
+      hours: 4,
+      teachers: [{ id: 'oMC', short: 'MÇ' }],
+      classes: [{ id: 's510', name: '510', roomId: null }],
+      lessons: [{ id: 'l1', classId: 's510', teacherId: 'oMC', weeklyHours: 1 }],
+      placements: { 's510|2|0': 'l1' },
+    });
+    return {
+      ...d,
+      dated: {
+        absent: [{ id: 'oMC', from: '2026-11-17', to: '2026-11-20' }],
+        covers: [{ date: '2026-11-19', classId: 's510', hour: 0, teacherId: null }],
+      },
+    };
+  }
+  const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+
+  it('bir tuş basılıyken gelen değer yazılmıyor, kutudan çıkınca yazılıyor ve kalkan ikame söyleniyor', () => {
+    const state = covered();
+    const writes: State[] = [];
+    draw(state, 'oMC', (apply) => void writes.push(apply(state)));
+    const box = document.querySelector<HTMLInputElement>('[data-away="oMC"]')!;
+    act(() => {
+      box.dispatchEvent(new KeyboardEvent('keydown', { key: '1', code: 'Digit1', bubbles: true }));
+      setValue.call(box, '2026-11-18');
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // The digit is kept on screen, nothing is written.
+    expect(writes).toEqual([]);
+    expect(box.value).toBe('2026-11-18');
+    act(() => {
+      box.dispatchEvent(new KeyboardEvent('keyup', { key: '1', code: 'Digit1', bubbles: true }));
+      box.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    expect(writes.map((x) => x.dated.absent[0]!.to)).toEqual(['2026-11-18']);
+    expect(writes[0]!.dated.covers).toEqual([]);
+    const text = document.body.textContent ?? '';
+    expect(text).toContain(
+      `${state.teachers[0]!.name} için son gün Çarşamba 18 Kasım; 1 ikame kalktı.`,
+    );
+    expect([...document.querySelectorAll('button')].some((b) => b.textContent === 'Geri al')).toBe(
+      true,
+    );
+  });
+
+  it('Enter yazar, Esc taslağı bırakır; uzayan yokluk bildirim vermez', () => {
+    const state = covered();
+    const writes: State[] = [];
+    draw(state, 'oMC', (apply) => void writes.push(apply(state)));
+    const box = document.querySelector<HTMLInputElement>('[data-away="oMC"]')!;
+    const type = (v: string) =>
+      act(() => {
+        box.dispatchEvent(
+          new KeyboardEvent('keydown', { key: '2', code: 'Digit2', bubbles: true }),
+        );
+        setValue.call(box, v);
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    type('2026-11-18');
+    act(() => {
+      box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      box.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    expect(writes).toEqual([]);
+    type('2026-11-25');
+    act(() => {
+      box.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    });
+    expect(writes.map((x) => x.dated.absent[0]!.to)).toEqual(['2026-11-25']);
+    expect(document.body.textContent ?? '').not.toContain('ikame kalktı');
+  });
+});

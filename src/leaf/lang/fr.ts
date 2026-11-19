@@ -1800,6 +1800,8 @@ const FR: Sozluk = {
   "Dersleri yerleştirmek için Kalanı diz düğmesine basın.": "Pour placer les cours, appuyez sur le bouton Placer le reste.",
   "Renkler neye göre": "Couleurs selon",
   "{ad} bugün yok olarak işaretlendi.": "{ad} a été marqué absent aujourd’hui.",
+  "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} est absent jusqu’au {gun} ; {n} {n:remplacement supprimé|remplacements supprimés}.",
+  "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} est maintenant absent le {gun} ; {n} {n:remplacement supprimé|remplacements supprimés}.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} a été enregistré dans le dossier Téléchargements.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Attention : le cours était {eski}, {kim} enseigne {yeni} ; le cours apparaîtra comme {yeni}.",
   "Okulun adı, zili, öğretmenleri ve sınıfları.": "Le nom, la sonnerie, les enseignants et les classes de l’école.",

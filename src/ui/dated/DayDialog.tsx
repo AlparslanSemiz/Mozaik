@@ -3,8 +3,10 @@
 // primary button prints the İkame listesi. Opened from the Program strip's
 // date chip and from a person page's "Bugün yok…".
 //
-// Every choice is written at once, as one undo step, and only to the dated
-// layer: the base week, the grid and the solver never see it.
+// Every choice is written at once (a typed date once it is finished,
+// `DateBox`), as one undo step, and only to the dated layer: the base week,
+// the grid and the solver never see it. A date that takes covers with it
+// says so, with "Geri al".
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { CalendarX, Printer, X } from 'lucide-react';
@@ -24,8 +26,17 @@ import {
   taughtOn,
   weekChanges,
 } from '../../pure/dated';
-import { sheetHead, useAnnounce, useReturnFocus, useT } from '../common';
+import {
+  sheetHead,
+  useAnnounce,
+  useKeepBefore,
+  useReturnFocus,
+  useT,
+  useToast,
+  useUndoIf,
+} from '../common';
 import { usePrintNow } from '../print';
+import { DateBox } from './DateBox';
 
 type Change = (apply: (d: State) => State, label?: string) => void;
 
@@ -78,6 +89,9 @@ export function DayDialog({
 }) {
   const t = useT();
   const announce = useAnnounce();
+  const notify = useToast();
+  const undoIf = useUndoIf();
+  const keepBefore = useKeepBefore();
   const returnFocus = useReturnFocus(date !== null);
   const askButton = useRef<HTMLButtonElement>(null);
   /** Whose row takes the focus once the absence is written and the button is gone. */
@@ -140,6 +154,22 @@ export function DayDialog({
     ),
   ];
 
+  /**
+   * A changed date, as one undo step. When it takes covers with it, counted
+   * first on the state on screen, that is said with the way back: a shorter
+   * absence used to drop them without a word (review 3, finding 1).
+   */
+  const write = (apply: (d: State) => State, say: (n: number) => string) => {
+    const next = apply(state);
+    if (next === state) return;
+    const n = state.dated.covers.length - next.dated.covers.length;
+    const said = n > 0 ? say(n) : '';
+    if (said !== '') keepBefore(state, said);
+    change((d) => (d === state ? next : apply(d)));
+    if (said !== '')
+      notify(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
+  };
+
   return (
     <Dialog.Root open={date !== null} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
@@ -199,15 +229,22 @@ export function DayDialog({
           <div className="form-row" hidden={ask !== undefined}>
             <label>
               {t('Tarih')}{' '}
-              <input
-                type="date"
+              <DateBox
                 value={iso}
                 required
-                onChange={(e) => {
-                  const next = e.target.value;
-                  // Chrome fires once per typed digit of the year: wait for a real one.
+                onCommit={(next) => {
+                  // A year still being typed is no date yet (Firefox writes it at once).
                   if (next < '2000') return;
-                  if (person !== undefined) change((d) => moveAway(d, person, iso, next));
+                  if (person !== undefined)
+                    write(
+                      (d) => moveAway(d, person, iso, next),
+                      (n) =>
+                        t('{ad} artık {gun} günü yok; {n} ikame kalktı.', {
+                          ad: nameOf(person) ?? '',
+                          gun: dayName(next),
+                          n,
+                        }),
+                    );
                   setDate(next);
                 }}
               />
@@ -223,24 +260,32 @@ export function DayDialog({
                 <span>{nameOf(a.id)}</span>
                 <label>
                   {t('Son gün')}{' '}
-                  <input
-                    type="date"
+                  <DateBox
                     aria-label={`${t('Son gün')}: ${nameOf(a.id) ?? ''}`}
                     value={a.to}
                     min={a.from}
                     data-away={a.id}
                     required
-                    onChange={(e) => {
-                      const end = e.target.value;
-                      if (end === '') return;
+                    onCommit={(end) => {
                       // Not written at all: `setAwayEnd` clamps an earlier day
-                      // to the first one, and Chrome fires once per typed digit
-                      // of the year ("0002-…"), so typing a year cut the
-                      // absence to one day and dropped the later days' covers
-                      // (audit 4, finding 16). The picker's `min` keeps the
-                      // earlier days out of reach.
+                      // to the first one (audit 4, finding 16). The picker's
+                      // `min` keeps the earlier days out of reach.
                       if (end < a.from) return;
-                      change((d) => setAwayEnd(d, a.i, end));
+                      write(
+                        (d) => setAwayEnd(d, a.i, end),
+                        (n) =>
+                          t('{ad} için son gün {gun}; {n} ikame kalktı.', {
+                            ad: nameOf(a.id) ?? '',
+                            gun: dayName(end),
+                            n,
+                          }),
+                      );
+                      // The row leaves this date: the keyboard goes to the next one.
+                      if (end < iso) {
+                        const after = away[at + 1];
+                        if (after !== undefined) setFocusRow(after.id);
+                        else setFocusHead(true);
+                      }
                     }}
                   />
                 </label>

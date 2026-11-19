@@ -214,4 +214,58 @@ test.describe('İkame', () => {
     await expect(page.getByRole('dialog', { name: 'Çarşamba 18 Kasım' })).toBeVisible();
     await expect(page.getByText('Bu gün değişen ders yok.')).toBeVisible();
   });
+
+  // Review 3, finding 1 (pitfall 223): Chromium fires `input` for every typed
+  // segment, so typing "25" into the day wrote the 2nd first. The absence
+  // ended on 2 November, the three covers after it went, and the row left
+  // the page without a word. The box now writes when the typing is done.
+  test('Son gün rakam rakam yazılırken ikameler duruyor; gerçekten kısalınca bildirim ve Geri al', async ({
+    page,
+  }) => {
+    const w = {
+      ...world(),
+      dated: {
+        absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-18' }],
+        covers: [
+          { date: '2026-11-04', classId: 'c510', hour: 1, teacherId: 'tBK' },
+          { date: '2026-11-10', classId: 'c510', hour: 0, teacherId: 'tBK' },
+          { date: '2026-11-17', classId: 'c510', hour: 0, teacherId: 'tBK' },
+        ],
+      },
+    };
+    await loadWorld(page, w);
+    const before = await settledText(page);
+    await page.getByRole('button', { name: /^Bu hafta/ }).click();
+    const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
+    const box = day.getByLabel('Son gün: Ayşe Yılmaz');
+    await box.focus();
+    // The day's segment, then "2" and "5" as two keys.
+    await page.keyboard.press('Tab');
+    await page.keyboard.type('25', { delay: 150 });
+    // Typed, not forgotten: the box shows it, and the row is still there.
+    await expect(box).toHaveValue('2026-11-25');
+    await page.keyboard.press('Enter');
+    await expect
+      .poll(async () => (JSON.parse(await savedText(page)) as State).dated)
+      .toEqual({ ...w.dated, absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-25' }] });
+    expect((JSON.parse(before) as State).dated).toEqual(w.dated);
+    // A longer absence costs nothing: no notice.
+    await expect(page.getByText(/ikame kalktı/)).toHaveCount(0);
+
+    // Now really shorter (a date chosen at once, as the calendar does): the
+    // cover on the 17th goes, and that is said, with the way back.
+    await box.fill('2026-11-10');
+    const said = page.getByText('Ayşe Yılmaz için son gün Salı 10 Kasım; 1 ikame kalktı.');
+    await expect(said).toBeVisible();
+    await expect
+      .poll(async () => (JSON.parse(await savedText(page)) as State).dated.covers.length)
+      .toBe(2);
+    await expect(box).toHaveCount(0);
+    // Its row left the page: the keyboard is on the list's heading, not lost.
+    await expect(day.getByRole('heading', { name: 'Yok olanlar' })).toBeFocused();
+    await page.getByRole('button', { name: 'Geri al', exact: true }).last().click();
+    await expect
+      .poll(async () => (JSON.parse(await savedText(page)) as State).dated)
+      .toEqual({ ...w.dated, absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-25' }] });
+  });
 });
