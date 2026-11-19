@@ -10,6 +10,8 @@ const { mutate: _weekly, ...rest } = base;
 
 export default {
   ...rest,
+  _comment:
+    'Oneri aramasinin mutasyonu: pure/relax/ ve sat.ts, yalniz hizli relax testleriyle. Gerekcesi vite.mutasyon-relax.config.ts ve docs/TESTPLAN.md; geri kalan ayarlar stryker.config.json.',
   vitest: { configFile: 'vite.mutasyon-relax.config.ts' },
   mutate: [
     'src/pure/relax/sat.ts',

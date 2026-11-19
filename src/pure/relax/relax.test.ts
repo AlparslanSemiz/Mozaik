@@ -28,7 +28,8 @@ import type { State } from '../../leaf/model/types';
 //
 // Under Stryker the ceiling is ten times that (RF3): instrumented code is
 // slow, and a file-level `setConfig` outranks the runner's `testTimeout`, so
-// raising that one does nothing here (TESTFINDINGS 2026-10-24). Stryker's
+// raising that one does nothing here (TESTFINDINGS 2026-10-24 saw the same
+// with a per-test ceiling). Stryker's
 // vitest setup file creates `globalThis.__stryker__` before any test, so its
 // presence is "this is a mutation run".
 const UNDER_STRYKER = '__stryker__' in globalThis;

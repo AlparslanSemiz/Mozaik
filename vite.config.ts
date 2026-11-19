@@ -109,7 +109,9 @@ export default defineConfig({
     // measured it", and they are only comparable over the same set of files —
     // hence the list below is the pure core, the same one `stryker.config.json`
     // mutates, and after it the suggestion search, the one
-    // `stryker.relax.config.mjs` mutates (RF3).
+    // `stryker.relax.config.mjs` mutates (RF3). For those, coverage is the full
+    // suite's and mutation only the fast relax files', so a line covered here
+    // can still be one that run never reaches.
     coverage: {
       provider: 'v8',
       reportsDirectory: 'test-results/kapsam',

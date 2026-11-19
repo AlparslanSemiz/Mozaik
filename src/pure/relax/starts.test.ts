@@ -125,15 +125,31 @@ function compare(d: State, lessonId: string, size: number) {
   const nothingOpened: Lit[] = [...model.opened.values()].map(not);
   const bySat: string[] = [];
   const byBlocker: string[] = [];
+  const reasons: string[] = [];
   for (let day = 0; day < days; day++) {
     for (let hour = 0; hour < hours; hour++) {
       const at = slot.starts.indexOf(day * hours + hour);
       if (at >= 0 && model.sat.solve([slot.vars[at]!, ...nothingOpened]) === 'sat')
         bySat.push(`${day}|${hour}`);
-      if (blocker(d, ix, lessonId, day, hour, size) === null) byBlocker.push(`${day}|${hour}`);
+      const why = blocker(d, ix, lessonId, day, hour, size);
+      if (why === null) byBlocker.push(`${day}|${hour}`);
+      else reasons.push(reasonOf(why));
     }
   }
-  return { bySat, byBlocker };
+  return { bySat, byBlocker, reasons };
+}
+
+/** blocker()'s sentence, by which of its checks wrote it. */
+function reasonOf(why: string): string {
+  if (why.includes('günün dışında') || why.includes('güne sığmıyor')) return 'dayEnd';
+  if (why.includes('soru çözümünde')) return 'study';
+  if (why.includes('dersliği')) return 'roomClosed';
+  if (why.includes('sınıfı') && why.includes('kapalı')) return 'classClosed';
+  if (why.includes('kapalı')) return 'teacherClosed';
+  if (why.includes('art arda')) return 'maxConsecutive';
+  if (why.includes('günü en fazla')) return 'maxPerDay';
+  if (why.includes('dersinden en fazla')) return 'maxSameLessonPerDay';
+  return why;
 }
 
 describe('SAT kodlaması ve blocker(): boş ızgarada aynı başlangıçlar (RF2)', () => {
@@ -141,6 +157,7 @@ describe('SAT kodlaması ve blocker(): boş ızgarada aynı başlangıçlar (RF2
     let asked = 0;
     let somewhere = 0;
     let refusedSomewhere = 0;
+    const seen = new Set<string>();
     for (let seed = 1; seed <= 400; seed++) {
       const d = world(seed);
       for (const lesson of d.lessons) {
@@ -148,12 +165,12 @@ describe('SAT kodlaması ve blocker(): boş ızgarada aynı başlangıçlar (RF2
         if (lesson.weeklyHours > lesson.blocks.reduce((a, b) => a + b, 0)) sizes.add(1);
         for (const size of sizes) {
           const one = alone(d, lesson, size);
-          const { bySat, byBlocker } = compare(one, lesson.id, size);
+          const { bySat, byBlocker, reasons } = compare(one, lesson.id, size);
           expect(bySat, `tohum ${seed}, ${lesson.id}, ${size} saat`).toEqual(byBlocker);
           asked++;
           if (byBlocker.length > 0) somewhere++;
-          if (byBlocker.length < d.settings.days.length * d.settings.hours.length)
-            refusedSomewhere++;
+          if (reasons.length > 0) refusedSomewhere++;
+          for (const r of reasons) seen.add(r);
         }
       }
     }
@@ -162,34 +179,10 @@ describe('SAT kodlaması ve blocker(): boş ızgarada aynı başlangıçlar (RF2
     expect(asked).toBeGreaterThan(500);
     expect(somewhere).toBeGreaterThan(asked / 2);
     expect(refusedSomewhere).toBeGreaterThan(asked / 2);
-  });
-
-  it('her ret sebebi en az bir dünyada görülüyor', () => {
-    // Which of blocker()'s reasons the worlds above reach. A generator that
-    // never closes a room hour, or never sets a rule to "Engelle", would leave
-    // that half of the formula unmeasured and the test above green for free.
-    const seen = new Set<string>();
-    for (let seed = 1; seed <= 400; seed++) {
-      const d = world(seed);
-      for (const lesson of d.lessons) {
-        const one = alone(d, lesson, 1 + (seed % 3));
-        const ix = buildIndex(one);
-        for (let day = 0; day < one.settings.days.length; day++)
-          for (let hour = 0; hour < one.settings.hours.length; hour++) {
-            const why = blocker(one, ix, lesson.id, day, hour, 1 + (seed % 3));
-            if (why === null) continue;
-            if (why.includes('günün dışında') || why.includes('güne sığmıyor')) seen.add('dayEnd');
-            else if (why.includes('soru çözümünde')) seen.add('study');
-            else if (why.includes('dersliği')) seen.add('roomClosed');
-            else if (why.includes('sınıfı') && why.includes('kapalı')) seen.add('classClosed');
-            else if (why.includes('kapalı')) seen.add('teacherClosed');
-            else if (why.includes('art arda')) seen.add('maxConsecutive');
-            else if (why.includes('günü en fazla')) seen.add('maxPerDay');
-            else if (why.includes('dersinden en fazla')) seen.add('maxSameLessonPerDay');
-            else seen.add(why);
-          }
-      }
-    }
+    // And every one of blocker()'s reasons that can bite on an empty grid has
+    // to be among the refusals compared above. A generator that never closed
+    // a room hour, or never set a rule to "Engelle", would leave that half of
+    // the formula unmeasured and this test green for free.
     expect([...seen].sort()).toEqual(
       [
         'classClosed',

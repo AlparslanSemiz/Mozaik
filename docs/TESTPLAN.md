@@ -159,8 +159,9 @@ karşılaştırır: ikili ve uzun cümleler, sonradan eklenen cümleler ve varsa
 `starts.test.ts` kısıtların iki yazımını boş ızgarada karşılaştırır (RF2): 400 küçük rastgele
 dünyada her dersin her blok boyu için SAT kodlamasının izin verdiği başlangıçlar, başlangıç
 varsayılıp hiçbir kapalı saat açılmadan sorulunca, `blocker()`'ın kabul ettiği hücrelerle aynı
-küme. Sınıf, öğretmen ve derslik kapalı saati, soru çözüm saati, gün sonu ve üç günlük sınır
-en az bir dünyada ret sebebi olarak görülüyor; beşi elle bozulunca test kırmızı.
+küme. Sınıf, öğretmen ve derslik kapalı saati, soru çözüm saati, gün sonu ve üç günlük sınırın her biri
+karşılaştırılan retlerin arasında görülüyor; beşi elle bozulunca test kırmızı (2026-11-19,
+`scripts/mutasyon-kaniti.sh`).
 
 **Süre sınırı.** Vitest'in 5 s'si bir askıda kalmayı yakalamak için, makinenin hızını
 ölçmek için değil. Belirli ama ağır bir dosya (bütün uygulamayı jsdom'da çizen, alt süreç
@@ -353,7 +354,7 @@ enstrümante relax kodu çok yavaş: "derslik darboğazı" (`relax.test.ts`, bur
 aramalarını da yeniden koşturur, haftalık işin altı saatine sığmaz (tahmin, koşulmadı). Koşu
 yalnız bu klasörün hızlı test dosyalarını koşturur (`vite.mutasyon-relax.config.ts`'te liste ve
 gerekçe): `sat.test.ts`, `starts.test.ts`, `relax.test.ts`, `cpModel.test.ts`,
-`cpsat.test.ts`; "derslik darboğazı" Stryker altında atlanır. Kuru koşu yeşil: 12 dosya,
+`cpsat.test.ts`; "derslik darboğazı" Stryker altında atlanır. Kuru koşu yeşil (2026-11-19, ikinci deneme; ilki o testte düştü): 12 dosya,
 5092 mutant, ilk koşu 47 test 37 s. Taban skoru henüz yok; yalnız onun öldürebileceği bir
 mutant hayatta kalan diye görünür ve yavaş dosyalara karşı elle okunur.
 
@@ -630,7 +631,7 @@ hiçbirini kapatmaz. Bir satır kapandığında buradan çıkar ve neyle kapand�
 | Safari, iPad ve WebKitGTK | `npm run test:webkit` (Playwright'ın WebKit'i, 2026-10-09'dan beri; 618'in 19'u kırmızı, TESTFINDINGS); dokunma `dokunmatik.spec.ts`'te taklit olaylarla (2026-11-16) | Playwright'ın WebKit'i, WebKitGTK ve Safari aynı ailenin üç ayrı portu, birinin geçmesi ötekini kanıtlamaz. Gerçek bir iPad'de parmakla hiç denenmedi |
 | Linux ikilisi (WebKitGTK) | `npm run exe:e2e`, gerçek pencere | WebDriver'ın girdi benzetimi yok, olaylar sayfanın içinde üretiliyor (tuzak 127) |
 | GTK'nın dosya seçicisi, kâğıda yazdırma | elle görüldü | WebDriver oturumunda açılmıyor (tuzak 133), kâğıt hiç ölçülmüyor |
-| macOS | hiçbir şey | `kayma.spec.ts`'in oluk farkı açık bir soru (TODO B7.7) |
+| macOS | hiçbir şey | `kayma.spec.ts`'in oluk testi orada atlanır: bindirmeli kaydırma çubuğu yer kaplamıyor, ölçülecek oluk yok (TODO B7.7) |
 | Windows kurulum yolu (`Kur.cmd`, `kurulum/kur.ps1`, `kurulum/sunucu.ps1`) | `surum.yml`'de biçim denetimi (BOM, CRLF, ASCII); `e2e/sunucu.spec.ts` sunucunun Node ikizini (`scripts/sunucu.mjs`) sınıyor | PowerShell betiklerinin kendisi hiçbir yerde çalıştırılmıyor |
 
 ## Sahte veri

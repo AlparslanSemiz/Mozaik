@@ -7,8 +7,8 @@
 // every test that reaches it. On the full suite that includes
 // relaxFullCourse.test.ts's slowest case (32 s uninstrumented) and the two
 // "Olmaz" cases of relaxLaidOut.test.ts (13 s and 12 s), and instrumented
-// code ran more than eight times slower (3,5 s past 30 s, TESTFINDINGS
-// 2026-10-24): over four minutes for one case, past its own 240 s ceiling,
+// code ran more than thirty times slower ("derslik darboğazı", 3,5 s here, past
+// its own 120 s in this run's first dry run, 2026-11-19): over four minutes for one case, past its own 240 s ceiling,
 // for a few thousand mutants. An estimate, not a run, and the weekly job has
 // six hours. The files
 // below are the ones that measure the formula and the search on small worlds,
