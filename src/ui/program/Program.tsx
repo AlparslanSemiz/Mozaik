@@ -258,7 +258,19 @@ function Program({
         // The card it was picked up from is placed now: the keyboard goes to
         // the lesson's new cell, from the mouse too (review 3, finding 3),
         // not to the page's top. `focusCellSoon` waits for React to draw it.
-        land: () => focusCellSoon(data.rowId, day, hour),
+        // No cell to go to (another page, a press that did nothing): the
+        // content area, as any notice button (review 3).
+        land: () => {
+          focusCellSoon(data.rowId, day, hour);
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                if (document.activeElement === document.body)
+                  document.getElementById('icerik')?.focus();
+              }),
+            ),
+          );
+        },
       });
     },
     [change, ix, notify, state, undoIf, t],

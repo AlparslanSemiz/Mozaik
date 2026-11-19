@@ -99,6 +99,8 @@ export function DayDialog({
   /** A removed row's button is gone: the keyboard goes to the next row, or to the heading when none is left. */
   const awayHead = useRef<HTMLHeadingElement>(null);
   const [focusHead, setFocusHead] = useState(false);
+  /** A row left the page under the keyboard: the next row's id, or '' for the heading. */
+  const [rescue, setRescue] = useState<Id | null>(null);
   const [printing, setPrinting] = useState(false);
   const donePrinting = useCallback(() => setPrinting(false), []);
   const iso = date ?? '';
@@ -124,6 +126,16 @@ export function DayDialog({
     awayHead.current?.focus();
     setFocusHead(false);
   }, [focusHead, away.length]);
+  useEffect(() => {
+    if (rescue === null) return;
+    setRescue(null);
+    const at = document.activeElement;
+    // Lost: on <body>, or on the dialog itself (Radix catches a removed focus there).
+    const lost = at === null || at === document.body || at.getAttribute('role') === 'dialog';
+    if (!lost) return;
+    if (rescue === '') awayHead.current?.focus();
+    else document.querySelector<HTMLElement>(`[data-away="${CSS.escape(rescue)}"]`)?.focus();
+  }, [rescue]);
   const room = (classId: Id) => {
     const roomId = state.classes.find((c) => c.id === classId)?.roomId;
     return state.rooms.find((r) => r.id === roomId)?.name ?? '';
@@ -185,6 +197,10 @@ export function DayDialog({
             askButton.current?.focus();
           }}
           onCloseAutoFocus={returnFocus}
+          // Esc in a date box with a typed draft takes the draft back only.
+          onEscapeKeyDown={(e) => {
+            if (document.activeElement?.hasAttribute('data-draft') === true) e.preventDefault();
+          }}
         >
           <div className="sheet-head" ref={sheetHead}>
             <div className="sheet-id">
@@ -280,12 +296,9 @@ export function DayDialog({
                             n,
                           }),
                       );
-                      // The row leaves this date: the keyboard goes to the next one.
-                      if (end < iso) {
-                        const after = away[at + 1];
-                        if (after !== undefined) setFocusRow(after.id);
-                        else setFocusHead(true);
-                      }
+                      // The row leaves this date: if the keyboard went with it,
+                      // it goes to the next one (not when it moved on itself).
+                      if (end < iso) setRescue(away[at + 1]?.id ?? '');
                     }}
                   />
                 </label>

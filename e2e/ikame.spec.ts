@@ -221,6 +221,7 @@ test.describe('İkame', () => {
   // the page without a word. The box now writes when the typing is done.
   test('Son gün rakam rakam yazılırken ikameler duruyor; gerçekten kısalınca bildirim ve Geri al', async ({
     page,
+    browserName,
   }) => {
     const w = {
       ...world(),
@@ -239,8 +240,20 @@ test.describe('İkame', () => {
     const day = page.getByRole('dialog', { name: 'Salı 17 Kasım' });
     const box = day.getByLabel('Son gün: Ayşe Yılmaz');
     await box.focus();
-    // The day's segment, then "2" and "5" as two keys.
+    // The day's segment. Esc on a typed draft takes the draft back, and only
+    // that. Chromium's only: Firefox reports no value for the "2" (no draft),
+    // so its Esc closes the window as anywhere else.
     await page.keyboard.press('Tab');
+    if (browserName === 'chromium') {
+      await page.keyboard.type('2');
+      await page.keyboard.press('Escape');
+      await expect(day).toBeVisible();
+      await expect(box).toHaveValue('2026-11-18');
+      // "2" and "5" as two keys, from the box's start again.
+      await box.blur();
+      await box.focus();
+      await page.keyboard.press('Tab');
+    }
     await page.keyboard.type('25', { delay: 150 });
     // Typed, not forgotten: the box shows it, and the row is still there.
     await expect(box).toHaveValue('2026-11-25');

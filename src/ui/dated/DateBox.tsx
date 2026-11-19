@@ -6,7 +6,8 @@
 //
 // So a typed value is a draft, shown but not written, until Enter or the box
 // is left. A value that comes with no key down (the calendar picker, a paste
-// from a script) is written at once. Escape drops the draft.
+// from a script) is written at once. Escape drops the draft, and while there
+// is one the box carries `data-draft` (the dialog's Esc then waits).
 
 import { useRef, useState, type InputHTMLAttributes } from 'react';
 
@@ -20,8 +21,12 @@ export function DateBox({ value, onCommit, onKeyDown, onBlur, ...rest }: Props) 
   const [draft, setDraft] = useState<string | null>(null);
   /** The draft as the last event left it: Enter and blur read it before React draws. */
   const pending = useRef<string | null>(null);
-  /** Keys held down now: a value that comes while one is held is being typed. */
-  const held = useRef(new Set<string>());
+  /**
+   * A key went down in this task: the value its `input` brings is being typed.
+   * Not "held until keyup": a keyup can go elsewhere (Cmd on a Mac, a
+   * calendar opened from the keyboard), and the picked date stayed a draft.
+   */
+  const typing = useRef(false);
   const commit = () => {
     const v = pending.current;
     pending.current = null;
@@ -33,22 +38,24 @@ export function DateBox({ value, onCommit, onKeyDown, onBlur, ...rest }: Props) 
       {...rest}
       type="date"
       value={draft ?? value}
+      data-draft={draft !== null ? '' : undefined}
       onKeyDown={(e) => {
         if (e.key === 'Enter') commit();
         else if (e.key === 'Escape') {
           pending.current = null;
           setDraft(null);
-        } else held.current.add(e.code || e.key);
+        } else {
+          typing.current = true;
+          window.setTimeout(() => (typing.current = false), 0);
+        }
         onKeyDown?.(e);
       }}
-      onKeyUp={(e) => held.current.delete(e.code || e.key)}
       onChange={(e) => {
         pending.current = e.target.value;
-        if (held.current.size > 0) setDraft(e.target.value);
+        if (typing.current) setDraft(e.target.value);
         else commit();
       }}
       onBlur={(e) => {
-        held.current.clear();
         commit();
         onBlur?.(e);
       }}
