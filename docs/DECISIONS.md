@@ -826,7 +826,8 @@ cevapsız), az öğretmenin ikinci sayısında 3/3 cevapsız; en aza indirme 1,1
 alt çözücüsüne alt sınır veriyor, karar sorusunda o yok. **Çıkan hata:** `verifySuggestion`
 iki saatlik bloğun tek saatini ya da iki güne bölünmüş saatlerini tam sayıyordu
 (`pendingBlocks` tekliyi bloğun yerine sayıyor); `cpModel.test.ts`'in bozulmuş haftaları buldu,
-denetçi artık dersin ızgaradaki koşularının planına bölünmesini istiyor.
+denetçi artık dersin ızgaradaki koşularının planına bölünmesini istiyor (2026-11-19, B5.13: tutulan
+hücresi olan derste de, tutulanların dışındaki koşular onların bıraktığı borca).
 
 **Açık kalan.** Gerçek Windows'ta eski sürümden yenisine güncelleme (CLAUDE.md, "Sürüm")
 ve kurulumun antivirüs ve SmartScreen davranışı ölçülmedi; TODO B7.38.

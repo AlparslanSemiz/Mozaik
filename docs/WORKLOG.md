@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `soru-cozum/inceleme` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **B5.13 (`cozucu/b5-13`, `soru-cozum/ikame` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `soru-cozum/inceleme` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,27 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · B5.13: CP modeli ile denetçinin ayrışması (`cozucu/b5-13`)
+
+`soru-cozum/ikame` (406e065) üstünden. **Kim haklı:** CP modeli (ve `model.ts`). Maddedeki yön ters yazılmış: ayrışan
+haftaların hepsinde `cpEvaluate` "değil" (`cpValuesOf` null), testin `legal()`'ı (yani `verifySuggestion`) "yasal" diyor.
+Bugünkü kodda tohum 55 `improve: true` ile tek başına ayrışmıyor (a86f84f'te de); havuzu çözücü tohumu (`seed` 5–7)
+değiştirince aynı dünya, aynı `teacherCap` (t0 gün 1 en çok 1) ile ayrışıyor: l1 (t0, 3 saat, 2+1) tek saati `c0|0|1`'de
+tutulu, hafta `{c0|0|1: l1, c0|0|2: l0, c0|1|1: l1}` (bir saat eksik) ya da `… c0|1|1, c0|1|3` (borçlu 2'lik iki ayrı tek
+saat). Aynı sınıf ayrışma tohum 98, 119, 187, 188, 254, 268, 299, 377'de de var, `improve: false` ile de. **Kök neden:**
+`verify.ts` 5. adım: tutulan hücresi olan ders bloklara bölünmüyordu (`keptOf` atlaması), ve `pendingBlocks` uymayan tek
+saati en büyük borç sayıyor, yani iki tek saat 2+1'i bitmiş gösteriyor. Düzeltme: her derste tutulan hücreler dışındaki
+koşular, tutulanların bıraktığı borca (`pendingBlocks(fixedState)`) tam bölünmeli; `model.ts` ile `cpModel.ts`'in sorusu.
+Babaya etkisi: öneriler `model.ts`'ten geldiği için böyle bir hafta gösterilmemişti, ama denetçi bu sınıfta yanlışı
+yakalamıyordu. **İyileştirme geçişi:** kural çiğneyen hafta üretmiyor: 500 dünya × 4 çözücü tohumu, yarısında rastgele
+soru çözüm saati (`addStudy`), `improve` açık ve kapalı, 876 bitmiş haftada `hardBreaches(withStudyClosed(...))` ve
+`verifySuggestion` boş. `teacherCap` öğretmenin günlük sınırı değil, öneri aramasına "Bu olmaz" cevabı (`Refusal`);
+geçiş onu görmez. Bozuk haftalar testin kendi `broken()`'ından geliyor. **Testler:** `relax.test.ts` (tutulan tek saatli
+2+1: eksik ve bölünmüş reddedilir, doğru ve tutulana bitişik 2'lik geçer), `cpModel.test.ts` (tohum 55 dünyası, dört
+aile, CP ve `legal()` aynı cevap); ikisi de eski `verify.ts` ile kırmızı. Havuz yeniden `improve` açık (varsayılan).
+**Tarama** (testin yapısı, kopya dosyada): 400 tohum × 9 çözücü tohumu `improve` açık, 8'i kapalı, ~34 200 hafta-aile
+her koşuda, ayrışma 0 (düzeltmeden önce her koşuda 10–30). Boyut (`npm run boyut`): brotli payı 665 → 568 B (+97 B), ham pay 1,36 kB; eşik yükseltilmedi.
 
 ## 2026-11-19 · Gelmeyenin soru çözüm saati İkame listesinde (`soru-cozum/ikame`)
 
