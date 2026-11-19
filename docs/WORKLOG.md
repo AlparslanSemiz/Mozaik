@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **B5.13 (`cozucu/b5-13`, `soru-cozum/boyut2` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Boyut 2 (`soru-cozum/boyut2`, `soru-cozum/ikame` üstünde):** çağrı yerindeki Türkçe cümleler derlemede anahtar dizisinden okunuyor; ham 1 165 051 B (pay 44,9 kB), brotli 308 666 B (pay 3,3 kB); tarayıcı tabanı (es2022, cssTarget) Alp'in kararı (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `denetim/tur4-bitir` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **4. denetim turunun bitirilmesi (`denetim/tur4-bitir`, `soru-cozum/inceleme` üstünde):** yarım iki daldan alınanlar on dört commit'te; ham pay 239 B, brotli pay 356 B (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **İnceleme turu 3 (`duzelt/tur3`, `cozucu/b5-13` üstünde):** tarih kutusu Chromium'da her rakamda ara tarih yazıp ikameleri sessizce siliyordu (veri kaybı, düzeldi), aktarma alternatif programda havuza döneni sayıyor, `Kaydır ve koy` fareyle de odağı hücreye götürüyor, denetçi tutulan tek saatin yanındaki tek saati blok sayıyor; ham pay 42,9 kB, brotli 2,96 kB (aşağıda). **B5.13 (`cozucu/b5-13`, `soru-cozum/boyut2` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Boyut 2 (`soru-cozum/boyut2`, `soru-cozum/ikame` üstünde):** çağrı yerindeki Türkçe cümleler derlemede anahtar dizisinden okunuyor; ham 1 165 051 B (pay 44,9 kB), brotli 308 666 B (pay 3,3 kB); tarayıcı tabanı (es2022, cssTarget) Alp'in kararı (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `denetim/tur4-bitir` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **4. denetim turunun bitirilmesi (`denetim/tur4-bitir`, `soru-cozum/inceleme` üstünde):** yarım iki daldan alınanlar on dört commit'te; ham pay 239 B, brotli pay 356 B (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -54,7 +54,33 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
-olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 223.
+
+## 2026-11-19 · İnceleme turu 3 düzeltmeleri (`duzelt/tur3`)
+
+`cozucu/b5-13` (ea8abf6) üstünden; bağımsız inceleme turu 3'ün dört bulgusu, her biri kendi commit'inde, gerileme testi eski kodla
+kırmızı görüldü. **1 (yüksek, veri kaybı):** Chromium (WebView2 dahil) `<input type=date>`'te her bölümde `input` atıyor; 28 Ekim–18 Kasım
+yokluğunda gün bölümüne "25" yazarken önce 2 Kasım yazılıyor, 4/10/17 Kasım ikameleri sessizce siliniyor, satır gidiyordu; yazmamak da
+rakamı unutturuyordu (tuzak 223). `ui/dated/DateBox.tsx`: tuşla gelen değer taslak, Enter ya da kutudan çıkış yazar, tuşsuz gelen (takvim)
+hemen, Esc yalnız taslağı geri alır; `Son gün` ve `Tarih` (`moveAway`) onu kullanıyor; ikame kaldıran yazış önce sayıp
+"`{ad} için son gün {gun}; {n} ikame kalktı.`" ve `Geri al` (keepBefore ile) söylüyor; satırı giden kutuda kalan odak sonraki satıra ya da
+başlığa. Testler: `DayDialog.test.tsx` (2), `ikame.spec.ts` (Chromium'da `keyboard.type` ile rakam rakam 25; Firefox'ta da geçiyor).
+**2:** `transferLesson` havuza dönen saati bütün programlarda sayıyor (4. turun yalnız açık program kuralı, yalnız alternatif programda
+çakışınca "Yerleşmiş saatler olduğu gibi kalır" ve yedeksiz bırakıyordu); saat olarak sayma kaldı; `entities.test` (2). **3:** `land`'i
+olan bildirim düğmesi odağı geri götürmüyor, eylem götürüyor; `Kaydır ve koy` fareyle de hücreye, hücre yoksa `#icerik`; `kaydir.spec`.
+**4:** `verify.ts` 5. adım, tutulanlarla birlikte koşular bütün blok planına bölünüyorsa da geçer (tohum 377: tutulan tek saat + yanına konan
+tek saat = 2'lik blok). Ölçüm: CP modeli ve `model.ts` bu haftayı kuramıyor (`cpValuesOf` null), yani "CP'ye uy" ile "kabul et" çelişiyordu;
+karar: denetçi kabul eder, model zaten önermez; B5.13'ün eksik ve bölünmüş haftaları yine reddediliyor, `cpModel.test` ayrışma testi yeşil
+(tohum 1–60'ın havuzunda bu şekil yok). Test: `cpModel.test` (tohum 377 dünyası), `relax.test`. **İnceleme** (taze alt ajan): keyup'a dayalı
+"tuş basılı" sayımı (Mac'te Cmd, klavyeyle açılan takvim) aynı görevle değiştirildi; taslaklı Esc pencereyi de kapatıyordu; kutudan başka
+denetime geçen odak geri çekiliyordu; `land` hücre bulamazsa odak body'de kalıyordu; CHANGELOG yinelemesi; hepsi düzeldi (b682349).
+Reddedilen: kişi sayfasının sorusu yalnız açık programın saatini sayıyor ("yeniden denenecek" cümlesi, kayıp sayısı değil). **Tıklama
+testi** (1920×1080, `scratch/tik3/`): klavyeyle gün/yıl yazılırken kayıt değişmiyor, Enter yazıyor; kısaltınca bildirim; fareyle basılan
+`Geri al` tarih sayfasını kapatıyordu (Radix dışarı tıklama sayıyordu, düzeldi 06b7455, `ikame.spec`). **Koşulanlar** (Mac): tipler 0,
+lint 0, prettier --check (CI kalıbı) 0, vitest 2032 geçti 5 atlandı, hizli 1913 geçti, boyut ham 1 167 108 B (pay 42,9 kB), brotli
+309,04 kB (pay 2,96 kB); Playwright `ikame` + `kaydir` + `bildirim` + `panel` 25 geçti, `program` dahil önceki koşu 101 geçti (`lockf`, iki
+işçi); Firefox `ikame` 4 geçti, 1 kırmızı: "Bugün yok…" testinde axe taraması Firefox sayfasını çökertiyor, ea8abf6'da da aynı (bu dalın
+değil). Açık: absence `Sil` düğmesi ikameleri hâlâ bildirimsiz siliyor (Ctrl+Z ile döner).
 
 ## 2026-11-19 · B5.13: CP modeli ile denetçinin ayrışması (`cozucu/b5-13`)
 
