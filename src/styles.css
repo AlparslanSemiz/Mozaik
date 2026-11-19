@@ -1736,9 +1736,11 @@ textarea {
    nowhere silently. A shared-element morph is the one thing the API uniquely
    buys and there was never one here — this is a cross-fade.
 
-   `<main>` carries `key={tab}`, so React remounts it and `@starting-style` has
-   a first paint to animate from. Nothing is snapshotted and the page stays
-   live the whole time. */
+   `<main>` does NOT carry `key={tab}` any more: the Program grid lives in a
+   React `<Activity>` inside it, and a key would remount that boundary too
+   (App.tsx). So `@starting-style` below has one first paint, the app opening;
+   a tab change does not fade (TODO RK6). Nothing is snapshotted and the page
+   stays live the whole time. */
 .main {
   transition:
     opacity var(--dur) var(--ease-out),

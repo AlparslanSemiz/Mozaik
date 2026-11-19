@@ -233,7 +233,7 @@ Süre bir token olduğu hâlde mesafe uzun süre değildi, 2026-08-27'de o da ol
 ### Kabuk
 | Sınıf | İş |
 |---|---|
-| `.app` `.workspace` `.main` | kök sütun · içerik alanı · kaydırma kutusu. `data-section` kökte (tuzak 52), `.main`'de `key={tab}` var, geçiş `@starting-style` |
+| `.app` `.workspace` `.main` | kök sütun · içerik alanı · kaydırma kutusu. `data-section` kökte (tuzak 52). `.main`'de `key={tab}` yok: Program ızgarası `<Activity>`'nin içinde ve bir anahtar onu da yeniden kurardı (`App.tsx`), o yüzden `.main`'in `@starting-style` girişi yalnız açılışın ilk boyamasında koşar, sekme değişince solma yok (TODO RK6) |
 | `.scroll-fade` + `.faded-top` `.faded-bot` | kayan kutunun üstünde ya da altında içerik olduğunu söyler (`scrollFade.ts`). `.grid-wrap`'e uygulanmaz (tuzak 54) |
 | `.topbar` | tek satır. Üstünde ince bir bölüm rengi şeridi, içinde o rengin hafif bir washı |
 | `.tabstrip` `.tab` `.tab-label` | seçili sekme kâğıt zeminli ve accent alt çizgili, tek ve nötr. `flex: 0 0`, daralan çubukta feda edilmez (tuzak 48) |
