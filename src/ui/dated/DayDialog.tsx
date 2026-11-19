@@ -198,6 +198,13 @@ export function DayDialog({
           }}
           onCloseAutoFocus={returnFocus}
           // Esc in a date box with a typed draft takes the draft back only.
+          // A notice's "Geri al" pressed with the mouse is no click outside:
+          // the page stays open and shows the date as it came back. By the
+          // notice, not the region: the pressed notice may already be off it.
+          onInteractOutside={(e) => {
+            if (e.target instanceof Element && e.target.closest('.toast') !== null)
+              e.preventDefault();
+          }}
           onEscapeKeyDown={(e) => {
             if (document.activeElement?.hasAttribute('data-draft') === true) e.preventDefault();
           }}

@@ -280,5 +280,7 @@ test.describe('İkame', () => {
     await expect
       .poll(async () => (JSON.parse(await savedText(page)) as State).dated)
       .toEqual({ ...w.dated, absent: [{ id: 'tAY', from: '2026-10-28', to: '2026-11-25' }] });
+    // The page stayed open under the notice, and the row is back.
+    await expect(box).toHaveValue('2026-11-25');
   });
 });
