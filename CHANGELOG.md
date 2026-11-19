@@ -19,6 +19,17 @@ release is incomplete, the entry says so.
 
 ### Fixed
 
+- A lesson's weekly hours read from a file, typed or pasted are now kept within what a week can hold: a negative or absurd number no longer opens as is or hangs the program, a pasted row with a huge hour count is skipped with a warning, and no lesson is dropped.
+- The per-day limit boxes no longer accept a number above 16 when typed. Settings → Rules: a number typed above 16 (or below 0) into a rule's box is now kept within range instead of being saved as typed.
+- A damaged search log no longer blanks the About panel.
+- Pasting a very long list (over ~125,000 rows) of teachers no longer crashes the paste dialog.
+- A teacher's printed timetable no longer prints an extra cell when an old backup has the teacher in two classes at the same hour.
+- The Program grid no longer writes "no room" under every class without a room.
+- When the browser cannot store anything at all, only the "autosave is not working" warning is shown, without a second, wrong "storage full" warning.
+- The search box in lists no longer grows when you start typing.
+- The Delete button and the reason line in the lesson split picker are darker in the light theme, so they hold 7:1 contrast in list rows.
+- The remaining untranslated Turkish text on screen (sheet titles, colour picker, draft and new-term plan names, folder status and more) now appears in English, German, Spanish and French. Changing a class's room now sends hours that clash in the new room back to the tray, after asking, with Undo. A lesson taught under a teacher's second subject is named by that subject everywhere.
+- School info: the two columns' first headings now line up at every window size and text size.
 - Moving a lesson to another class says the pins it lifts in the open timetable apart from those of the plan's other timetables: a pin only in another timetable no longer reads "2 pins are lifted" of the open one, where nothing changes, and the notice now names the pins too. "Also" is said of the other timetables' hours only when the open one loses hours too. Handing a lesson to another teacher from a teacher's or class's page asks the same question as the lesson window: a lesson not placed in the open timetable no longer reads "nothing will be lost" while another timetable's hours go back to the tray.
 - Review round 4: walking the calendar of "Son gün" or "Tarih" with the arrow keys no longer writes every day it passes (Chromium reports each one); going from the 18th back to the 16th wrote the 17th first and the row left the page under the open calendar. The day is written once, when the calendar closes on it; Esc in the calendar writes nothing. After "Bugün yok…" moved the absence to another date, its Geri al now takes the page back to the old date too. One hour of a 2-hour lesson (left, for example, by fewer lessons a day) no longer counts as the whole lesson: the tray shows the missing hour as a card, "Hepsi yerleşti" is no longer shown, "Kalanı diz" lays it, and suggestions place it too.
 - Kurallar: the "Şu an" badge ("Altında kalan yok") stays on one line from 640 px wide up; at 1920 it broke in two. A phone still wraps it.
