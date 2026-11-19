@@ -78,7 +78,10 @@ export {
   updateLesson,
   transferLesson,
   moveLessonToClass,
+  handQuestion,
+  handNotice,
   deleteLesson,
+  type HandLoss,
 } from './lessons';
 export {
   remapDays,

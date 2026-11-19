@@ -44,6 +44,8 @@ import {
 import { paletteColor, type Id, type State } from '../../leaf/model';
 import {
   addNotSameDay,
+  handNotice,
+  handQuestion,
   hasTwoSubjects,
   lessonSubject,
   moveLessonToClass,
@@ -132,39 +134,23 @@ function LessonSheet({
     const to = state.classes.find((x) => x.id === classId);
     if (to === undefined) return;
     const preview = moveLessonToClass(state, lesson.id, classId);
+    const asked = handQuestion(preview);
+    const costly =
+      preview.returned + preview.elsewhere + preview.unpinned + preview.unpinnedElsewhere > 0;
     if (
       !(await confirm({
         title: t('Ders {ad} sınıfına taşınsın mı?', { ad: to.name }),
-        body:
-          preview.returned + preview.unpinned === 0
-            ? preview.elsewhere === 0
-              ? t('Yerleşmiş saatler olduğu gibi taşınır.')
-              : others(preview.elsewhere, false, false).trim()
-            : (preview.unpinned === 0
-                ? t('{n} saat havuza döner.', { n: preview.returned })
-                : preview.returned === 0
-                  ? t('{s} sabitleme kalkar.', { s: preview.unpinned })
-                  : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
-                      n: preview.returned,
-                      s: preview.unpinned,
-                    })) + others(preview.elsewhere, false, true),
+        body: asked === '' ? t('Yerleşmiş saatler olduğu gibi taşınır.') : asked,
         confirmLabel: t('Taşı'),
-        danger: preview.returned + preview.elsewhere + preview.unpinned > 0,
+        danger: costly,
       }))
     ) {
       return;
     }
-    const said =
-      (preview.returned === 0
-        ? t('Ders {ad} sınıfına taşındı.', { ad: to.name })
-        : t('Ders {ad} sınıfına taşındı. {n} saat havuza döndü.', {
-            ad: to.name,
-            n: preview.returned,
-          })) + others(preview.elsewhere, true, preview.returned > 0);
     settle(
-      said,
+      handNotice(t('Ders {ad} sınıfına taşındı.', { ad: to.name }), preview),
       preview.state,
-      preview.returned + preview.elsewhere + preview.unpinned > 0,
+      costly,
       (d) => moveLessonToClass(d, lesson.id, classId).state,
     );
   }
@@ -176,57 +162,24 @@ function LessonSheet({
     const to = state.teachers.find((x) => x.id === teacherId);
     if (to === undefined) return;
     const preview = transferLesson(state, lesson.id, teacherId);
+    const asked = handQuestion(preview);
+    const costly = preview.returned + preview.elsewhere > 0;
     if (
       !(await confirm({
         title: t('Ders {kim} öğretmenine geçsin mi?', { kim: to.short }),
-        body:
-          preview.returned === 0
-            ? preview.elsewhere === 0
-              ? t('Yerleşmiş saatler olduğu gibi kalır.')
-              : others(preview.elsewhere, false, false).trim()
-            : t('{n} saat havuza döner.', { n: preview.returned }) +
-              others(preview.elsewhere, false, true),
+        body: asked === '' ? t('Yerleşmiş saatler olduğu gibi kalır.') : asked,
         confirmLabel: t('Aktar'),
-        danger: preview.returned + preview.elsewhere > 0,
+        danger: costly,
       }))
     ) {
       return;
     }
-    const said =
-      (preview.returned === 0
-        ? t('Ders {kim} öğretmenine geçti.', { kim: to.short })
-        : t('Ders {kim} öğretmenine geçti. {n} saat havuza döndü.', {
-            kim: to.short,
-            n: preview.returned,
-          })) + others(preview.elsewhere, true, preview.returned > 0);
     settle(
-      said,
+      handNotice(t('Ders {kim} öğretmenine geçti.', { kim: to.short }), preview),
       preview.state,
-      preview.returned + preview.elsewhere > 0,
+      costly,
       (d) => transferLesson(d, lesson.id, teacherId).state,
     );
-  }
-
-  /**
-   * The plan's other programs, said apart from the open one's tray (review 4).
-   * "da" (also) only when the open program loses hours too: alone, it would
-   * say the open program did.
-   */
-  function others(n: number, done: boolean, also: boolean): string {
-    if (n === 0) return '';
-    const said = done
-      ? also
-        ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
-        : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n })
-      : also
-        ? t('Bu plandaki öteki programlarda da {n} saat havuza dönecek.', { n })
-        : t(
-            'Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.',
-            {
-              n,
-            },
-          );
-    return ' ' + said;
   }
 
   /**

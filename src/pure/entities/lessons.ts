@@ -9,6 +9,7 @@ import {
   subjectKey,
   teacherSubjects,
 } from '../../leaf/model';
+import { t } from '../../leaf/i18n';
 import { blocker, buildIndex, place, placedBlocks, placementKey, sanitize } from '../constraints';
 import { activePinned, activePlacements, mapProgramGrids, replaceActiveGrid } from '../grid';
 import { newId } from './identity';
@@ -170,24 +171,26 @@ export function transferLesson(
  * of the teacher's branches this is are facts about the lesson, and neither
  * end of it moved.
  *
- * Returns the HOURS that could NOT be re-placed, the open program's and the
- * other programs' apart, and the pins lifted: the counts `transferLesson` gives.
+ * Returns the HOURS that could NOT be re-placed and the pins lifted, each the
+ * open program's and the other programs' apart (review 5: pins summed over
+ * every program said "2 sabitleme kalkar" of a program where nothing changed).
  */
 export function moveLessonToClass(
   d: State,
   id: Id,
   classId: Id,
-): { state: State; returned: number; elsewhere: number; unpinned: number } {
+): Required<HandLoss> & { state: State } {
   const lesson = d.lessons.find((x) => x.id === id);
   const next = d.classes.find((x) => x.id === classId);
   if (lesson === undefined || next === undefined || lesson.classId === classId) {
-    return { state: d, returned: 0, elsewhere: 0, unpinned: 0 };
+    return { state: d, returned: 0, elsewhere: 0, unpinned: 0, unpinnedElsewhere: 0 };
   }
 
   const lessons = d.lessons.map((x) => (x.id === id ? { ...x, classId } : x));
   let returned = 0;
   let elsewhere = 0;
   let unpinned = 0;
+  let unpinnedElsewhere = 0;
   const originalActive = d.activeProgramId;
   let work: State = { ...d, lessons };
 
@@ -209,7 +212,8 @@ export function moveLessonToClass(
       for (let k = 0; k < block.size; k++) {
         if (pinned[placementKey(lesson.classId, block.day, block.hour + k)] !== undefined) {
           delete pinned[placementKey(lesson.classId, block.day, block.hour + k)];
-          unpinned++;
+          if (program.id === originalActive) unpinned++;
+          else unpinnedElsewhere++;
         }
       }
     }
@@ -235,7 +239,115 @@ export function moveLessonToClass(
     returned,
     elsewhere,
     unpinned,
+    unpinnedElsewhere,
   };
+}
+
+/** What handing a lesson over costs: hours back to the tray and pins lifted,
+    the open program's and the plan's other programs' apart. */
+export interface HandLoss {
+  returned: number;
+  elsewhere: number;
+  unpinned?: number;
+  unpinnedElsewhere?: number;
+}
+
+/**
+ * The question's body for a hand-over (`transferLesson`, `moveLessonToClass`),
+ * one wording for Dersi düzenle and the person page. '' when nothing goes.
+ */
+export function handQuestion(l: HandLoss): string {
+  const n = l.returned;
+  const s = l.unpinned ?? 0;
+  const open =
+    n + s === 0
+      ? ''
+      : s === 0
+        ? t('{n} saat havuza döner.', { n })
+        : n === 0
+          ? t('{s} sabitleme kalkar.', { s })
+          : t('{n} saat havuza döner, {s} sabitleme kalkar.', { n, s });
+  return [open, othersSaid(l, false)].filter((x) => x !== '').join(' ');
+}
+
+/** The notice after it: `head` ("Ders 511 sınıfına taşındı."), then what went. */
+export function handNotice(head: string, l: HandLoss): string {
+  const n = l.returned;
+  const s = l.unpinned ?? 0;
+  const open =
+    n + s === 0
+      ? ''
+      : s === 0
+        ? t('{n} saat havuza döndü.', { n })
+        : n === 0
+          ? t('{s} sabitleme kalktı.', { s })
+          : t('{n} saat havuza döndü, {s} sabitleme kalktı.', { n, s });
+  return [head, open, othersSaid(l, true)].filter((x) => x !== '').join(' ');
+}
+
+/**
+ * The plan's other programs, in a sentence of their own (review 4). Before it
+ * happens and nothing changes in the open program, the sentence says so first.
+ */
+function othersSaid(l: HandLoss, done: boolean): string {
+  const n = l.elsewhere;
+  const s = l.unpinnedElsewhere ?? 0;
+  if (n + s === 0) return '';
+  const open = l.returned + (l.unpinned ?? 0);
+  if (!done && open === 0) {
+    return s === 0
+      ? t(
+          'Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.',
+          { n },
+        )
+      : n === 0
+        ? t(
+            'Bu programda bir şey değişmez; bu plandaki öteki programlarda {s} sabitleme kalkacak.',
+            { s },
+          )
+        : t(
+            'Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek, {s} sabitleme kalkacak.',
+            { n, s },
+          );
+  }
+  // "da" (also) only when the open program loses the same kind too.
+  if (s === 0) {
+    const da = done ? l.returned > 0 : open > 0;
+    return done
+      ? da
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
+        : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n })
+      : da
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza dönecek.', { n })
+        : t('Bu plandaki öteki programlarda {n} saat havuza dönecek.', { n });
+  }
+  if (n === 0) {
+    const da = (l.unpinned ?? 0) > 0;
+    return done
+      ? da
+        ? t('Bu plandaki öteki programlarda da {s} sabitleme kalktı.', { s })
+        : t('Bu plandaki öteki programlarda {s} sabitleme kalktı.', { s })
+      : da
+        ? t('Bu plandaki öteki programlarda da {s} sabitleme kalkacak.', { s })
+        : t('Bu plandaki öteki programlarda {s} sabitleme kalkacak.', { s });
+  }
+  const da = open > 0;
+  return done
+    ? da
+      ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü, {s} sabitleme kalktı.', {
+          n,
+          s,
+        })
+      : t('Bu plandaki öteki programlarda {n} saat havuza döndü, {s} sabitleme kalktı.', { n, s })
+    : da
+      ? t('Bu plandaki öteki programlarda da {n} saat havuza dönecek, {s} sabitleme kalkacak.', {
+          n,
+          s,
+        })
+      : t('Bu plandaki öteki programlarda {n} saat havuza dönecek, {s} sabitleme kalkacak.', {
+          n,
+          s,
+        });
 }
 
 export function deleteLesson(d: State, id: Id): State {

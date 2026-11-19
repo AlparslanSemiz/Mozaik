@@ -33,6 +33,8 @@ import {
   renameSubject,
   subjectKey,
   moveLessonToClass,
+  handNotice,
+  handQuestion,
   transferLesson,
   subjectOptions,
   subjectRank,
@@ -1098,6 +1100,39 @@ describe('moveLessonToClass', () => {
     const { state, unpinned } = moveLessonToClass(d, id, d.classes[1]!.id);
     expect(unpinned).toBe(1);
     expect(activeProgram(state).pinned).toEqual({});
+  });
+
+  // Review 5: pins were summed over every program, so a pin only in another
+  // program asked "2 sabitleme kalkar." of the open one, where nothing changed,
+  // and the notice did not say a pin went at all.
+  it('yalnız öteki programdaki sabitleme ayrı sayılıyor ve öyle söyleniyor', () => {
+    let d = withLesson();
+    const id = d.lessons[0]!.id;
+    d = place(d, id, 0, 0, 2);
+    const from = d.classes[0]!.id;
+    const pinned = setBlockPinned(setBlockPinned(d, from, 0, 0, true), from, 0, 1, true);
+    d = {
+      ...d,
+      programs: [...d.programs, { ...activeProgram(pinned), id: 'p2', name: 'Seçenek 2' }],
+    };
+
+    const loss = moveLessonToClass(d, id, d.classes[1]!.id);
+    expect([loss.returned, loss.elsewhere, loss.unpinned, loss.unpinnedElsewhere]).toEqual([
+      0, 0, 0, 2,
+    ]);
+    expect(handQuestion(loss)).toBe(
+      'Bu programda bir şey değişmez; bu plandaki öteki programlarda 2 sabitleme kalkacak.',
+    );
+    expect(handNotice('Ders 511 sınıfına taşındı.', loss)).toBe(
+      'Ders 511 sınıfına taşındı. Bu plandaki öteki programlarda 2 sabitleme kalktı.',
+    );
+    // The open program's own pin: said of this program, and in the notice too.
+    const open = moveLessonToClass(pinned, id, d.classes[1]!.id);
+    expect([open.unpinned, open.unpinnedElsewhere]).toEqual([2, 0]);
+    expect(handQuestion(open)).toBe('2 sabitleme kalkar.');
+    expect(handNotice('Ders 511 sınıfına taşındı.', open)).toBe(
+      'Ders 511 sınıfına taşındı. 2 sabitleme kalktı.',
+    );
   });
 
   it('bilinmeyen ders ya da sınıf hiçbir şeyi değiştirmiyor', () => {
