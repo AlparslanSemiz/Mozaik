@@ -1,6 +1,6 @@
 // Where a printed row of hours is cut into cells.
 //
-// Moved out of `ui/Print.tsx` without a change (TODO §8k, RF9). A class's row
+// Moved out of `ui/Print.tsx` (TODO §8k, RF9). A class's row
 // is cut from the `blockSpans()` map (`cellSpan`). A teacher's row is cut by
 // walking the row itself (`teacherDayCut`), the same walk the screen grid
 // makes (`ui/program/GridRow.tsx`): reading each hour's own class drew one
