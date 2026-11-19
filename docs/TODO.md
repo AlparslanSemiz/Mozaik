@@ -694,6 +694,16 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       haftalar testin kendi `broken()`'ından; iyileştirme geçişi kural çiğnemiyor (tarama
       WORKLOG'da), `teacherCap` öğretmenin günlük sınırı değil "Bu olmaz" cevabı. Havuz yine
       `improve` açık; 400 tohum × 9 çözücü tohumu ayrışmasız.
+- [ ] **B5.15 Parçanın borcu tek şekil (bağımsız inceleme 6, DÜŞÜK) — ÖLÇÜLDÜ, BEKLİYOR (2026-11-19).**
+      `spendBlock` planın adlandırmadığı parçayı en büyük borçlu bloktan düşüyor; [3,2] dersinde tutulan tek
+      saat [2,2] borç bırakır, [3,1] ile dolabilecek küçük bir dünyada çözücü bir saat eksik kalır, havuz da 3'lük
+      kartı kabul etmez (`Program.tsx` bırakma denetimi). Ölçüm (WORKLOG 2026-11-19 "Parça borcu ölçümü"):
+      örnek okulda ve babanın verisinde iki kural hiç ayrışmıyor (planlar `[k,k,…]` + tek saat); 452 rastgele
+      dünyada saat kesilince 7 ayrışma, tam çözüm farkı 0; "en küçük bloktan düş" (c) gerçek dışı bir yolda net
+      −13. Yeniden açma şartı: karışık planlı (`3+2` gibi) gerçek bir derste `Kalanı diz`'in eksik bıraktığı bir
+      hafta. O gün en sade aday (b)'nin dar hâli: çözücü takılınca öteki okumayla bir kez daha denemek ve haftayı
+      yalnız bugünkü `pendingBlocks` onu borçsuz okuyorsa almak (CP modeli ve havuz tek kaynaktan okumaya devam
+      eder); ölçülmedi.
 - [ ] **B5.14 Derslik değiştirme önerisi.** Paylaşılan derslik açığı artık cümlede ("A
       dersliği: 24 saat ders, 20 açık saat; 4 saat açılmalı ya da bir sınıf başka dersliğe
       geçmeli") ama öneri aramasında "9B, B dersliğine geçsin" diye bir yol yok; denetimin K3
