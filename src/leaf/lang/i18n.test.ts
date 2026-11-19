@@ -13,6 +13,7 @@
 // test in this file reads `src/` and fails on any English entry nothing asks
 // for any more.
 
+import ts from 'typescript';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   aktifDil,
@@ -300,6 +301,49 @@ describe('sözlükler kaynakla aynı şeyi konuşuyor', () => {
     const bad = Object.entries(sozluk)
       .filter(([key, phrase]) => /['"]/.test(key + phrase))
       .map(([key]) => key);
+    expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  // The other half of the drift: a sentence the code asks for and the
+  // dictionary never got. It falls back to Turkish, so nothing fails, and the
+  // E2E suite is pinned to Turkish (pitfall 89). Only literal keys: a key that
+  // arrives in a variable is checked on screen, not here.
+  const KEY_AT = /\bt\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1|\bk=(?:"([^"]*)"|\{(['"`])((?:\\.|(?!\4)[^\\])*)\4\})/g;
+  it.each(CEVIRILER)('%s: koddaki her t() ve <T k> cümlesinin çevirisi VAR', (_dil, sozluk) => {
+    const missing = new Set<string>();
+    for (const m of source.matchAll(KEY_AT)) {
+      const raw = m[2] ?? m[3] ?? m[5]!;
+      if ((m[1] ?? m[4]) === '`' && raw.includes('${')) continue;
+      const key = raw.replace(/\\n/g, '\n').replace(/\\(.)/g, '$1');
+      if (!(key in sozluk)) missing.add(key);
+    }
+    expect([...missing], `sözlükte olmayan cümle:\n${[...missing].join('\n')}`).toEqual([]);
+  });
+
+  // And a sentence that never reached t() at all: Turkish typed straight into
+  // JSX, as text or as a name a screen reader says. Turkish letters only, so a
+  // person's name in a variable is not caught, and neither is a Turkish word
+  // spelt without them; the screen scan in the review catches those.
+  it('JSX’e t() dışında Türkçe metin yazılmamış', () => {
+    const TURKCE = /[çğıöşüÇĞİÖŞÜ]/;
+    const SAID = new Set(['title', 'aria-label', 'placeholder', 'alt', 'aria-description']);
+    const bad: string[] = [];
+    for (const [path, text] of Object.entries(SOURCE)) {
+      if (!path.endsWith('.tsx') || path.includes('.test.')) continue;
+      const file = ts.createSourceFile(path, text as string, ts.ScriptTarget.Latest, true);
+      const visit = (node: ts.Node): void => {
+        const said = ts.isJsxText(node)
+          ? node.text
+          : ts.isStringLiteral(node) &&
+              ts.isJsxAttribute(node.parent) &&
+              SAID.has(node.parent.name.getText())
+            ? node.text
+            : '';
+        if (TURKCE.test(said)) bad.push(`${path}: ${said.trim()}`);
+        ts.forEachChild(node, visit);
+      };
+      visit(file);
+    }
     expect(bad, bad.join('\n')).toEqual([]);
   });
 });
