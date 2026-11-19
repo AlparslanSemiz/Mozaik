@@ -210,6 +210,40 @@ describe('DayDialog Son gün yazılırken', () => {
     expect(writes.map((x) => x.dated.absent[0]!.to)).toEqual(['2026-11-25']);
     expect(document.body.textContent ?? '').not.toContain('ikame kalktı');
   });
+
+  // Night polish, item 4: Sil took the absence's covers with it and said
+  // nothing; Ctrl+Z was the only way back.
+  it('Sil ikame kaldırıyorsa söylüyor ve Geri al veriyor', () => {
+    const state = covered();
+    const writes: State[] = [];
+    draw(state, 'oMC', (apply) => void writes.push(apply(state)));
+    const sil = document.querySelector<HTMLButtonElement>(
+      `button[aria-label="Sil: ${state.teachers[0]!.name}"]`,
+    )!;
+    act(() => sil.click());
+    expect(writes).toHaveLength(1);
+    expect(writes[0]!.dated.absent).toEqual([]);
+    expect(writes[0]!.dated.covers).toEqual([]);
+    expect(document.body.textContent ?? '').toContain(
+      `${state.teachers[0]!.name} için yokluk silindi; 1 ikame kalktı.`,
+    );
+    expect([...document.querySelectorAll('button')].some((b) => b.textContent === 'Geri al')).toBe(
+      true,
+    );
+  });
+
+  it('ikamesi olmayan yokluğu silmek bildirim vermiyor', () => {
+    const state: State = { ...covered(), dated: { ...covered().dated, covers: [] } };
+    const writes: State[] = [];
+    draw(state, 'oMC', (apply) => void writes.push(apply(state)));
+    act(() =>
+      document
+        .querySelector<HTMLButtonElement>(`button[aria-label="Sil: ${state.teachers[0]!.name}"]`)!
+        .click(),
+    );
+    expect(writes.map((x) => x.dated.absent)).toEqual([[]]);
+    expect(document.body.textContent ?? '').not.toContain('yokluk silindi');
+  });
 });
 
 // Review 4, finding 2: "Bugün yok…" then another date moves the one-day

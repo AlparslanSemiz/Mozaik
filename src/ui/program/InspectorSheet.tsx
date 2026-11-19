@@ -195,19 +195,26 @@ export function Inspector({
     // The count comes from a preview on the state the reader is looking at: a
     // variable written inside the reducer callback is still 0 here, because
     // React runs that callback late (pitfall 20).
-    const { returned, state: next } = transferLesson(state, lessonId, teacherId);
+    const { returned, elsewhere, state: next } = transferLesson(state, lessonId, teacherId);
+    // The open program's tray, and the plan's other programs said apart (review 4).
     const said =
-      returned === 0
+      (returned === 0
         ? t('{ne} dersi {kim} öğretmenine geçti.', { ne: other, kim: to.name })
         : t('{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.', {
             ne: other,
             kim: to.name,
             n: returned,
-          });
+          })) +
+      (elsewhere === 0
+        ? ''
+        : ' ' +
+          (returned > 0
+            ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n: elsewhere })
+            : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n: elsewhere })));
     // The blocks that went back to the pool are the cost, and the way back:
     // Geri al names exactly this state, so after any other edit it is gone
-    // rather than reversing the wrong thing (SD1).
-    if (returned > 0) keepBefore(state, said);
+    // rather than reversing the wrong thing (SD1). Any program's.
+    if (returned + elsewhere > 0) keepBefore(state, said);
     change((d) => (d === state ? next : transferLesson(d, lessonId, teacherId).state), said);
     toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
     // The menu's button goes with the row on a teacher's page: the keyboard

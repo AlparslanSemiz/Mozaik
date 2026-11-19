@@ -22,12 +22,19 @@ o bir günlük, kararların o gün geçerli kuralla alındığını gösteriyor.
 
 <!-- ▼▼▼ BURADAN İTİBAREN YAZ ▼▼▼ -->
 
-**2026-11-16 · Babanın iki alışkanlığı** (Alp'in aktardığı; plan yazıldı, kod yok)
+**2026-11-16 · Babanın iki alışkanlığı** (Alp'in aktardığı; plan yazıldı, 2026-11-19'da A1–A4 ve B1–B10 yazıldı)
 
 1. **Otomatik dizmeden sonra elle düzeltiyor.** Bu onun için en kolay ve en güvenli hâle gelmeli:
    düzelttiği yerinde kalsın, reddedilen taşımada yol gösterilsin.
+   → Yapıldı: A1 ve A2 (`main`), A3 `Kaydır ve koy` (`elle/oneri`), A4 `N sabit ders` (`elle/degisiklik`);
+   dallar zincirde, `main`'e birleşmedi. **Kalan:** A5 (tekrar eden düzeltme kurala dönsün) ancak babayı
+   izleyen bir oturumda ölçülür (§8b).
 2. **Program oturduktan sonra soru çözüm saatleri ekliyor.** Eklemek kolay olmalı; öğrenciler
    (sınıf programı) soru çözümü görmez, yalnız öğretmenler görür.
+   → Yapıldı: B1–B10 (şema v20, `soru-cozum/cekirdek`, `soru-cozum/ciktilar`, `soru-cozum/toplu`), gelmeyenin
+   soru çözüm saati "Bugün kim yok?"ta ve İkame listesinde ayrı satır (`soru-cozum/ikame`, SD9 İkame). B6'dan yalnız
+   `Her gün bu saat` yazıldı; ikinci maddesi ("boş saatlerini göster") babayla denenmeden yazılmıyor (§8b).
+   Dallar zincirde, `main`'e birleşmedi.
    → İkisinin planı ve açık soruları: [plan-elle-duzeltme-soru-cozum.md](plan-elle-duzeltme-soru-cozum.md).
 
 **2026-10-08 · Babanın yeni istekleri** (kullanıcının aktardığı; uygulamaya geçilmedi)
@@ -56,7 +63,7 @@ o bir günlük, kararların o gün geçerli kuralla alındığını gösteriyor.
 
 | Kısım | Ne var | Durum |
 |---|---|---|
-| **§0** | **Not defteri** — senin ham satırların | ✍️ babanın üç isteği (2026-10-08) |
+| **§0** | **Not defteri** — senin ham satırların | ✍️ babanın üç isteği (2026-10-08), iki alışkanlığı (2026-11-16; A5 ve B6'nın ikinci maddesi kaldı) |
 | **§1** | **Rakip envanteri** — Roboders (asıl rakip) ve aSc, §8b ile paralel | 6 açık (R6·R7·R8·R9·R11·R12), R1-R5·R7b bitti, R10 isteğe bağlı |
 | **§2** | **Bölüm 2 — Ayarlar'ın kendi tasarımı** | biri bitti, gerisi açık |
 | **§3** | **Bölüm 3 — Çıktı ailesi**: görsel · PDF · Excel · e-posta/WhatsApp | hepsi açık |
@@ -1239,6 +1246,11 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       günün ilk ya da son saatinde olması. Mozaik'te "aynı gün olmasın" artık var (dersin
       sayfasında). Babanın aSc şeridinde düğme görünüyor ama kullandığı bir ekran
       görülmedi; cevap B5.3'ün sıradaki dilimini seçer.
+- [ ] **Babanın elle düzeltmeleri ve soru çözüm saatleri izlensin (A5, B6; 2026-11-19).** §0'daki iki
+      alışkanlığın kalanı, [plan-elle-duzeltme-soru-cozum.md](plan-elle-duzeltme-soru-cozum.md). Babanın bir
+      oturumu izlenir: hangi düzeltmeyi her dizmeden sonra tekrar ediyor (A5: tekrar eden düzeltme bir kurala
+      dönebilir mi), ve soru çözüm saatlerini tek tek mi koyuyor (B6'nın ikinci maddesi, "bu öğretmenin boş
+      saatlerini göster", ancak bu cevapla yazılır). Ölçülmeden kod yok.
 - [ ] **Babanın makinesinde öneri araması ölçülsün (B5.10, B5.11).** Bu makinede
       WebView2 yok. Ölçüm kaydı 2.2.0'da, 2.2.0 2026-09-26'da yayınlandı. 2026-09-26
       akşamı babadan yeni dosya gelmemişti (gerçek klasörde en yenisi 2026-09-12, `olcum`
@@ -1792,9 +1804,10 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       yükü gün ile saatin çarpımına bölüyor (`Classes.tsx` 270), Müsaitlik ise açık saati
       gösteriyor. Hangisi doğru tanım, karar kullanıcıda. Okundu, ölçülmedi.
 - [ ] **RK4 Öğretmen değiştirme onayı iki yerde iki ayrı sayı söylüyor.** Varlık paneli
-      `placedBlocks`'tan sayıyor (`Inspector.tsx` 163), ders sayfası
-      `transferLesson().returned`'dan (`LessonEdit.tsx` 156), cümleleri de ayrı. Okundu,
-      ölçülmedi.
+      `placedBlocks`'tan sayıyor (`InspectorSheet.tsx`, `hand()`), ders sayfası
+      `transferLesson()`'ın `returned` ve `elsewhere`'inden (`LessonEdit.tsx`, `handTeacher()`), cümleleri de
+      ayrı. Okundu, ölçülmedi. 2026-11-19 (`cila/gece`): iki yerin bildirimi artık aynı sayıyı söylüyor, soruları
+      hâlâ ayrı.
 - [ ] **RK5 Müsaitlik boyamasında her yeni hücre tabloyu yeniden çiziyor olabilir.**
       `common/AvailGrid.tsx` (eskiden Müsaitlik sekmesinde) sürükleme sırasında her `pointerenter`'da `setPending`
       çağırıyor, tuzak 1'in kuralına aykırı görünüyor. Önce babanın verisinde ve iki
@@ -2241,7 +2254,11 @@ panelinde yalnız ilk yol açık ve tek satır ilerleme, Dersler'deki kutuların
       v18) ve E2E (`e2e/ikame.spec.ts`, axe dahil) yeşil. **Kalan:** (1) tatil günü (bir tarihin
       bütün dersleri) yok; taşıma yalnız aynı günün başka saatine, ızgarada sürüklemeyle değil;
       (2) İkame listesini WhatsApp ya da e-postayla göndermek "gönder" işiyle (`DayDialog.tsx`'teki
-      TODO); (3) brotli 3B'nin üstüne +3,5 kB (WORKLOG).
+      TODO); (3) brotli 3B'nin üstüne +3,5 kB (WORKLOG). **2026-11-19'da eklenen** (zincirde, birleşmedi;
+      WORKLOG): gelmeyenin soru çözüm saati tabloda ve kâğıtta `İkame gerekmez` satırı (`soru-cozum/ikame`);
+      `Son gün` ve `Tarih` kutusu rakam rakam yazılırken ara tarihi yazmıyor, ikame kaldıran kısaltma bildirim ve
+      Geri al ile (`duzelt/tur3`, tuzak 223); yokluğun `Sil`'i de ikame kaldırıyorsa söylüyor (`cila/gece`).
+      Firefox'ta `ikame.spec`'in axe taraması: `cila/gece` girdisi (WORKLOG).
 
 ## §9. Ham notlar
 

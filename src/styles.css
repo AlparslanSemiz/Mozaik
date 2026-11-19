@@ -5261,6 +5261,15 @@ table.sheet-lessons td:last-child {
   color: var(--bad-ink);
 }
 
+/* Kurallar' "Şu an": one line where there is room ("Altında kalan yok" broke
+   in two at 1920, the column's width is a hint and the rule's name takes the
+   rest). A phone keeps the wrap, or the table would push the page sideways. */
+@media (min-width: 40em) {
+  td.rule-now .badge {
+    white-space: nowrap;
+  }
+}
+
 .warn-box {
   border-left: 4px solid var(--warn);
   background: var(--warn-bg);

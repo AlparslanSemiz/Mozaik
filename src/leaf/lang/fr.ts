@@ -194,7 +194,7 @@ const FR: Sozluk = {
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı":
     "Les données de ce brouillon sont introuvables",
-  "{ad} kopyası": "copie de {ad}",
+  "{ad} kopyası": "Copie de {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "Un nouveau plan a été ouvert à partir du brouillon « {ad} ».",
 
@@ -1276,10 +1276,10 @@ const FR: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "Déplacer le cours vers {ad} ?",
   Taşı: "Déplacer",
   "Yerleşmiş saatler olduğu gibi taşınır.": "Les heures placées suivent.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:leçon retourne|leçons retournent} au bac et {s} {s:épinglage est levé|épinglages sont levés}.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:heure retourne|heures retournent} au bac et {s} {s:épinglage est levé|épinglages sont levés}.",
   "Ders {ad} sınıfına taşındı.": "Le cours a été déplacé vers {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "Le cours a été déplacé vers {ad}. {n} {n:leçon est retournée|leçons sont retournées} au bac.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "Le cours a été déplacé vers {ad}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "Ders {kim} öğretmenine geçsin mi?": "Confier le cours à {kim} ?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Les heures placées restent en place.",
   "Ders {kim} öğretmenine geçti.": "Le cours est passé à {kim}.",
@@ -1801,6 +1801,7 @@ const FR: Sozluk = {
   "Renkler neye göre": "Couleurs selon",
   "{ad} bugün yok olarak işaretlendi.": "{ad} a été marqué absent aujourd’hui.",
   "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} est absent jusqu’au {gun} ; {n} {n:remplacement supprimé|remplacements supprimés}.",
+  "{ad} için yokluk silindi; {n} ikame kalktı.": "{ad} n’est plus absent ; {n} {n:remplacement supprimé|remplacements supprimés}.",
   "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} est maintenant absent le {gun} ; {n} {n:remplacement supprimé|remplacements supprimés}.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} a été enregistré dans le dossier Téléchargements.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Attention : le cours était {eski}, {kim} enseigne {yeni} ; le cours apparaîtra comme {yeni}.",
@@ -1838,6 +1839,11 @@ const FR: Sozluk = {
   "Kaydır ve koy": "Déplacer et placer",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours de {ne} est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "{n} saat havuza döner.": "{n} {n:heure retourne|heures retournent} au bac.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "{n} {n:heure est aussi retournée|heures sont aussi retournées} au bac dans les autres emplois du temps de ce plan.",
+  "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n} {n:heure est retournée|heures sont retournées} au bac dans les autres emplois du temps de ce plan.",
+  "Bu plandaki öteki programlarda da {n} saat havuza dönecek.": "{n} {n:heure retournera|heures retourneront} aussi au bac dans les autres emplois du temps de ce plan.",
+  "Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.": "Rien ne change dans cet emploi du temps ; {n} {n:heure retournera|heures retourneront} au bac dans les autres emplois du temps de ce plan.",
+  "{s} sabitleme kalkar.": "{s} {s:épinglage est levé|épinglages sont levés}.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "La classe {ad} est absente ce jour ; les cours de ce jour n’auront pas lieu.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Les heures qu’une même classe a du même cours dans une journée.",

@@ -194,7 +194,7 @@ const ES: Sozluk = {
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı":
     "No se han encontrado los datos de este borrador",
-  "{ad} kopyası": "copia de {ad}",
+  "{ad} kopyası": "Copia de {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "Se ha abierto un plan nuevo desde el borrador «{ad}».",
 
@@ -1269,10 +1269,10 @@ const ES: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "¿Mover la clase al grupo {ad}?",
   Taşı: "Mover",
   "Yerleşmiş saatler olduğu gibi taşınır.": "Las horas colocadas se mueven con ella.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:clase vuelve|clases vuelven} a la bandeja y se {s:suelta|sueltan} {s} {s:fijación|fijaciones}.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:hora vuelve|horas vuelven} a la bandeja y se {s:suelta|sueltan} {s} {s:fijación|fijaciones}.",
   "Ders {ad} sınıfına taşındı.": "La clase se movió al grupo {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "La clase se movió al grupo {ad}. {n} {n:clase volvió|clases volvieron} a la bandeja.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "La clase se movió al grupo {ad}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "Ders {kim} öğretmenine geçsin mi?": "¿Pasar la clase a {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Las horas colocadas se quedan donde están.",
   "Ders {kim} öğretmenine geçti.": "La clase pasó a {kim}.",
@@ -1794,6 +1794,7 @@ const ES: Sozluk = {
   "Renkler neye göre": "Colores según",
   "{ad} bugün yok olarak işaretlendi.": "{ad} se marcó como ausente hoy.",
   "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} falta hasta el {gun}; {n} {n:sustitución quitada|sustituciones quitadas}.",
+  "{ad} için yokluk silindi; {n} ikame kalktı.": "{ad} ya no falta; {n} {n:sustitución quitada|sustituciones quitadas}.",
   "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} ahora falta el {gun}; {n} {n:sustitución quitada|sustituciones quitadas}.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} se guardó en la carpeta Descargas.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Atención: la clase era de {eski}, {kim} enseña {yeni}; la clase aparecerá como {yeni}.",
@@ -1831,6 +1832,11 @@ const ES: Sozluk = {
   "Kaydır ve koy": "Mover y colocar",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase de {ne} pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{n} saat havuza döner.": "{n} {n:hora vuelve|horas vuelven} a la bandeja.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "También {n:volvió|volvieron} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",
+  "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n:Volvió|Volvieron} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",
+  "Bu plandaki öteki programlarda da {n} saat havuza dönecek.": "También {n:volverá|volverán} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",
+  "Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.": "En este horario no cambia nada; en los otros horarios de este plan {n:volverá|volverán} {n} {n:hora|horas} a la bandeja.",
+  "{s} sabitleme kalkar.": "Se {s:suelta|sueltan} {s} {s:fijación|fijaciones}.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "El grupo {ad} no viene este día; las clases de ese día no se darán.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Las horas que el mismo grupo tiene de la misma asignatura en un día.",

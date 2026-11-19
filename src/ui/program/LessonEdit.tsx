@@ -34,8 +34,10 @@ import {
   blockCeiling,
   LimitBox,
   useDialogs,
+  useKeepBefore,
   useReturnFocus,
   useToast,
+  useUndoIf,
   T,
   useT,
 } from '../common';
@@ -72,7 +74,7 @@ export function LessonEditProvider({
   children,
 }: {
   state: State;
-  change: (apply: (d: State) => State) => void;
+  change: (apply: (d: State) => State, label?: string) => void;
   children: ReactNode;
 }) {
   const [lessonId, setLessonId] = useState<Id | null>(null);
@@ -98,7 +100,7 @@ function LessonSheet({
   onClose,
 }: {
   state: State;
-  change: (apply: (d: State) => State) => void;
+  change: (apply: (d: State) => State, label?: string) => void;
   lessonId: Id | null;
   onClose: () => void;
 }) {
@@ -106,6 +108,8 @@ function LessonSheet({
   const returnFocus = useReturnFocus(lessonId !== null);
   const { confirm } = useDialogs();
   const toast = useToast();
+  const undoIf = useUndoIf();
+  const keepBefore = useKeepBefore();
   // Read out of the CURRENT state every render rather than captured when the
   // sheet opened: the boxes below write through `change`, and a copy taken at
   // open time would show the reader their own edit failing to happen.
@@ -132,26 +136,36 @@ function LessonSheet({
       !(await confirm({
         title: t('Ders {ad} sınıfına taşınsın mı?', { ad: to.name }),
         body:
-          preview.returned === 0 && preview.unpinned === 0
-            ? t('Yerleşmiş saatler olduğu gibi taşınır.')
-            : t('{n} ders havuza döner, {s} sabitleme kalkar.', {
-                n: preview.returned,
-                s: preview.unpinned,
-              }),
+          preview.returned + preview.unpinned === 0
+            ? preview.elsewhere === 0
+              ? t('Yerleşmiş saatler olduğu gibi taşınır.')
+              : others(preview.elsewhere, false, false).trim()
+            : (preview.unpinned === 0
+                ? t('{n} saat havuza döner.', { n: preview.returned })
+                : preview.returned === 0
+                  ? t('{s} sabitleme kalkar.', { s: preview.unpinned })
+                  : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
+                      n: preview.returned,
+                      s: preview.unpinned,
+                    })) + others(preview.elsewhere, false, true),
         confirmLabel: t('Taşı'),
-        danger: preview.returned > 0 || preview.unpinned > 0,
+        danger: preview.returned + preview.elsewhere + preview.unpinned > 0,
       }))
     ) {
       return;
     }
-    change((d) => moveLessonToClass(d, lesson.id, classId).state);
-    toast(
-      preview.returned === 0
+    const said =
+      (preview.returned === 0
         ? t('Ders {ad} sınıfına taşındı.', { ad: to.name })
-        : t('Ders {ad} sınıfına taşındı. {n} ders havuza döndü.', {
+        : t('Ders {ad} sınıfına taşındı. {n} saat havuza döndü.', {
             ad: to.name,
             n: preview.returned,
-          }),
+          })) + others(preview.elsewhere, true, preview.returned > 0);
+    settle(
+      said,
+      preview.state,
+      preview.returned + preview.elsewhere + preview.unpinned > 0,
+      (d) => moveLessonToClass(d, lesson.id, classId).state,
     );
   }
 
@@ -167,23 +181,65 @@ function LessonSheet({
         title: t('Ders {kim} öğretmenine geçsin mi?', { kim: to.short }),
         body:
           preview.returned === 0
-            ? t('Yerleşmiş saatler olduğu gibi kalır.')
-            : t('{n} saat havuza döner.', { n: preview.returned }),
+            ? preview.elsewhere === 0
+              ? t('Yerleşmiş saatler olduğu gibi kalır.')
+              : others(preview.elsewhere, false, false).trim()
+            : t('{n} saat havuza döner.', { n: preview.returned }) +
+              others(preview.elsewhere, false, true),
         confirmLabel: t('Aktar'),
-        danger: preview.returned > 0,
+        danger: preview.returned + preview.elsewhere > 0,
       }))
     ) {
       return;
     }
-    change((d) => transferLesson(d, lesson.id, teacherId).state);
-    toast(
-      preview.returned === 0
+    const said =
+      (preview.returned === 0
         ? t('Ders {kim} öğretmenine geçti.', { kim: to.short })
         : t('Ders {kim} öğretmenine geçti. {n} saat havuza döndü.', {
             kim: to.short,
             n: preview.returned,
-          }),
+          })) + others(preview.elsewhere, true, preview.returned > 0);
+    settle(
+      said,
+      preview.state,
+      preview.returned + preview.elsewhere > 0,
+      (d) => transferLesson(d, lesson.id, teacherId).state,
     );
+  }
+
+  /**
+   * The plan's other programs, said apart from the open one's tray (review 4).
+   * "da" (also) only when the open program loses hours too: alone, it would
+   * say the open program did.
+   */
+  function others(n: number, done: boolean, also: boolean): string {
+    if (n === 0) return '';
+    const said = done
+      ? also
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
+        : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n })
+      : also
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza dönecek.', { n })
+        : t(
+            'Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.',
+            {
+              n,
+            },
+          );
+    return ' ' + said;
+  }
+
+  /**
+   * Writes the previewed state as one step. When hours or pins went, of any
+   * program, the week before is kept and the notice's Geri al names exactly
+   * this state (SD1), as `Inspector.hand()` does.
+   */
+  function settle(said: string, next: State, costly: boolean, redo: (d: State) => State) {
+    if (costly) keepBefore(state, said);
+    change((d) => (d === state ? next : redo(d)), said);
+    if (costly) {
+      toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
+    } else toast(said);
   }
 
   return (

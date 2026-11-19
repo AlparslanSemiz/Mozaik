@@ -334,7 +334,16 @@ export function DayDialog({
                   aria-label={`${t('Sil')}: ${nameOf(a.id)}`}
                   onClick={() => {
                     const after = away[at + 1];
-                    change((d) => setAwayEnd(d, a.i, null));
+                    // The covers go with the absence: said, with the way back,
+                    // like a shorter "Son gün" (it was Ctrl+Z only).
+                    write(
+                      (d) => setAwayEnd(d, a.i, null),
+                      (n) =>
+                        t('{ad} için yokluk silindi; {n} ikame kalktı.', {
+                          ad: nameOf(a.id) ?? '',
+                          n,
+                        }),
+                    );
                     if (after !== undefined) setFocusRow(after.id);
                     else setFocusHead(true);
                   }}

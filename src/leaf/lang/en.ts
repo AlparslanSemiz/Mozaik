@@ -193,7 +193,7 @@ const EN: Sozluk = {
 
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı": "This draft’s data could not be found",
-  "{ad} kopyası": "copy of {ad}",
+  "{ad} kopyası": "Copy of {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "A new plan was opened from the “{ad}” draft.",
 
@@ -1257,10 +1257,10 @@ const EN: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "Move the lesson to {ad}?",
   Taşı: "Move",
   "Yerleşmiş saatler olduğu gibi taşınır.": "The placed hours move with it.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:lesson goes|lessons go} back to the tray and {s} {s:pin is|pins are} lifted.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:hour goes|hours go} back to the tray and {s} {s:pin is|pins are} lifted.",
   "Ders {ad} sınıfına taşındı.": "The lesson moved to {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "The lesson moved to {ad}. {n} {n:lesson|lessons} went back to the tray.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "The lesson moved to {ad}. {n} {n:hour|hours} went back to the tray.",
   "Ders {kim} öğretmenine geçsin mi?": "Hand the lesson to {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "The placed hours stay where they are.",
   "Ders {kim} öğretmenine geçti.": "The lesson went to {kim}.",
@@ -1781,6 +1781,7 @@ const EN: Sozluk = {
   "Renkler neye göre": "Colours by",
   "{ad} bugün yok olarak işaretlendi.": "{ad} was marked as away today.",
   "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} is away until {gun}; {n} {n:cover|covers} removed.",
+  "{ad} için yokluk silindi; {n} ikame kalktı.": "{ad} is no longer away; {n} {n:cover|covers} removed.",
   "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} is now away on {gun}; {n} {n:cover|covers} removed.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} was saved in the Downloads folder.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Note: the lesson was {eski}, {kim} teaches {yeni}; the lesson will show as {yeni}.",
@@ -1818,6 +1819,11 @@ const EN: Sozluk = {
   "Kaydır ve koy": "Move and place",
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "The {ne} lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
   "{n} saat havuza döner.": "{n} {n:hour goes|hours go} back to the tray.",
+  "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "{n} {n:hour|hours} also went back to the tray in the other timetables in this plan.",
+  "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n} {n:hour|hours} went back to the tray in the other timetables in this plan.",
+  "Bu plandaki öteki programlarda da {n} saat havuza dönecek.": "{n} {n:hour|hours} will also go back to the tray in the other timetables in this plan.",
+  "Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.": "Nothing changes in this timetable; {n} {n:hour|hours} will go back to the tray in the other timetables in this plan.",
+  "{s} sabitleme kalkar.": "{s} {s:pin is|pins are} lifted.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "The lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "Class {ad} is out this day; its lessons that day will not be held.",
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "The hours the same class has of the same lesson in one day.",
