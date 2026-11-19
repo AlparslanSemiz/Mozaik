@@ -22,9 +22,13 @@ bir klasör sınırını geçen import olarak görünsün diye. Birim testi test
 modülün yanında durur, birden çok paketi saran test ana konusunun paketinde
 (2026-10-24). Ağacı `import.meta.glob` ile tarayan iki test (`leaf/lang/i18n.test.ts`,
 `pure/io/library.test.ts`) taşınırken globlarının kökü `src/`'de tutuldu, yani
-taradıkları küme değişmedi. `src/`'nin kökünde kalanlar: `styles.css`, ve konusu
-`src/`'nin dışında olan yedi test (belgeler, betikler, sürüm akışı ve `index.html`'i
-de okuyan `preferences.test.ts`).
+taradıkları küme değişmedi. `src/`'nin kökünde kalanlar: `styles.css`, konusu
+`src/`'nin dışında olan testler (belgeler, betikler, sürüm akışı ve `index.html`'i
+de okuyan `preferences.test.ts`), ve `src/fixtures/`. Fikstürler kökte kalıyor
+(2026-11-19, TODO RF22): tek bir paketin değiller (şema örneklerini `pure/io`, tam dolu
+kursu çözücü, öneri araması, ızgara ve depolama testleri okuyor), ve yolla okunuyorlar:
+birim testleri, E2E dosyaları, betikler ve üç iş akışı. `pure/io/`'nun yanına almak bu
+yolların hepsini değiştirir ve demete bir şey kazandırmaz.
 
 Her kaynak dosya bir katmanın altındaki bir klasörde, yani bir pakette durur (2026-10-24);
 en derin `src/<katman>/<alan>/<altalan>/`, altalan yalnız on beş dosyayı aşan bir alanda.
