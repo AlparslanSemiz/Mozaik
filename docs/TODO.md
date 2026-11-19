@@ -1,5 +1,7 @@
 # TODO — Yapılacaklar
 
+Açık işler, karar bekleyen sorular ve kullanıcının not defteri.
+
 İşaretler: `[ ]` bekliyor · `[~]` devam ediyor · `[x]` bitti ·
 `[→]` arşivde duran ama **canlı hâli yukarıda** olan madde (numarası yazılı)
 
@@ -53,7 +55,8 @@ o bir günlük, kararların o gün geçerli kuralla alındığını gösteriyor.
    `zebra-liste`'de bitti: açık temada soluk yazı zebrada 6,65'e düşmüştü, dört liste
    zebrasızdı, iki yerde şerit sırası bozuktu. Şimdi her listede, iki temada aynı yükte,
    satırda yazı her zeminde ve durumda 7:1 (DESIGN Renk ve Erişilebilirlik,
-   `e2e/zebra.spec.ts` 94). Kalan tek istisna ("Sil") E1'de (§8e). Windows ve WebView2'de görülmedi.
+   `e2e/zebra.spec.ts` 94). Kalan tek istisna ("Sil") E1'deydi (§8e), 2026-11-19'da yapıldı (dal `todo/p5-gorunur-kucuk`,
+   birleşmedi). Windows ve WebView2'de görülmedi.
 
 <!-- ▲▲▲ BURAYA KADAR ▲▲▲ -->
  
@@ -65,13 +68,13 @@ o bir günlük, kararların o gün geçerli kuralla alındığını gösteriyor.
 |---|---|---|
 | **§0** | **Not defteri** — senin ham satırların | ✍️ babanın üç isteği (2026-10-08), iki alışkanlığı (2026-11-16; A5 ve B6'nın ikinci maddesi kaldı) |
 | **§1** | **Rakip envanteri** — Roboders (asıl rakip) ve aSc, §8b ile paralel | 6 açık (R6·R7·R8·R9·R11·R12), R1-R5·R7b bitti, R10 isteğe bağlı |
-| **§2** | **Bölüm 2 — Ayarlar'ın kendi tasarımı** | biri bitti, gerisi açık |
-| **§3** | **Bölüm 3 — Çıktı ailesi**: görsel · PDF · Excel · e-posta/WhatsApp | hepsi açık |
-| **§4** | **Bölüm 4 — Tuval ve baskı tasarımı** (aSc kova 1) | çoğu açık, B4.7 · B4.8 · B4.13 · B4.17 bitti |
-| **§5** | **Bölüm 5 — Kısıt motoru, çözücü ve Kontrol** | çoğu bitti, B5.3 açık, B5.8'in veri yarısı babada, B5.7, B5.9, B5.10 ve B5.11 bitti, B5.12 dalda (boyut kararı), B5.13 bitti (`cozucu/b5-13`), B5.14 açık |
+| **§2** | **Bölüm 2 — Ayarlar'ın kendi tasarımı** | 2026-11-19'da B2.1–B2.7 ve B2.11 bitti ya da bayat çıktı (`todo/p7-okul-simetri`, birleşmedi), B2.8'in gerçek ekranı Alp'te, B2.10 soru (§8a); B1.6 bitti |
+| **§3** | **Bölüm 3 — Çıktı ailesi**: görsel · PDF · Excel · e-posta/WhatsApp | hepsi açık, B3.2 (gecenin P8'i) yapılmadı |
+| **§4** | **Bölüm 4 — Tuval ve baskı tasarımı** (aSc kova 1) | çoğu açık, B4.7 · B4.8 · B4.13 · B4.17 bitti; 2026-11-19: B4.6 bitti, B4.10 ve B4.15 bayat, B4.11 ile B4.16 ölçüldü ve soru (§8a) |
+| **§5** | **Bölüm 5 — Kısıt motoru, çözücü ve Kontrol** | çoğu bitti, B5.3 açık, B5.8'in veri yarısı babada, B5.7, B5.9, B5.10 ve B5.11 bitti, B5.12 dalda (boyut kararı), B5.13 bitti (`cozucu/b5-13`), B5.14 açık, B5.15 ölçüldü ve bekliyor |
 | **§6** | **Bölüm 6 — Veri modelini büyüten işler** (aSc kova 2–4) | hepsi açık |
-| **§7** | **Bölüm 7 — Dağıtım, Windows ve depo** | bir kısmı bitti (B7.16, B7.17 ve B7.18 dahil), çoğu açık |
-| **§8** | **Karar bekleyenler** — sende, babada, babanın gerçek verisi, belge turu, kod turu, erişilebilirlik, test sırası, denetimin bulguları (§8j) refactor analizinin planı ile kusurları (§8k) ve test programı (§8l, 2026-10-23'ten beri donduruldu), kullanılabilirlik raporunun bıraktıkları (§8m) | her alt başlık açık madde taşıyor; sayı için bölüme bakılır |
+| **§7** | **Bölüm 7 — Dağıtım, Windows ve depo** | bir kısmı bitti (B7.16, B7.17 ve B7.18 dahil), 2026-11-19: B7.7, B7.31, B7.33 ve RK14 dalda, B7.14 bayat; çoğu açık |
+| **§8** | **Karar bekleyenler** — sende, babada, babanın gerçek verisi, belge turu, kod turu, erişilebilirlik, test sırası, denetimin bulguları (§8j) refactor analizinin planı ile kusurları (§8k) ve test programı (§8l, 2026-10-23'ten beri donduruldu), kullanılabilirlik raporunun bıraktıkları (§8m) | her alt başlık açık madde taşıyor; 2026-11-19 gecesinde §8a'ya 19 triyaj sorusu ve altı paket sorusu, §8k'ye RK19–RK23 geldi, gecenin bitenleri dallarda (birleşmedi) |
 | **§9** | **Ham notlar** — bütün satırların, nereye gittikleriyle, [TODO-ARCHIVE.md](TODO-ARCHIVE.md)'de | kayıt |
 | **§10** | **ARŞİV** — biten turlar, [TODO-ARCHIVE.md](TODO-ARCHIVE.md)'de | kayıt |
 
@@ -245,29 +248,47 @@ Beş bölüm (`Zil ve günler · Kurallar · Görünüm · Planlar ve yedek · H
 kendi düzenini alabilir. **Tek şart kendi içinde simetrik olması** — öteki
 sekmelere benzemesi gerekmiyor, ve bu açık bir izin.
 
-- [ ] **B2.1 Beş bölümün ortak iskeleti kararlaştırılsın.** Şu an her bölüm
+- [x] **B2.1 Beş bölümün ortak iskeleti kararlaştırılsın.** Şu an her bölüm
       `.cols`'un genel kuralına uyuyor. Ayarlar'a özgü bir iskelet seçilecek:
       panel genişliği, başlık hizası, etiket/alan ekseni. Karar
       [DESIGN.md](DESIGN.md)'e **anlatılarak** yazılır, PRINCIPLES'a
       buyrulmaz (tasarım serbest, 2026-08-26).
-- [ ] **B2.2 Simetri ÖLÇÜLSÜN, iddia edilmesin.** Beş bölümün panel kutuları
+      **Yapıldı (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** ayrı bir iskelet yerine
+      `.cols` (sol iş, `--aside-w` genişliğinde ray), çünkü ölçüldüğünde simetriyi zaten veriyordu.
+      Karar [DESIGN.md](DESIGN.md)'de, "Okul bilgileri'nin iskeleti".
+- [x] **B2.2 Simetri ÖLÇÜLSÜN, iddia edilmesin.** Beş bölümün panel kutuları
       aynı sol kenardan başlamalı ve aynı genişlikte bitmeli; ölçüm
       `getBoundingClientRect` ile ve **hareket bittikten sonra**
       (tuzak 59 · 99).
-- [ ] **B2.3 Üç ölçekte ve iki temada taşma sıfır olmalı.** %80 · %100 · %150,
+      **Yapıldı (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** yedi bölümde sol sütun
+      ve ray her ekranda aynı x ve genişlikte, iki yan boşluk eşit (1920 %100'de 19,5 px). Bozuk olan
+      iki sütunun ilk başlık yazısının y'siydi (Planlar ve yedek −2,1 px, uygulama %150'de −3,2,
+      Branşlar +2,1), artık 0. Kalan: Hakkında'nın ray başlıkları −1,1 px, soru §8a'da.
+- [x] **B2.3 Üç ölçekte ve iki temada taşma sıfır olmalı.** %80 · %100 · %150,
       açık ve koyu. Yatay taşma 0, kırpılan kutu 0 (AB4'ün deseni).
-- [ ] **B2.4 `.color-dot`'un sağında boşluk yok.** Ayarlar → Görünüm'ün
+      **Ölçüldü (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** 154 ölçüm (7 bölüm, 11
+      ekran ve ölçek, 2 tema): yatay taşma, kırpılan kutu, panelden taşan öğe ve iç yatay kaydırıcı 0.
+      Kod değişmedi.
+- [x] **B2.4 `.color-dot`'un sağında boşluk yok.** Ayarlar → Görünüm'ün
       `Örnek` tablosunda renk noktası ada yapışık duruyor (`●Mehmet Çelik`).
       Sınıf altı yerde kullanılıyor ve ikisi boşluğunu flex `gap`'ten alıyor,
       yani **çare çağrı yerinde**, paylaşılan sınıfta değil.
       *(AB turundan devreden tek madde.)*
-- [ ] **B2.5 "Ayarlar → Hakkında'da sağa sola kaydırma olmasın" — ÖNCE ÖLÇÜL.**
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `styles.css`'te
+      `.color-dot[aria-hidden="true"]` `margin-inline-end: .375rem` taşıyor ve Görünüm'ün örneği noktayı
+      `aria-hidden` ile çiziyor.
+- [x] **B2.5 "Ayarlar → Hakkında'da sağa sola kaydırma olmasın" — ÖNCE ÖLÇÜL.**
       Senin satırın. AA2 ve AB3'ten sonra hâlâ var mı bilinmiyor; ölçülmeden
       kod yazılmaz (tuzak 101: ölçülmemiş bir iddia kendine bir iş planı
       üretir).
-- [ ] **B2.6 Ekran görüntüsü kanıtı.** `npm run ekran`, iki temada beş bölüm,
+      **Ölçüldü, yok (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** bütün katlı
+      paneller açıkken 13 ekran ve ölçekte, iki temada sayfada ve içeride yatay kaydırma 0. Kod
+      yazılmadı (tuzak 101).
+- [x] **B2.6 Ekran görüntüsü kanıtı.** `npm run ekran`, iki temada beş bölüm,
       ve **bakılacak** — iddia edilmeyecek (tuzak 82).
-- [ ] **B2.7 'Zil ve günler' ve 'Kurallar' Okul sekmesine mi taşınmalı? — §1
+      **Yapıldı (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** `npm run ekran` yeşil,
+      Okul bilgileri sahneleri iki temada alındı ve bakıldı.
+- [x] **B2.7 'Zil ve günler' ve 'Kurallar' Okul sekmesine mi taşınmalı? — §1
       BİTMEDEN KARAR VERİLMEYECEK.** Senin satırın: *"Ayarlardaki zil ve
       günler okul ile alakalı bir şey olduğuından okul sekmesine koymak daha
       mı mantıklı olur bunu düşünmek lazım. Kurallar sekmesi de aynı şekilde
@@ -275,7 +296,9 @@ sekmelere benzemesi gerekmiyor, ve bu açık bir izin.
       alabiliriz belki. Bu düşünceler ASC ve Roboders'i tamtakır
       inceledikten sonra karar verilsin."* Kendi satırınla kilitli: §1'in
       (R1–R9) çıkma şartı sağlanmadan bu maddeye dokunulmayacak.
-- [ ] **B2.8 Üç ek ekranda ölçek yeniden ölçülsün.** Senin satırın: *"Babamın
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** Sadeleşme 3B'nin K1'i (DECISIONS
+      2026-11-16) Zil ve günler ile Kurallar'ı Okul bilgileri'nin içine aldı ([LAYOUT.md](LAYOUT.md)).
+- [~] **B2.8 Üç ek ekranda ölçek yeniden ölçülsün.** Senin satırın: *"Babamın
       ekranı 27 in. 1920x1080 60hz MSI MAG271C... Benimkisi ise 27 inç 2k.
       macbook m1 13 inç. thinkpad 16 inç. o sebeple her şeye uygun ama en
       çok da babama uygun olsun ölçeklemeler."* `--ui-scale` merdiveni
@@ -283,6 +306,10 @@ sekmelere benzemesi gerekmiyor, ve bu açık bir izin.
       ölçüldü (o günkü CLAUDE.md'nin "İlke 7"si, bugün PRINCIPLES "Hedef makine"); eksik olan geri kalan üç ekranda (27"
       2K, MacBook M1 13", ThinkPad 16") aynı ölçümün **tekrarlanması** —
       `npm run ekran` + gerçek pikselde bakmak, tahmin değil.
+      **Benzetimle ölçüldü (2026-11-19, dal `todo/p7-okul-simetri`, yazıldı, birleşmedi):** 2560×1440
+      %100 ve %125, 1440×900 ve 1280×800 DPR 2, 1920×1200 %100 ve %125, iki tema: taşma 0, kırpma 0,
+      başlık farkı en çok 1,1 px (yalnız Hakkında). Kalan: gerçek pikselde bakmak Alp'te. 2560'ta sol
+      sütunun genişliği soru §8a'da.
 - [ ] **B2.10 Her Ayarlar bölümünün kendi alan/seçenek görünürlüğü —
       KALICI, KULLANICIYA AÇIK ÖZELLİK.** Senin satırın: *"Ayarlarda her
       sectionun görüntüsü değişebiliyor olsun. Seçenekler olsun açma kapama
@@ -300,7 +327,7 @@ sekmelere benzemesi gerekmiyor, ve bu açık bir izin.
       altındaki kural/veri hâlâ uygulanıyor mu, yoksa görünmeyen bir kural
       sessizce `Kapalı`ya mı düşüyor — bir görünüm tercihi verinin kendisini
       değiştirmemeli (tuzak 96'nın ailesi).
-- [ ] **B2.11 Yenilik noktası Ayarlar sekmesinde var, Hakkında bölümünde yok.**
+- [x] **B2.11 Yenilik noktası Ayarlar sekmesinde var, Hakkında bölümünde yok.**
       Senin satırın: *"Yenilik olduğu vakit ayarların üzerinde nokta var ama
       hakkında kısmında yok."* Doğru, ve kaynağı kodda görülüyor: `App.tsx`
       noktayı yalnız sekmeye çiziyor (`dest.id === 'settings'` koşulu,
@@ -310,18 +337,24 @@ sekmelere benzemesi gerekmiyor, ve bu açık bir izin.
       yolun yarısında kayboluyor. Aynı `changelogUnseen` işareti Ayarlar
       kabuğundaki bölüm düğmesine de taşınır. Ek bir durum gerekmiyor, çünkü
       işaret zaten bölüm açılınca temizleniyor, yani açılmadan önce çizilebilir.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `ribbon/SettingsStrip.tsx` Hakkında
+      düğmesine `has-dot` ve `aria-describedby="about-news"` veriyor.
 
 **Çıkma şartı:** `npm run kontrol` yeşil · beş bölümün iki temada görüntüsü
 alınmış · ölçümler [WORKLOG.md](WORKLOG.md)'ye yazılmış.
 
 ### Yanında gidecek tek küçük madde — Ayarlar dışı
 
-- [ ] **B1.6 Arama kutusu yazınca genişliyor.** Senin satırın: *"Arama kısmına
+- [x] **B1.6 Arama kutusu yazınca genişliyor.** Senin satırın: *"Arama kısmına
       bir şey yazınca arama bloğu genişliyor genişlemesin."* Bölüm 1'in
       artakalanı ve **B1.2 ile aynı şeride** dokunuyor (`ListTools.tsx`), o
       yüzden buraya alındı. Kutunun genişliği içeriğinden geliyor olmalı;
       sabitlemenin şeridi kısaltıp kısaltmadığı **ölçülecek** — B1.2'de tam o
       olmuştu (6,5 px, tuzak 94).
+      **Yapıldı (2026-11-19, dal `todo/p5-gorunur-kucuk`, yazıldı, birleşmedi):** ölçüldü, kutu boş
+      323,5 px, bir harfle 350,75 px (temizle düğmesi eklenince) ve Sırala menüsü 27 px kayıyordu. Düğme
+      artık hep kutuda, boşken `disabled` ve `visibility: hidden`: iki hâlde 350,75 px, şerit kısalmadı
+      (tuzak 94). Temizle'den sonra odak kutuya dönüyor.
 
 ---
 
@@ -349,6 +382,7 @@ açılmasını durdurmaz (PRINCIPLES, "Açılış ağa bağlı değil").
       istenen her sınıf/öğretmen için **ayrı dosya**. Tarayıcı yolunda
       `window.print()` tek iş verir, yani bu madde exe yolunu da düşünmek
       zorunda — hangi teslim yolunun neyi verebildiği ölçülecek.
+      2026-11-19 gecesinin P8 paketi olarak seçildi, yapılmadı.
 - [ ] **B3.3 Excel ve HTML'e çıkarma.** aSc karar tablosunda **HTML önce**,
       Excel sonra. HTML zaten elimizdeki DOM. Excel için `.xlsx` bir zip'tir,
       `.csv` düz metin — hangisinin istendiği sorulacak (§8).
@@ -513,7 +547,7 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       `{Öğretmen:Tam Adı}`. Düzenleme yeri **önizlemenin kendisi**.
 - [ ] **B4.5 Farklı baskı çeşitleri** — rapor yapısı seçilebilsin: satırda ne,
       sütunda ne, sayfa başına ne.
-- [ ] **B4.6 Program ızgarasında sınıfın altındaki "derslik yok" ibaresi
+- [x] **B4.6 Program ızgarasında sınıfın altındaki "derslik yok" ibaresi
       kalksın.** Senin satırın: *"program tarafında sınıf tarafında
       dersliği yok ibaresi kalkması lazım."* Kaynak `Program.tsx:321-327`:
       `roomLetter(...) === "" ? t("derslik yok") : t("{ad} dersliği", ...)`
@@ -522,6 +556,10 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       **boş mu kalacağı yoksa kutunun tamamen mi küçüleceği** sorusu var
       (tuzak 82: bir metni kaldırmadan önce o metnin ne taşıdığı sorulur —
       burada bir satır yüksekliği).
+      **Yapıldı (2026-11-19, dal `todo/p4-kagit-izgara`, yazıldı, birleşmedi):** ikinci satır boş
+      kalıyor, satır yüksekliği kartlardan geliyor ve 1920×1080'de önce de sonra da 38,5 px. Başlık
+      sütunu 67'den 65 px'e indi. `derslik yok` anahtarı komut paletinde kullanıldığı için sözlükte
+      kaldı.
 - [ ] **B4.9 Program sekmesinin açılışı hızlansın, ve bu şikayetin İKİNCİ gelişi.**
       Senin satırın: *"Program kısmının açılışı daha hızlanmalı."* Aynı cümle bir
       kez B1.4 olarak ölçülüp kapanmıştı ([TODO-ARCHIVE.md](TODO-ARCHIVE.md)'de) ve o kayıt bu turun
@@ -541,7 +579,7 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       156–158 → 104–118 ms, x4 548–747 → 327–505 (kirli), görüntü piksel piksel aynı ([WORKLOG.md](WORKLOG.md)).
       Kalan: ilk yerleşimin kendisi hâlâ `100cqw` ile (x1 65–73 ms), ve babanın Sığdır'da
       olup olmadığı sorulmadı.
-- [ ] **B4.10 "Programı boşalt" zaten kırmızı, görünen ağırlığı ölçülmedi.**
+- [x] **B4.10 "Programı boşalt" zaten kırmızı, görünen ağırlığı ölçülmedi.**
       Senin satırın: *"Program kısmında sağ üstteki işlemlerde programı boşalt
       kırmızı olmalı ya da işte önemli bir işlem."* Ölçüldü ve renk yerinde:
       `ribbon/ProgramStrip.tsx`'te Izgara grubundaki İşlemler menüsünün son maddesi
@@ -558,6 +596,9 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       bağlayıcı: yıkıcı düğmenin adı bir sekmenin adını içeremez (tuzak 49) ve
       şeridin daralınca neyi sırayla feda edeceği yazılıdır
       ([LAYOUT.md](LAYOUT.md), tuzak 110).
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `Programı boşalt`
+      `ribbon/ProgramStrip.tsx`'te Daha fazla menüsünün sonunda, ayraçla ayrılmış bir `danger` kalem, ve
+      SD1'den beri soru yerine `Geri al` bildirimi ve silmeden önceki yedek var.
 - [ ] **B4.11 Kartların renk ölçütü var ama bulunamıyor.**
       Senin satırın: *"Program kısmında renkleri ayarlama olmalı sınıfa göre
       öğretmene göre ona göre buna göre."* Özellik zaten var ve istenen dördü de
@@ -572,6 +613,11 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       kontrolün görünüp görünmediği hiç ölçülmedi. İlk iş babanın ekranında ve
       exe'de görüntü almak, çünkü ölçülen her şey "oradayım" derken ekran
       "değilim" diyorsa haklı olan ekrandır (tuzak 84).
+      **Ölçüldü, kod yok (2026-11-19, dal `todo/p5-gorunur-kucuk`, yazıldı, birleşmedi):** 1600×900,
+      1600×1000 ve 1920×1080'de şerit taşmıyor ve sağ ucunda `Daha fazla` görünüyor, içinde `Renkler
+      neye göre` alt menüsü dört seçenekle açılıyor. Yukarıdaki metin bayat: renk Sadeleşme'den beri
+      şeritte ayrı bir düğme değil, Daha fazla menüsünde, yani sorun genişlik değil bulunabilirlik (iki
+      tık, menünün adı "Daha fazla"). Karar §8a'da. Gerçek exe'de bakılmadı.
 - [ ] **B4.14 Havuzda desteleme açılıp kapanabilsin.** Senin satırın: *"Stacklensin ve
       stacklenmesin diye havuzda seçenek olsun. Sadece aynı türler aynı şeyler tamamen
       aynıları stacklensin."* Cümlenin ikinci yarısı **zaten doğru** ve 2026-09-12'de
@@ -584,7 +630,7 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       `516f963`'te tam bu yüzden kuruldu: örnek okulda 367 kart yerine 114 kart çiziliyor ve
       gerekçesi Program sekmesinin açılış boyaması. Tercihin nereye yazılacağı da soru
       (`toolState` mi makine tercihi mi), B2.10'un sorduğu soruların aynısı.
-- [ ] **B4.15 Uzun sınıf adları Sığdır'da "..." oluyor — ÖLÇÜLDÜ, kusur gerçek.** Senin
+- [x] **B4.15 Uzun sınıf adları Sığdır'da "..." oluyor — ÖLÇÜLDÜ, kusur gerçek.** Senin
       satırın: *"babamda programa koyduğumuzda derslerin ... yazmasının sebebi babamın
       sınıflarının isimleri çok uzun. 410G SAY gibi... ... olmasın sınıfın ilk başı gözüksün.
       410 gibi ya da 410G gibi yani."* 2026-09-12'de babanın kendi verisinde ölçüldü,
@@ -597,6 +643,9 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       şema sorusunu soruyor. Bu madde onun ekrandaki yarısı: ad bölününce kartta ne yazacağı,
       ve bölünmese bile kırpmanın sondan değil **baştan** okunur kalması. İkisi ayrı iş:
       şema B4.3b'de, kartın metni burada.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** DECISIONS 2026-11-16 K6 (b): Sığdır kalktı,
+      tek düzen var, sütun en geniş dersin okunduğu genişlikten dar değil, kesik ders 0. Adın üç bilgiye
+      bölünmesi B4.3b'de.
 - [ ] **B4.16 Havuzda tek ve çift bloğun genişlik oranı 1'e 2 değil — ÖLÇÜLDÜ.** Senin
       satırın: *"havuzda tek ders ile çift ders bloklarının arasındaki oran bir bölü iki gibi
       değil bu düzelsin anlaşılmıyor hangisi hangisi diye."* Doğru, ve sebebi ölçüldü
@@ -609,6 +658,10 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [ROADMAP.md](ROADMAP.m
       genişliğiyle söyler" diyor ve bu cümle onun verisinde tutmuyor. Çare yazılmadan önce
       seçenek ölçülür: adı kısaltmak (B4.15), kartı içeriğinden değil süreden boyamak, ya da
       süreyi genişlikten başka bir şeyle söylemek. Üçü de B4.15 ile birlikte kararlaştırılır.
+      **Yeniden ölçüldü, kod yok (2026-11-19, dal `todo/p5-gorunur-kucuk`, yazıldı, birleşmedi):** adsız
+      `tam-dolu-kurs.json`, 1600×1000 ve 1920×1080 aynı: tek saatlik 80 kart 59,97 ile 68,72 px, çift
+      84,5, üçlü 117, oran 1'e 1,24 (2026-09-12'de 1,22), K6'dan sonra değişmedi. B4.15 kapandı,
+      seçenekler bu maddede, karar §8a'da.
 - [ ] **B4.12 Başka bir SATIRDAKİ tahliye kurbanı hiçbir yerde görünmüyor.** B4.8'in
       halkası hedef satırın dolu hücrelerini işaretliyor, yani "üstüne geldiğin kart".
       Ama bir bırakma, hedef hücre kendi satırında BOŞ olduğu hâlde başka bir satırdaki
@@ -758,12 +811,14 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       o kopyaya ulaşan yarısı **manifest**; ikilinin içindeki önek
       değiştirilemez. Yayından sonra "Güncellemeleri denetle" yeni sürümü
       görmeli ve indirebilmeli. Görülene kadar bu bir varsayım (tuzak 65).
-- [ ] **B7.14 v2.0.3 YAYINI DÜŞTÜ ve `latest` 2.0.2'de kaldı.** `exe` işinin
+- [x] **B7.14 v2.0.3 YAYINI DÜŞTÜ ve `latest` 2.0.2'de kaldı.** `exe` işinin
       "Name it and MEASURE its size" adımı başarısız (`tauri build` başarılı).
       Adım iki ada da bakacak şekilde sağlamlaştırıldı, ama **asıl sebep
       ölçülmedi**: job log'u admin hakkı istiyor (403). Kullanıcı log'a bakıp
       etiketi yeniden koştursun — düzeltmenin babanın kopyasına ulaşması bu
       yayına bağlı.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** 2.2.0 sahada ve `latest` ilerledi
+      ([WORKLOG.md](WORKLOG.md), "Şu an").
 - [ ] **B7.1 Exe babanın makinesinde bir kez denensin.** Bu makinede
       ölçülemeyen şeyler orada görülür: exe'nin kendini gerçekten
       değiştirmesi, planların yerinde kalması, **görev çubuğundaki yeni simge**
@@ -786,11 +841,16 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       yazıma 986 · 1053 · 1149 ms. **Windows/WebView2 başka bir sayı verecek.**
 - [ ] **B7.6 `strip = false`'un boyut maliyeti** — Rust olan bir makinede
       ölçülecek. Ölçmeden bir entropi iddiası yazmak tuzak 65 olur.
-- [ ] **B7.7 `kayma.spec.ts`'in "aynı genişlikte" testi macOS'ta düşüyor** ve
+- [x] **B7.7 `kayma.spec.ts`'in "aynı genişlikte" testi macOS'ta düşüyor** ve
       kusur kodda değil: bindirmeli kaydırma çubuğu 0 px, yani testin ölçmek
       istediği oluk orada yok — testin **kendi koruması** bunu söylüyor.
       Regresyon değil, platform farkı. Karar: oluk yoksa `skip` mi etsin,
       yoksa yazıldığı makineye özel mi kalsın.
+      **Yapıldı (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):** Claude kararıyla, yalnız
+      macOS'ta ve yalnız oluk 0 px iken gerekçeli `test.skip`, başka platformda 0 px kırmızı kalır
+      (bayrağın geri gelmesi). Soru Alp'teydi (§8a) ve gecenin triyajı Claude kararına verdi. Alp'e
+      soruldu, geri alınabilir: commit 6e3497b ("E2E: kayma.spec'in oluk testi macOS'ta oluk yoksa
+      gerekçeyle atlıyor"), dalda, birleşmedi.
 - [→] **B7.8 `scripts/asc-tur.ps1` yeniden koşturulsun** → **R1**'e taşındı.
       Artık bir dağıtım işi değil, envanterin **önkoşulu**.
 - [→] **B7.9 Roboders incelensin** → **§1b** (R5 · R6 · R7). Senin
@@ -856,7 +916,7 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       0 branş gösteriyor, aynı plan kaydedilip yeniden okununca `parseState` boş listeyi 21
       yerleşik branşla dolduruyor (TESTFINDINGS 2026-10-09); var olan bir tutarsızlık,
       dokunulmadı.
-- [ ] **RK14 Bozuk bir arama günlüğü Ayarlar → Veri'nin satırını çökertebilir.**
+- [x] **RK14 Bozuk bir arama günlüğü Ayarlar → Veri'nin satırını çökertebilir.**
       `platform/search/relaxLog.ts` 41 depodan okunan diziyi eleman eleman bakmadan
       `SearchRecord[]`'a döküyor; `ui/settings/Data.tsx` 250 son kaydın `doneMs`'ini
       okuyor. Depoda `[null]` gibi bir değer satırı düşürür. Anahtarı yalnız uygulama
@@ -867,6 +927,10 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       yedeklerin listesi aynı bileşende (`Data.tsx`) ve `src/ui`'da hata sınırı yok, yani
       okumaya göre çöküş satırda kalmaz, Veri bölümü açılınca bütün pencere boşalır.
       Ölçülmedi.
+      **Yapıldı (2026-11-19, dal `todo/p1-veri-girdisi`, yazıldı, birleşmedi):** `relaxLog` okurken
+      `doneMs` ve `workers`'ı sayı, `firstMs`'i sayı ya da null olmayan satırı düşürüyor (alanlar ilk
+      kayıttan beri yazılıyor, gerçek satır düşmez). Okuyan yer bugün `ui/settings/About.tsx`,
+      yukarıdaki `Data.tsx` 250 bayat. Gerileme testi `About.test.tsx` (düzeltmesiz 3'ün 2'si kırmızı).
 - [~] **B7.28 Linux uygulaması: Chrome'un app modunda `dist/index.html` (2026-10-10).**
       Tauri'nin WebKitGTK sürümü kasıyor (B7.21'de 19 WebKit kırmızısı). Kararlar (Alp):
       `file://` ve ayrı bir Chrome profili (`~/.local/share/mozaik/profil`), yalnız
@@ -1008,13 +1072,17 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       **Birleşmede:** `tb7-sekme-kapanis`'in yeni gerçek exe testi ("X ile hemen kapanan
       pencere…") taze profilde klasörün kendiliğinden yazılmasını bekleyerek başlıyor; o satır
       1,5 s beklemeyle değişir (ölçüldü: birleşik kopyada gerçek Linux exe'de yeşil).
-- [ ] **B7.31 Depo hiç yazılamıyorken iki şerit, biri yanlış (2026-10-23).** localStorage'ın
+- [x] **B7.31 Depo hiç yazılamıyorken iki şerit, biri yanlış (2026-10-23).** localStorage'ın
       her çağrısı hata atınca "otomatik kayıt çalışmıyor" şeridinin yanında VK2'nin
       "depolama alanı dolu" şeridi de çıkıyor: otomatik kayıt düşen her yazımı "dolu" sayıyor,
       oysa depo dolu değil, hiç yok. Windows E2E'de görüldü (`windows.yml` 40019600257 ve
       38087627073, `temel.spec.ts` "kayıt çalışmıyorsa"); test kendi şeridine daraltıldı.
       Veri kaybı yok, iki şerit de "Dosyaya kaydet" diyor. Çare adayı: `canSave` yokken
       "dolu" şeridi gösterilmez. Ürün değişikliği, ayrı bir dalda; ölçülmedi.
+      **Yapıldı (2026-11-19, dal `todo/p5-gorunur-kucuk`, yazıldı, birleşmedi):** `Notices.tsx`
+      "depolama alanı dolu" şeridini yalnız `canSave` iken gösteriyor, yeni cümle yok. Gerileme:
+      `temel.spec` "kayıt çalışmıyorsa" tek `.save-warning` ve "dolu" yok ölçüyor, düşen yazımı
+      bekleyerek; düzeltmeden önceki derlemede kırmızıydı.
 - [~] **B7.32 `yayinla` `package-lock.json`'ı yazmıyor (2026-10-23).** 2.2.0 çıkarken
       `package.json` ile `Cargo.toml` yazıldı, kilit dosyasının kökü 2.1.1'de kaldı; ilk
       `npm install` onu değiştirip ağacı kirletiyor ve `yayinla`'nın temiz ağaç kapısını
@@ -1030,13 +1098,20 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       `version` ve `packages[""].version`; `surum.test.ts` ikisini de soruyor (iki satır, ikisi de
       yeni sürüm). **Yazıldı, doğrulanmadı** (kullanıcının kararı, 2026-10-24): zincir `main`'e
       birleştikten sonra ana klasörde `npm run yayinla -- --kuru` geçene kadar bitti sayılmaz.
-- [ ] **B7.33 Maskable ikon kendi dosyasında, güvenli alanıyla (2026-10-23).** Manifest'in
+- [x] **B7.33 Maskable ikon kendi dosyasında, güvenli alanıyla (2026-10-23).** Manifest'in
       `maskable` girdisi bugün `icon-512.png`'yi gösteriyor: köşeleri saydam, ve sayfanın
       köşeleri ortadaki %80'lik güvenli dairenin dışında, yani dairesel maskede kırpılır.
       Yapılacak: `site/`'ta yeni bir dosya, icon-maskable-512.png (henüz yok); zemin kenardan
       kenara (saydam köşe yok), sayfayla dersler güvenli dairenin içinde; manifest'in
       `maskable` girdisi ona, `sw.js`'in kabuğuna da eklenir. Kullanıcı kararı: şimdi değil,
       ayrı bir dalda.
+      **Yapıldı (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):** `scripts/simge.mjs` aynı
+      `icon.svg`'den `site/icon-maskable-512.png` üretiyor (zemin kenardan kenara, resim %80'lik güvenli
+      dairede), manifest'in `maskable` girdisi ve `sw.js`'in kabuğu ona, 192 ve 512 PNG bayt bayt aynı.
+      `site.spec`'te piksel testi, `test:site` 32/32. Yukarıdaki "şimdi değil, ayrı bir dalda" Alp'in
+      kararıydı ve gecenin triyajı maddeyi Claude kararıyla P3'e verdi. Alp'e soruldu, geri alınabilir:
+      commit f90b04c ("Site: maskable ikon kendi dosyasında, güvenli alanıyla"), dalda, birleşmedi. Bir
+      telefonda yükleyip bakılmadı.
 - [x] **B7.34 Paketteki daha yeni sürümün planı "eksik ya da bozuk" deniyor (2026-10-24, TB8'in
       incelemesi).** `readBundlePlans` `readPlanFile`'ın `yeni` cevabını okunamayanla bir sayıyor;
       tek dosya yolu aynı planda "programı güncelleyin" diyor (DENETIM DK10). Veri kaybı değil,
@@ -1159,7 +1234,9 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       kaç gün kaldığı R6'nın kapsamını belirler.
 - [ ] **R6 ne zaman koşsun?** Görünür bir Chromium penceresi açılacak ve odağı
       alacak; oturumu sen açacaksın. Müsait olduğun bir zaman gerekiyor.
-- [ ] **`kayma.spec.ts` macOS'ta `skip` mi etsin?** (B7.7.)
+- [x] **`kayma.spec.ts` macOS'ta `skip` mi etsin?** (B7.7.)
+      Claude kararıyla kapandı (2026-11-19, B7.7, dal `todo/p3-test-agi`): yalnız macOS'ta ve oluk 0 px
+      iken gerekçeli atlama. Geri alınabilir, B7.7'de.
 - [x] **Sitenin kökeni GitHub Pages depolarınla ortak (2026-10-10, B7.28).** **Karar (Alp,
       2026-11-16): (a), `mozaik.alparslansemiz.com`.** Kod ve taşıma `web/kalicilik`'te
       (DECISIONS 2026-11-16); DNS ve Pages adımları Alp'te, [BUILD.md](BUILD.md) "Alan adına
@@ -1216,6 +1293,54 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       ücretsiz yayınlanabiliyor** (`dist-site` + GitHub Pages, B7.2) — VM
       fikri onun ötesinde bir şey mi istiyor, bu da netleşecek. Bu sorular
       cevaplanmadan bir görev numarası (B7.x) açılmayacak.
+
+**2026-11-19 gecesinin soruları.** Triyajın (`scratch/todo-triyaj.md`, `todo/p9-belgeler`
+worktree'sinde) C sınıfı 19 sorusu, her biri öneriyle ve "evet" ya da bir harfle cevaplanabilir.
+Beşi yukarıda zaten soru olarak duruyor, burada yalnız önerisi var. Sonra gecenin paketlerinin
+bıraktığı altı soru.
+
+- [ ] **Ayarlar'da bölüm başına alan görünürlüğü istiyor musun? (B2.10.)** Öneri: hayır,
+      Sadeleşme'den sonra her yeni seçenek yeni yazı demek.
+- [ ] **HTML ve Excel çıkarma, ve Excel mi CSV mi? (B3.3 ve yukarıdaki soru.)** Öneri: CSV
+      (UTF-8 BOM ile Excel doğrudan açar, bağımlılık yok), HTML sonra.
+- [ ] **Öğretmene ekli e-posta (SMTP) istiyor musun? (B3.8.)** Eyotek 2026-11-16'da kalktı.
+      Öneri: hayır, PDF ile `mailto:` ve WhatsApp yeter.
+- [ ] **Sınıf türü (SAY/EA) için şema turu B4.3 ile tek mi açılsın? (B4.3b.)** Öneri: evet, ayrı
+      bir gün, şema v21.
+- [ ] **Havuzda desteleme anahtarı istiyor musun? (B4.14.)** Öneri: hayır.
+- [ ] **Başka satırdaki tahliye kurbanının kartı da işaretlensin mi? (B4.12.)** Öneri: hayır,
+      gerekçe cümlesi adını zaten söylüyor.
+- [ ] **Ders kopyalama ve ötekiler: B6.5'in beş maddesinden hangileri?** Öneri: yalnız ders kopyalama ve toplu ders ekleme.
+- [ ] **Kaydedilmemiş değişiklik uyarısı yapılsın mı? (B6.6.)** Öneri: hayır, kayıt 400 ms'de
+      kendiliğinden.
+- [ ] **Yukarıdaki dördün önerisi.** R6 ne zaman: Alp'in müsait olduğu bir akşam. Yedek adı:
+      `ders-programi-*` kalsın (budama kalıbı, öksüz dosya). Yığın ayrımı: hayır (dört yol tek
+      `dist`, B4.9'un ölçümü ayrım gerektirmedi). Bulut: şimdilik yok.
+- [ ] **PRINCIPLES'ın beş "öneri, doğrulanmadı" satırı onaylansın mı? (§8h.)** Öneri: evet, toplu.
+- [ ] **Kanonik olmayan anahtar için hangi seçenek? (§8d ve RK18.)** Öneri: (a) ile (f): sayısal
+      biçim kanonikleşir ("07" 7 olur), çakışmada var olan kalır, çözülemeyeni Kontrol söyler,
+      hiçbir şey silinmez. RK18 ile tek dal.
+- [ ] **Parktaki RF4, RF7, RF13, RF14 ve RF19 parkta kalsın mı? (§8k.)** Öneri: evet.
+- [ ] **Sınıfın açık saati neyle sayılsın? (RK3.)** Öneri: kendi açık saati ile dersliğinin açık
+      saatinin kesişimi, her ekranda aynı.
+- [ ] **Kullanılabilirlik raporunun öteki önerileri (SD5).** Öneri: en küçük yazı 14 px ve süzgeç
+      çiplerinin `Süz` arkasına katlanması evet, gerisi hayır.
+- [ ] **Program'ın renk ölçütü Daha fazla menüsünde mi kalsın, şeride kendi düğmesi mi gelsin?
+      (B4.11, ölçüldü.)** Öneri: menüde kalsın, menünün maddesi "Renkler neye göre" adını
+      taşıyor, şerit zaten 1600 px'te dolu.
+- [ ] **Havuzda tek ve çift kartın 1'e 1,24'lük oranı için hangi çare? (B4.16, ölçüldü.)** (a)
+      kartı süreden boyamak, (b) süreyi genişlikten başka bir işaretle söylemek, (c) bırakmak.
+      Öneri: (a), ölçülerek.
+- [ ] **Okul bilgileri'nde Hakkında rayının iki başlığı (B2.2'nin kalanı).** A: olduğu gibi
+      (ikincil, 1,1 px kayık), B: ikisi de panel başlığı boyunda, `Sıfırla` kırmızı çizgili, fark 0.
+      Görüntüler `todo/p7-okul-simetri` worktree'sinde `scratch/p7/soru-hakkinda-*.png`. Öneri: B.
+- [ ] **2560 genişlikte sol sütuna tavan konsun mu? (B2.8.)** Kurallar'da etiket ile kutu arası
+      ~1270 px. Öneri: şimdilik hayır, babanın ekranı 1920.
+- [ ] **Öneri aramasının ayrı mutasyon koşusu haftalığa girsin mi? (RF3.)** Önce elle bir tam koşu
+      ölçülür (süresi bilinmiyor). Öneri: evet, ölçümden sonra ayrı bir adım olarak.
+- [ ] **112'nin üstündeki eski haftalık saat sessizce 112 oluyor (TB6).** Hiçbir haftada
+      yerleşemeyeceği için yerleşebilir bir şey kaybolmuyor. A: böyle kalsın, B: açılışta sayılıp
+      söylensin. Öneri: A.
 
 ### 8b · Babada
 
@@ -1337,7 +1462,9 @@ hem E2E testini ekle** — eski yedek açılmıyorsa veri kayıptır (tuzak 97).
       hangileri, listeden ne çıkarılacak
 - [ ] **36 rengi gözle sor**: dizerken iki satırı karıştırdığın oldu mu?
       ΔE eşiği sayıyı garanti eder, gözü değil
-- [ ] **Kenar çubuğu dar mı geniş mi kullanılıyor?**
+- [x] **Kenar çubuğu dar mı geniş mi kullanılıyor?**
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** Sadeleşme 3B'den beri kenar çubuğu yok, beş
+      görev sekmesi üst çubukta.
 - [ ] **Brave'de açık tema** — tuzak 14 çözülmüş sayılıyor ama **babanın
       Brave'inde GÖRÜLMEDİ**; hâlâ doğrulanmayı bekleyen bir varsayım
 
@@ -1356,7 +1483,7 @@ Envanter (refactorun Faz 0'ı) kaynağı okurken buldu. Bunlar davranış kusuru
 belge ile kod ayrılığı, yani refactor commit'lerine girmez. Envanterin kendisi ve
 önerilen sıra WORKLOG'un 2026-09-11 tarihli refactor girdisinde.
 
-- [ ] **Doğrulanacaklar.** Okuma sırasında bildirildi, kaynaktan tek tek açılmadı.
+- [x] **Doğrulanacaklar.** Okuma sırasında bildirildi, kaynaktan tek tek açılmadı.
       İlki 2026-09-26'da üretildi ve düzeldi: Dersler formunda Enter Dağılım düğmesinde
       listeyi açmıyor, dersi ekliyordu; listedeki seçenekte de öyle (liste bir portal'da ve
       React olayları portal üstünden satıra kabarıyor). Satırın Enter'ı artık düğmelere
@@ -1385,6 +1512,14 @@ belge ile kod ayrılığı, yani refactor commit'lerine girmez. Envanterin kendi
       özellik işi (RF15, §8k). `teacher.subject` maddesine üç yer eklendi: `pure/feasibility/`'in `lessonName`'i
       dersin ikinci branş bayrağını hiç okumuyor, `pure/constraints/`'in sınıf dolu cümlesi ve
       `pure/entities/`'in `entityWeek`'i de öğretmenin ilk branşını yazıyor.
+      **Yapıldı (2026-11-19, dal `todo/p6-ceviri`, yazıldı, birleşmedi):** RF15'in `t()` dizeleri
+      (tarama ve dört dilde gezinti, 19 yeni anahtar, `programLabel`, `clockStamp`),
+      `teacher.subject`'in üç yeri (`lessonName`, sınıf dolu cümlesi, `entityWeek`, artık dersin kendi
+      branşı) ve `updateClass` (sınıfın dersliği değişince yeni derslikte çakışan ya da dersliğin kapalı
+      saatine düşen bloklar sorudan sonra havuza, bildirim ve `Geri al` ile). Yeni bir i18n kapısı kodun
+      istediği her cümlenin dört dilde çevirisini ve JSX'te `t()` dışında Türkçe olmadığını soruyor.
+      Kalan iki madde ayrıldı: LessonEdit ile Dersler satırının ayrışması RK21, `initialBox`'ın
+      StrictMode'u RK22.
 - [x] **ESLint'in ilk raporundaki `exhaustive-deps` uyarıları (2026-09-11).** Dördü de araç
       commit'ine girmedi, çünkü bir bağımlılık listesini değiştirmek davranışı değiştirebilir.
       2026-09-11'de sınıflandırıldı, satır numaraları o günkü. `Program.tsx:506`, `drop`'un
@@ -1428,7 +1563,7 @@ belge ile kod ayrılığı, yani refactor commit'lerine girmez. Envanterin kendi
       Dosya reddedilir, ama localStorage'dan açılışta reddetmek programı açılmaz yapar. (d)
       Şema 15 ile `parseState`'te bir kerelik göç, (a) ya da (b)'nin kuralıyla. (e) Bırakılır,
       elle düzenlemenin bedeli olarak. (f) Kontrol bu anahtarları raporlar, veriye dokunulmaz.
-- [ ] **`e2e/exe.spec.ts` 248 bugün kırmızıya döndü, sebebi TARİH (2026-09-12).** Test
+- [x] **`e2e/exe.spec.ts` 248 bugün kırmızıya döndü, sebebi TARİH (2026-09-12).** Test
       `/2 Eylül 2026/` arıyor ve derleme damgası bugün `12 Eylül 2026` diyor, yani dize
       aranan deseni İÇERİYOR ve Playwright iki öğe bulup strict mode ihlali veriyor.
       Bir tarihi çapasız bir regex ile aramanın bedeli: test 2 Eylül'den 11 Eylül'e kadar
@@ -1449,13 +1584,18 @@ belge ile kod ayrılığı, yani refactor commit'lerine girmez. Envanterin kendi
       çok şey ölçüyor, çünkü artık tarihin duyurulan sürüme ait olduğunu da söylüyor.
       İki mutasyonla sınandı, ikisi de kırmızı: tohumdaki tarih bir gün ileri alındığında ve
       tarih hiç verilmediğinde. `e2e/exe.spec.ts` 10/10.
-- [ ] **Belge başında depoya dokunan bir tarayıcı eklentisi `file://`'da bayat açılış üretir
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** madde kendi metninde 2026-09-12'de kapandı,
+      desen sürüme bağlandı.
+- [x] **Belge başında depoya dokunan bir tarayıcı eklentisi `file://`'da bayat açılış üretir
       mi (2026-09-11).** Tuzak 108'in tetikleyicisi süitte `kapan.ts`'in başlangıç betiğiydi.
       Üründe belge başında depoya dokunan kod yok ve uygulama başlangıç betiği olmadan 780
       yenilemede bir kez bile bayat açılmadı. Bir eklentinin `document_start` betiği aynı yolu
       açabilir. Başlangıç betikli 800 turda her bayat açılış 3 sn içinde düzeldi ve kalıcı kayıp
       olmadı, ama boş görünen bir oturumda yapılan değişikliğin gerçek planın üstüne yazılıp
       yazılmadığı ölçülmedi.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** B7.30'un koruması bu yolu da kapsıyor:
+      açılışta boş okunan plan işaretli, işaretliyken her yazımdan önce anahtar yeniden okunuyor,
+      doluysa yazılmıyor. Koddan, bir eklentiyle ölçülmedi.
 
 ### 8e · Erişilebilirlik taramasının bıraktıkları (2026-09-12)
 
@@ -1487,7 +1627,7 @@ bu taramanın dışında, onu `renk.spec.ts` zaten daha iyi ölçüyor.
       `LimitBox` bir `aria-label` taşıyor (verilmezse `title`'ı), Dersler'de satırın adıyla. Ciddi
       seviye ve yukarıdaki maddenin akrabası: `title` bir ad üretir ama yalnız fare
       için görünür.
-- [ ] **`empty-table-header` · Program 6, Okul 2, Müsaitlik 2, Dersler 2, Ayarlar'da 2.**
+- [x] **`empty-table-header` · Program 6, Okul 2, Müsaitlik 2, Dersler 2, Ayarlar'da 2.**
       Kısmen (2026-11-15, `erisim/anlam`): listelerin tutamak ve işlem sütunları ile Zil ve
       günler'in onay sütunu ekran okuyucuya adlı ("Taşı", "İşlemler", "Ders günü"), Okul,
       Dersler ve Ayarlar 0. Kalan Program 6 (`Grid.tsx`'in köşesi ve gün bantlarının ayraçları)
@@ -1496,6 +1636,8 @@ bu taramanın dışında, onu `renk.spec.ts` zaten daha iyi ölçüyor.
       köşesi ve gün bandının ayraçları. Bunların çoğu **bilerek boş**, çünkü bir
       başlıkları yok. Karar: `scope` kaldırmak mı, `aria-hidden` mı, yoksa gerçekten
       bir ad vermek mi.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `e2e/erisim.spec.ts`'in `BILINEN` tablosu
+      boş (`{}`), yani Program ve Müsaitlik dahil bilinen bulgu kalmadı.
 - [x] **`heading-order` · Program'da 1, Çıktı'da 1.** Yapıldı (2026-11-15, `erisim/anlam`):
       Program'da ızgara ve havuz için görünmez birer h2, kâğıdın başlığı h2, boş Program, Kontrol
       ve Çıktı'nın da başlığı var. Havuzun 25 `section` bölgesi `div role="group"`. Kart panelinin ve baskı
@@ -1509,7 +1651,7 @@ bu taramanın dışında, onu `renk.spec.ts` zaten daha iyi ölçüyor.
       Ciddi seviye. Fareyle kaydırılan ama klavyeyle odaklanamayan bir kutu, yani
       içeriğinin bir kısmına klavyeyle hiç ulaşılamıyor. Çare `tabindex="0"`, ve
       havuzda bunun sürükleme ile etkileşimi ölçülmeden dokunulmaz (tuzak 13).
-- [ ] **E1 · Açık temada rozetler ve "Sil" düğmesi 7:1'e (2026-10-24, kullanıcı kararı).**
+- [x] **E1 · Açık temada rozetler ve "Sil" düğmesi 7:1'e (2026-10-24, kullanıcı kararı).**
       Liste satırında yazı her zeminde ve durumda en az 7:1 ([DESIGN.md](DESIGN.md),
       Erişilebilirlik), ve açık temada iki mürekkep bunu henüz tutmuyor. Ölçülen, boyanan
       renkten (`zebra-liste`): rozetler kendi zeminlerinde `ok` 4,84, `tight` 4,89,
@@ -1524,6 +1666,11 @@ bu taramanın dışında, onu `renk.spec.ts` zaten daha iyi ölçüyor.
       zeminlerindeki yazı için ayrı mürekkep (`--ok-ink`, `--warn-ink`, `--bad-ink`, açık
       temada 7,47 · 7,63 · 7,20), rozet, sağlık çipi ve sebep çubuğunda; `.badge` istisnası
       kalktı. Kalan: "Sil" (6,84) ve dağılım seçicisinin gerekçe satırı (5,54).
+      **Yapıldı (2026-11-19, dal `todo/p5-gorunur-kucuk`, yazıldı, birleşmedi):** yeni renk aranmadı,
+      2026-11-15'in mürekkepleri yetti: `.btn.danger` `--bad-ink` (kâğıtta 6,84'ten 9,24'e, zebrada
+      8,08), dağılım seçicisinin gerekçe satırı ve kapalı seçeneğin hover'ı `--warn-ink` (5,54'ten
+      8,64'e). Koyu temada değişmedi. `zebra.spec`'in `.btn.danger` istisnası kalktı, `renk.spec`
+      mürekkep çiftlerini iki temada 7:1 ölçüyor. Kalan iki küçük açık RK19 ve RK20.
 
 ### 8f · Test stratejisinden sıraya konanlar (2026-09-12)
 
@@ -1531,22 +1678,31 @@ Test turunun beşi yapıldı (mutasyon, şema örnekleri, değişmezler, erişil
 taraması, satır içi anlık görüntüler). Bu ikisi düşük öncelikli ve bilerek
 ertelendi.
 
-- [ ] **Performans bütçesi: ölçüm var, kapı yok.** `dist/index.html` boyutu ve açılış
+- [x] **Performans bütçesi: ölçüm var, kapı yok.** `dist/index.html` boyutu ve açılış
       süresi her turda ölçülüp WORKLOG'a yazılıyor ama hiçbir eşik aşıldığında kırmızıya
       dönmüyor, yani bir sürüm iki kat yavaşlayarak çıkabilir. Eşiğin kendisi ölçülerek
       seçilir, ve bugünkü değerin biraz üstüne konur: bugünkü değere yapışan bir bütçe her
       commit'te kırmızıya döner ve kapatılır.
-- [ ] **Fuzz: `import.ts` bozuk girdiyle.** Bozuk CSV, bozuk JSON, yarım UTF-8, çok
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** boyut kapısı var, `npm run boyut`
+      (`scripts/boyut.mjs` ve `size-limit`, ham ve brotli eşikle, `kontrol`'de). Açılış süresinin kapısı
+      bilerek yok, çünkü ölçüm gürültülü.
+- [x] **Fuzz: `import.ts` bozuk girdiyle.** Bozuk CSV, bozuk JSON, yarım UTF-8, çok
       büyük dosya. Excel'den yapıştırma ilk kurulumun ana yolu ve oraya gelen şey
       kullanıcının panosu, yani beklenen biçimde olmak zorunda değil. `parseState.ts`
       bozuk girdiye zaten bozuk girdiye `null` diyor ve testleri var; ölçülmemiş olan
       `import.ts`.
-- [ ] **`library.ts`'in üç boşluğu.** Aynı koşudan: (a) `renamePlan`, `setDraft` ve
+      **Yapıldı (2026-11-19, dal `todo/p1-veri-girdisi`, yazıldı, birleşmedi):** ikinci bir yapıştırma
+      üreteci (her kod birimi, yalnız vekiller, yarım UTF-8, hücrede tırnak ve ayırıcı, başlık
+      kelimeleri, sütun seçimi), 3000 koşuda yeşil. Fuzz bir hata buldu ve düzeldi: `teacherColumns`
+      ~125 000 satırın üstünde `RangeError` atıyordu.
+- [x] **`library.ts`'in üç boşluğu.** Aynı koşudan: (a) `renamePlan`, `setDraft` ve
       `removePlan`'ın üçünde de "yalnız adı geçen plan değişir" hiçbir yerde
       doğrulanmıyor, üçünde de koşulu `true` yapmak süiti yeşil bırakıyor; (b)
       `parseLibrary`'nin çöp kapıları: nesne olmayan bir üst düzey, boş bir `plans`
       dizisi, var olmayan bir plana işaret eden `activeId`; (c) `removePlan`'ın olmayan
       bir kimlikle çağrılması ve `uniquePlanName`'in boşluk kırpması.
+      **Yapıldı (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):** `library.test.ts` üçünü de
+      soruyor, 6/6 elle mutasyon kırmızı (activeId'nin tip kapısı eşdeğer mutant).
 - [ ] **Kalan 558 mutantı tek tek sınıflandır.** 769 hayatta kalanın 125'i mekanik
       desenle ayrıldı (erişilemeyen savunma, kullanılmayan yedek, `sanitize` sonrası ölü
       kapı) ve 86'sı `StringLiteral`. Geri kalan 558 okunmadı. Her biri ya ölçülmeyen bir
@@ -1568,7 +1724,7 @@ ertelendi.
       artık yoksa. **Yavaş olmak tek başına silme gerekçesi değil**; silmeden önce
       hızlandırma denenir (paylaşılan derleme, işçi sayısı, kendi tarayıcısını açan
       dosyaların azaltılması).
-- [ ] **On birinci belge kapısı adayı: TODO'nun canlı bölümünde aynı numara iki maddede.**
+- [x] **On birinci belge kapısı adayı: TODO'nun canlı bölümünde aynı numara iki maddede.**
       2026-09-12'de tarandı ve iki çakışma bulundu, ikisi de canlı bölümde: `B4.9` hem
       tahliye kurbanına hem Program açılışına, `B7.13` hem yedek dosya adına hem exe
       penceresine verilmişti. İkisi de numarayı daha çok atıfı olan tarafa bırakarak
@@ -1577,6 +1733,10 @@ ertelendi.
       koşu süresi. Kurulursa şekli belli: arşiv sınırının (`## §10`) üstünde kalan
       `**B<n>.<m>` başlıklarını toplar ve aynı numaranın iki kez geçtiği yeri söyler.
       Üçüncü bir çakışma çıkarsa bu madde kapıya dönüşür.
+      **Yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** üçüncü çakışma çıktı (SD9,
+      B7.37, B7.38, B7.39 ikişer maddede) ve madde kapıya döndü: `src/docs.test.ts` A13 arşiv çizgisinin
+      üstündeki her işaretli maddenin numarasının tek olduğunu soruyor. Dört numara ayrıldı (B7.44,
+      B7.45, B7.46, SD10). Tek harfli R serisi ve tablodaki RF'ler kapının dışında.
 
 ### 8i · Klasör turundan çıkanlar (2026-09-12)
 
@@ -1724,7 +1884,7 @@ bekledi, çünkü o düzeltmeler aynı dosyalara dokunuyor. O dal girdi (2026-10
 | 5 | platform/exe | `platform/{desktop,update}` | `platform/exe/` | `fix/veri-kaybi` (VK1, VK2) girdi, sırada |
 | 6 | pure/io | `pure/{parseState,bundle,library,import,sample}` | `pure/io/` | `fix/veri-kaybi` (VK1, VK2) girdi, sırada |
 | 7 | platform/search | `platform/{relaxPool,relaxWorker,relaxLog,useSolver}` | `platform/search/` | bitti (`refactor/search`); `relaxPool` paketin içinde |
-| 8 | adım 4 | `pure/{programs,programMask}`, `ui/{Program,Grid,LessonPool,Inspector,Suggestions,Check,steps,Print}` | `pure/program/`, `pure/paper/`, `ui/program/`, `ui/print/` | bitti (`refactor/program`); `programView` pure'un kökünde (döngü, ağaçta), teneffüs kesmesi birleşmedi (RK15) |
+| 8 | adım 4 | `pure/{programs,programMask}`, `ui/{Program,Grid,LessonPool,Inspector,Suggestions,Check,steps,Print}` | `pure/program/`, `pure/paper/`, `ui/program/`, `ui/print/` | bitti (`refactor/program`); `programView` pure'un kökünde (döngü, ağaçta); teneffüs kesmesi 2026-11-19'da öğretmen kâğıdında ızgaranınkine eşitlendi (RK15, dalda) |
 | 9 | adım 5 | `ui/Ribbon.tsx`, `ui/{ListTools,useRowOrder,CapacityRows,AddPanel}` | `ui/ribbon/`, `ui/lists/` | RF10, RF12, RF11 |
 | 10 | pure/relax | `pure/{relax,sat}.ts` | `pure/relax/` | RF1, mutasyon tabanından sonra; stryker, kapsam ve TESTPLAN aynı commit'te |
 | 11 | constraints ve entities | `pure/{constraints,entities}.ts` | `pure/constraints/`, `pure/entities/` | RF6, RF5; aynı liste kuralı |
@@ -1747,7 +1907,7 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
 
 **Refactor planı.** Adımlar sırayla, her biri bir öncekinin testleri yeşilken.
 
-- [ ] **Refactor adım 2 · RF2'nin ret sayısı, RF3 ve gecelik mutasyon tabanı.** Önce
+- [~] **Refactor adım 2 · RF2'nin ret sayısı, RF3 ve gecelik mutasyon tabanı.** Önce
       ayrı bir içerik commit'i: `RelaxResult`'ta düz bir `rejected` sayısı (aramanın
       kurduğu ama `verifySuggestion`'ın reddettiği hafta), ve `invariants.test.ts`'in
       öneri değişmezi her dünyada 0 bekliyor. Adım 6'dan buraya alındı (DECISIONS
@@ -1757,12 +1917,22 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       M3'ü yeni iddiayla kırmızı. Sonra `pure/relax/` ve `sat.ts`
       mutasyon ve kapsam listelerine girer, [TESTPLAN.md](TESTPLAN.md)'nin listesi aynı
       commit'te (A9 kapısı). Adım 1'e bağlı.
-- [ ] **Refactor adım 3 · RF18.** Ölü sınıflar (`.btn.link`, `.panel-grid`, `.subbar`,
+      **RF3 yarım (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):** öneri araması kendi
+      mutasyon koşusunda (`stryker.relax.config.mjs`, 12 dosya, `sat.ts` dahil, ve
+      `vite.mutasyon-relax.config.ts`) ve kapsam listesinde. Haftalık listeye eklenmedi, çünkü ölçüm
+      planı çürüttü: ortak koşuda "derslik darboğazı" enstrümante kodda kendi 120 s'ini aşıyordu (artık
+      Stryker altında atlanıyor). Kuru koşu yeşil (5092 mutant). Taban skoru koşulmadı, haftalığa
+      eklenip eklenmeyeceği §8a'da.
+- [x] **Refactor adım 3 · RF18.** Ölü sınıflar (`.btn.link`, `.panel-grid`, `.subbar`,
       `.suggestion-part`), okunmayan dört token, bayat yorum, ve belgelerin bayat
       cümleleri: ARCHITECTURE'ın Ribbon'a "iş mantığı yok" demesi, "Otomatik diz (N)"in N'ini
       `pure/entities/`'e vermesi ve çözücünün kendi denetimlerini eksik sayması, BUILD'in
       lint için "dört uyarı" demesi, DESIGN ile LAYOUT'un ölü sınıfları anlatması.
       `--ink` burada değil, RK1.
+      **Yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** `.panel-grid`, `.subbar`
+      ve `.suggestion-part` CSS'te zaten yoktu. `.btn.link` (üç kural), `--focus-ring` ve `--blur`
+      silindi, `--elev-0` ve `--fs-3xl` okunmuyor ama ölçek uçları olarak bilerek kaldı. Bayat cümleler
+      DESIGN, LAYOUT, BUILD ve ARCHITECTURE'da düzeldi. Ham −399 B, brotli −27 B, ekran aynı.
 - [x] **Refactor adım 4 · RF8, sonra RF9.** Önce karakterizasyon birim testleri, sonra
       iş mantığının saf katmana taşınması. Sonra öğretmen ve sınıf kâğıdının saf modeli.
       RF9 babanın gönderme isteğinin (B3.8) önkoşulu ve RF8'e bağlı.
@@ -1771,7 +1941,8 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       (`classSheet`, `teacherSheet`, `sheetHead`), `ui/print/Sheet.tsx` onu çiziyor. RF8'in
       Program dışındaki maddeleri (Ribbon, Check, Summary, Suggestions'ın satır süzgeci,
       CapacityRows) yapılmadı: bu tur Program'la sınırlıydı. Analizin `cellSpans`'i
-      yapılmadı, RK15.
+      yapılmadı, RK15. 2026-11-19'dan beri öğretmen kâğıdı günü ızgaranın yürüyüşüyle kesiyor
+      (`teacherDayCut`, RK15, dal `todo/p4-kagit-izgara`, birleşmedi).
 - [ ] **Refactor adım 5 · RF12, RF10, RF11, RF20.** Liste ekranlarının iskeleti, şeridin
       sekme başına bölünmesi, tercih aynalarının React'in `useSyncExternalStore`'u ile
       kalkması, `theme.ts`'in çift adları. RF10 RF8'e, RF20 RF11'e bağlı. RF20'nin
@@ -1780,21 +1951,33 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       App; App'e dokunmayan yarısı (`readDock`, `writeDock`, `readDockHeight`,
       `writeDockHeight`, `applyRibbonAuto`, `readIntroSeen`) tek başına dosyayı yarı yarıya
       iki biçimde bırakırdı, yapılmadı.
-- [ ] **Refactor adım 6 · RF2'nin kalan maddesi, sonra RF1.** Taşımadan önce bir içerik
+      2026-11-19 triyajı: RF10 yapılmış (`ui/ribbon/` sekme başına bir dosya). RF11, RF12 ve RF20 açık
+      ve büyük iş: `App.tsx` çakışma mıknatısı, bileşen bölmesi baytı büyütüyor.
+- [x] **Refactor adım 6 · RF2'nin kalan maddesi, sonra RF1.** Taşımadan önce bir içerik
       commit'i: boş ızgarada her blok için SAT kodlamasının izin verdiği başlangıçlar
       `blocker()`'ınkilerle aynı küme. Bugün `pure/relax/`'ten bir dışa aktarım istiyor. RF2'nin
       öteki maddesi, ret sayısı, adım 2'ye alındı (2026-10-09). Sonra `pure/relax/`'in
       modüllere taşınması. Adım 1 ve 2'ye bağlı.
-- [ ] **Refactor adım 7 · RF5 ve RF6.** `pure/entities/` ile `pure/constraints/`'in yalnız
+      **Yapıldı (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):**
+      `src/pure/relax/starts.test.ts`: 400 rastgele küçük dünyada boş ızgarada SAT modelinin
+      başlangıçları `blocker()`'ın kabul ettikleriyle aynı küme, ikinci test sekiz ret sebebinin
+      üreteçte görüldüğünü soruyor. 5/5 elle mutasyon kırmızı, gerçek sapma bulunmadı. RF1 daha önce
+      yapılmıştı (`pure/relax/` 15 modül, 2026-10-24).
+- [x] **Refactor adım 7 · RF5 ve RF6.** `pure/entities/` ile `pure/constraints/`'in yalnız
       taşımayla bölünmesi. `buildIndex`, `occupy` ve `vacate` yerinde ve olduğu gibi kalır.
       Mutasyon listesinin yolları aynı commit'te.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** 2026-10-24'te `refactor/moduller`'de
+      yapılmış: `pure/entities/` 17 ve `pure/constraints/` 17 dosya, ikisi de `index.ts`'li.
 - [ ] **Park: RF4, RF7, RF13, RF14, RF19.** Gerekçeleri DECISIONS 2026-10-08.
+      Parkın sürmesi bir Alp kararı, öneri evet (§8a).
 
 **Refactor dışı kusurlar.** Hiçbiri refactor dalında düzeltilmez.
 
-- [ ] **RK1 `--ink` hiçbir yerde tanımlı değil.** `src/styles.css`'in dört kuralı
+- [x] **RK1 `--ink` hiçbir yerde tanımlı değil.** `src/styles.css`'in dört kuralı
       (4196, 4213, 4242, 6407) `color: var(--ink)` okuyor, değişken ne CSS'te ne kodda
       tanımlı, yani renk kalıtılana düşüyor. Okundu, ekranda görülmedi. Özellik dalı.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `src/` altında `var(--ink)` okuyan kural
+      yok (yalnız `styles.test.ts`'in yorumu).
 - [x] **RK2 Önceden bozuk bir ilişkide öneri sessizce boş dönüyor.** **Düzeldi (2026-10-24,
       `rk2-bozuk-iliski`):** iki ders aynı güne sabitlenmişse (`pinnedRelationBreaches`,
       `rules.ts`) öneri araması başlamıyor, panel sebebi tek cümleyle söylüyor, Kontrol'de bir
@@ -1805,12 +1988,14 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       ilişkisi çiğnenmiş haftayı reddediyor. İki ders sabitliyse sonuç 0 öneri, oysa bir
       öğretmen saati açmak haftayı kuruyor (analizin kopyasında ölçüldü). Karar verildi:
       kendiliğinden çözülmez, panel ve Kontrol tek cümleyle söyler. Özellik dalı.
-- [ ] **RK2b Gizlenen satır ya da gündeki bozuk ilişki de aramayı boş döndürüyor (2026-10-24,
+- [x] **RK2b Gizlenen satır ya da gündeki bozuk ilişki de aramayı boş döndürüyor (2026-10-24,
       `rk2-bozuk-iliski`'in incelemesi).** `preservedPlacements` sabitlerin yanında Program'da
       gizlenen öğretmen ve sınıf satırlarının ve günlerin hücrelerini de her geçişte tutuyor; ilişkili
       iki ders gizli bir günde aynı gündeyse arama RK2'deki gibi bir dakika sonra sessizce boş
       dönüyor. Çare RK2'nin yüklemi `fixedCells(from, false, exclusions)` üstüne kurulup gizli durum
       için ayrı bir cümle. Koddan, ölçülmedi.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** K7 (DECISIONS 2026-11-16) geçici görünümü
+      ve çözücünün `exclusions`'ını kaldırdı, gizlenen satır ya da gün yok.
 - [ ] **RK3 Kapalı saatin iki tanımı. Karar bekliyor.** Program'ın satır başı sınıfın
       ya da dersliğinin kapalı saatini sayıyor (`Program.tsx` 307), `openHours` yalnız
       varlığın kendi saatini (`pure/entities/availability.ts` 32). Sınıflar listesinin "Ders saati" sütunu
@@ -1822,15 +2007,24 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       ayrı. Okundu, ölçülmedi. 2026-11-19 (`cila/gece`): iki yerin bildirimi artık aynı sayıyı söylüyor, soruları
       hâlâ ayrı. Kapandı (2026-11-19, `cila/gece-2`): kişi sayfası da `transferLesson`'ın önizlemesinden soruyor,
       soru ve bildirim cümleleri tek yerde (`handQuestion`, `handNotice`).
-- [ ] **RK5 Müsaitlik boyamasında her yeni hücre tabloyu yeniden çiziyor olabilir.**
+- [x] **RK5 Müsaitlik boyamasında her yeni hücre tabloyu yeniden çiziyor olabilir.**
       `common/AvailGrid.tsx` (eskiden Müsaitlik sekmesinde) sürükleme sırasında her `pointerenter`'da `setPending`
       çağırıyor, tuzak 1'in kuralına aykırı görünüyor. Önce babanın verisinde ve iki
       motorda ölçülür (tuzak 105, 141). Okundu, ölçülmedi.
-- [ ] **RK6 `.main`'in sekme solması büyük ihtimalle koşmuyor, ve test bunu görmüyor.**
+      **Ölçüldü, gerek yok (2026-11-19, dal `todo/p4-kagit-izgara`, yazıldı, birleşmedi):** adsız tam
+      dolu kursta 72 hücre fareyle boyandı. Chromium 4× yavaş işlemcide hücre başına medyan 2,4 ile 3,4
+      ms, p95 3,2 ile 8,5 ms, en çok bir kez 42 ms. Firefox'ta medyan 1 ile 2 ms. Boyama her turda
+      görünen bütün hücreleri boyadı, Pointer Events kullanıldığı için tuzak 1'in kopması yok. Kod
+      değişmedi, babanın verisinde ölçülmedi.
+- [~] **RK6 `.main`'in sekme solması büyük ihtimalle koşmuyor, ve test bunu görmüyor.**
       `src/styles.css` 1664 ile DESIGN'ın cümlesi `<main>`'in `key={tab}` taşıdığını
       söylüyor, `App.tsx` onu `<Activity>` için bilerek kaldırdı. `e2e/hareket.spec.ts` 84
       koşan herhangi bir animasyonu kabul ediyor, panel girişleri de sayılıyor. Okundu,
       ölçülmedi. Belge yarısı adım 3'te (RF18).
+      **Belge yarısı yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** DESIGN ve
+      `styles.css`'in yorumu artık `<main>`'de `key={tab}` olmadığını, `@starting-style`'ın yalnız
+      açılışta koştuğunu ve sekme değişince solma olmadığını söylüyor. Kalan: kod yarısı ve
+      `e2e/hareket.spec.ts` 87.
 - [x] **RK7 `relax.test.ts`'in süresi yeniden ölçülsün.** [TESTPLAN.md](TESTPLAN.md)
       "yaklaşık 45 saniye" diyor. 2026-10-08'de `npm test`'in içinde 136,8 saniye (yardımcı
       ajanlar koşarken) ve 155,8 saniye (`performance` profili, başka bir oturum açıkken),
@@ -1840,12 +2034,15 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       Kapandı (2026-10-09, hız oturumu): dört gerçek veri testi iki dosyaya ayrıldı. CI'da
       `relax.test.ts` 234–317 s'den 7,3 s'ye, iki yeni dosya 131 ve 109 s yan yana, birim
       adımı 237–320 s'den 146 s'ye (WORKLOG). TESTPLAN'ın cümlesi sayısız düzeldi.
-- [ ] **RK10 Dört belgenin tarif satırı CLAUDE.md'dekiyle aynı cümle değil.** CONVENTIONS
+- [x] **RK10 Dört belgenin tarif satırı CLAUDE.md'dekiyle aynı cümle değil.** CONVENTIONS
       "Her `docs/` dosyası başlığının hemen altında tek cümlelik bir ... satırı taşır, ve
       CLAUDE.md'deki yönlendirme satırı aynı cümledir" diyor. Tutmayanlar: `ASC.md`,
       `ROBODERS.md`, `TODO.md`, `plan-v0-arsiv.md` (2026-10-09, iki ayrı sayımda aynı
       dört dosya). Düzeltilmedi. Düzelince bir belge kapısı yeşil doğabilir.
-- [ ] **RK11 Kural belgelerinde 182 çizgi.** CONVENTIONS "Uzun çizgi ve kısa tire
+      **Yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** ASC ve ROBODERS'in başlık
+      altına CLAUDE.md'nin cümlesi geldi, plan-v0-arsiv'de CLAUDE.md belgenin cümlesine döndü.
+      TODO.md'nin satırı `todo/p9-belgeler`'da eklendi, CLAUDE.md'deki cümle küçük harfle başlıyor.
+- [x] **RK11 Kural belgelerinde 182 çizgi.** CONVENTIONS "Uzun çizgi ve kısa tire
       kullanılmıyor" diyor. `docs/*.md`'nin kural belgelerinde, kod blokları ve ters tırnak
       dışında, 153 uzun çizgi ve 29 kısa tire (2026-10-09): `ASC.md` 118 ve 5, `ROBODERS.md`
       28 ve 2, `DENETIM.md` 0 ve 13, `TRAPS.md` 2 ve 6, `LAYOUT.md` 0 ve 2, `PRINCIPLES.md`
@@ -1853,6 +2050,9 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       yardım kopyalarında 104 ve 48 (11 dosya), `README.md`'de 10 uzun çizgi; kuralın
       bunları kapsayıp kapsamadığı karar bekliyor (kopyalar kaynak metin, README vitrin ve
       İngilizce). Düzeltilmedi.
+      **Yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** ASC (117), ROBODERS (28),
+      BUILD (2) ve TRAPS'ta (2) uzun çizgi kalmadı. Kapsam kararı CONVENTIONS'ta: yalnız kural
+      belgeleri, `docs/asc/`'deki kopyalar, README ve tarihli kayıtlar dışarıda, aralık çizgisi kalır.
 - [~] **RK12 `npm run lint`'e `--max-warnings 0`.** 2026-10-09'da üç `exhaustive-deps`
       uyarısından ikisi kapandı: `Commands.tsx`'te gereksiz `ui` bağımlılığı çıktı (değeri
       hiçbir yerde okunmuyordu), `App.tsx`'te komut listesinin bağımlılığına gerekçeli bir
@@ -1876,7 +2076,7 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
 
 - RK14 §7'de, B7.27'nin arkasında (2026-10-10, sıra Alp'in).
 
-- [ ] **RK15 Aynı saatte iki sınıfa yazılmış bir öğretmenin kâğıdı bir hücre fazla basıyor.**
+- [x] **RK15 Aynı saatte iki sınıfa yazılmış bir öğretmenin kâğıdı bir hücre fazla basıyor.**
       Izgara teneffüste bloğu öğretmenin satırında yürüyerek keser (`ui/program/Grid.tsx`
       123), kâğıt her saatin kendi sınıfının bloğuna bakar (`pure/paper/cut.ts` 29; ölçüldüğü
       gün Print bileşeninin içindeydi). Bir öğretmenin 510'daki iki
@@ -1886,16 +2086,46 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       ikisi aynı hücreleri çiziyor: el yapımı dünyada ve tam dolu kursun dizili haftasında
       ölçüldü (`src/ui/program/programScreen.test.tsx`, 2026-10-10, `refactor/program`). Bu yüzden iki
       algoritma birleşmedi. Düzeltilmedi: dal davranış değiştirmez.
-- [ ] **RK16 `i18n.test.ts`'in ölü anahtar taraması sözlükleri de kaynak sayıyor.** Taramanın
+      **Yapıldı (2026-11-19, dal `todo/p4-kagit-izgara`, yazıldı, birleşmedi):** `pure/paper/cut.ts`'in
+      `teacherDayCut`'ı öğretmen kâğıdının gününü ızgaranın yaptığı gibi öğretmenin satırında yürüyerek
+      kesiyor, sınıf kâğıdı `cellSpan` ile aynen kaldı. `programScreen.test.tsx`'in RK15 testi artık
+      kâğıt ile ekranın aynı olduğunu soruyor, yeni bir test alttaki ders de bloksa kâğıdın sütun
+      kaybetmediğini; düzeltme geri alınınca ikisi de kırmızı.
+- [x] **RK16 `i18n.test.ts`'in ölü anahtar taraması sözlükleri de kaynak sayıyor.** Taramanın
       süzgeci `./lang/` ile başlayan yolu dışarıda bırakıyor, ama sözlükler `leaf/lang/`'a
       taşındığından beri hiçbir anahtar o önekle başlamıyor, yani bir anahtar yalnız kendi
       sözlüğünde geçtiği için "kullanılıyor" sayılabilir ve ölü anahtar yeşil kalır. Okundu,
       bir mutasyonla ölçülmedi. 2026-10-24'teki test taşıması globun kökünü `src/`'de tuttu ve
       süzgece dokunmadı, yani durum taşımadan önceki gibi. Düzeltme ayrı bir dalın işi.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** `leaf/lang/i18n.test.ts`'in süzgeci
+      `./(en|de|es|fr).ts`'i dışarıda bırakıyor, yani sözlükler kaynak sayılmıyor.
 - [ ] **RK18 `sanitize` placements anahtarını gevşek okuyor (denetim 2026-11-19).** `parseKey`
       ile `Number()` boş ya da boşluklu parçayı sayı sayıyor (`c1||0` gün 0, `c1| 1|1` gün 1).
       Soru çözüm saatleri `soru-cozum/cekirdek`'te sıkı okumaya geçti (`STUDY_KEY`, değer yalnız
       `1`); placements o daldan önce de böyleydi, dokunulmadı. Düzeltme ayrı bir dalın işi.
+      Karar §8d'nin kanonik anahtar sorusuyla tek (§8a).
+
+**2026-11-19 gecesinin paketlerinden kalanlar.** Beşi de küçük, ve hiçbiri veri kaybı değil.
+
+- [ ] **RK19 Koyu temada seçili satırda "Sil" 7:1'in altında olabilir (2026-11-19, E1'in
+      kalanı).** Koyu temada `--bad` `--accent-bg` üstünde 6,45. Seçili satırda bugün "Sil"
+      görünmüyor, bu yüzden ölçülmedi. Önce satırda gerçekten çıkıp çıkmadığı bakılır, çıkıyorsa
+      `--bad-ink` (dal `todo/p5-gorunur-kucuk`).
+- [ ] **RK20 Varlık sayfasının "sıkışık" satırında başlık 4,89 (2026-11-19, E1'in kalanı).**
+      `.sheet-facts > div.tight dt` hâlâ `--warn`'u `--warn-bg` üstünde okuyor, liste satırı değil
+      ama aynı 7:1 hedefinin dışında kalan tek yer. Çare adayı `--warn-ink` (dal
+      `todo/p5-gorunur-kucuk`).
+- [ ] **RK21 Dersler satırı ile `LessonEdit` günlük sınırın geri düşüşünde ve `blockCeiling`
+      çağrısında ayrışıyor (2026-09-11, §8d'nin "Doğrulanacaklar"ından ayrıldı).** Okuma sırasında
+      bildirildi, kaynaktan açılmadı. Önce iki yolun aynı derste farklı sınır gösterdiği bir durum
+      kurulur, sonra gerileme testiyle tek yardımcıya bağlanır.
+- [ ] **RK22 `initialBox` StrictMode altında yedek zincirini iki kez döndürüyor olabilir (2026-09-11,
+      §8d'den ayrıldı).** Okuma sırasında bildirildi, ölçülmedi. StrictMode yalnız geliştirme
+      kipinde iki kez çağırıyor, yani babanın dosyasını etkilemesi beklenmez; önce geliştirme
+      sunucusunda zincirin iki kez dönüp dönmediği sayılır.
+- [ ] **RK23 Kişi sayfasının sınır kutuları kişiyle anahtarlanmamış (2026-11-19, P1'in
+      incelemesi).** `InspectorSheet`'in `LimitBox`'ları kişi değişince yeniden kurulmuyor, yani
+      yazılıp çıkılmamış bir değer bir sonraki kişide görünebilir. Eski ve düşük, ölçülmedi.
 
 **Yapılandırma ve depo düzeni (2026-10-24, `refactor/moduller`).**
 
@@ -1905,17 +2135,22 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       `package.json` ve belgeler yolları okuyor, ve yayın zinciri ancak gerçek bir yayın
       provasıyla (`npm run yayinla -- --kuru`, `surum.yml` elle) doğrulanır. Refactor turunun
       kapsamı dışında bırakıldı (kullanıcının ek talimatı).
-- [ ] **RF22 `src/fixtures/` için bir yer kararı.** Şema fikstürleri ve tam dolu kurs testlerin
+- [x] **RF22 `src/fixtures/` için bir yer kararı.** Şema fikstürleri ve tam dolu kurs testlerin
       yanına alınmadı: tek dosya demetine gömülen varlıkların ve fikstürlerin yolu riskli, ve
       beş test onları `join(import.meta.dirname, '../../fixtures')` ile, biri kökten
       (`src/fixtures/...`) okuyor. Karar: `src/`'nin kökünde mi kalsın, en çok okuyan
       `pure/io/`'nun yanına mı. Refactor turunun kapsamı dışında.
-- [ ] **RF23 Kökte bilerek kalan dosyalar.** `ui/main.tsx` (`index.html` ve `favicon.mjs`
+      **Yapıldı (2026-11-19, dal `todo/p2-belge-css`, yazıldı, birleşmedi):** `src/fixtures/` kökte
+      kalır, gerekçesi [ARCHITECTURE.md](ARCHITECTURE.md)'de (testler yolla okuyor, tek dosya demetine
+      gömülen varlık riski).
+- [x] **RF23 Kökte bilerek kalan dosyalar.** `ui/main.tsx` (`index.html` ve `favicon.mjs`
       yolunu anıyor), `platform/changelog.ts` (yayın betikleri ve `surum.yml`),
       `platform/update.ts` (`SITE_ADRESI`, turun sert sınırı) ve `leaf/raw.d.ts` (`docs.test.ts`'in
       bir iddiası) katmanlarının kökünde; `katman-koku-*` kuralları ilk üçünü adıyla muaf
       tutuyor. Taşımak kök yapılandırmaya, yayın betiklerine ya da bir test iddiasına dokunmak
       demek; her biri ayrı bir kararla.
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** dördünün de kökte kalma gerekçesi DECISIONS
+      2026-10-24'te adıyla yazılı.
 
 **Birleşmeden sonraki bileşen bölmeleri (2026-10-24, kullanıcının kararı).** Her biri
 `main`'den açılan kendi dalında; dal bölmenin `dist/index.html`'e maliyetini ölçer, ve
@@ -2042,36 +2277,54 @@ testi o commit'te sıradan bir teste döner.
       yazılmıyor ve geri dönülen oturum yedek zincirini döndürmüyor (inceleme: yazılınca okunamayan
       planın sağlam yedeği üçüncü açılışta zincirden düşüyordu). Testleri
       `src/platform/storage/okunamayan.test.tsx` (beşi ve çok oturumlu yedek testi önce kırmızı).
-- [ ] **RK17 Bir planın metni JSON bile değilse klasöre hiç yazılmıyor (2026-10-24, `tb1-acilis`'in
+- [x] **RK17 Bir planın metni JSON bile değilse klasöre hiç yazılmıyor (2026-10-24, `tb1-acilis`'in
       incelemesi).** `useFolder.ts`'in `withUnreadable`'ı okunamayan planı pakete koyamayınca bütün
       yazımı bırakıyor ve durum "bekliyor"da kalıyor; okunabilen plana geri dönülen oturumlarda
       yapılan iş klasöre inmiyor, profil silinirse kaybolur. `main`'den gelen davranış; çaresi metni
       pakete ham koymak ya da ekranda "klasöre yazılmıyor" demek. Koddan ve incelemenin denemesinden.
       İncelemenin bulduğu, TB1'den eski bir delik B7.44'te.
-- [ ] **TB2 `LimitBox`'ın üst sınırı klavyeyle aşılıyor (2026-10-09).** Kutu `max=16` taşıyor
+      **Bayat, kapandı (2026-11-19 triyajı, kanıt koddan):** çare "ekranda söylemek" oldu (B7.44,
+      `veri/koruma`): `useFolder.ts`'in `withUnreadable`'ı yazamadığı planı `broken` olarak döndürüyor
+      ve klasör satırı planın adıyla kırmızı söylüyor.
+- [x] **TB2 `LimitBox`'ın üst sınırı klavyeyle aşılıyor (2026-10-09).** Kutu `max=16` taşıyor
       ama `onBlur` yalnız alt sınırı kırpıyor: 40 yazılınca `onSet(40)` (analizin bileşen
       denemesi, gerçek Chromium). Günde en fazla 40 saat kabul ediliyor. Veri kaybı değil.
-- [ ] **TB3 `npm run kapsam` `library.ts`'i yüzde 50 ölçüyor (2026-10-09).** Raporun
+      **Yapıldı (2026-11-19, dal `todo/p1-veri-girdisi`, yazıldı, birleşmedi):** `onBlur` 1 ile 16
+      arasında bir tam sayı ya da boş kabul ediyor, kutu tuttuğunu gösteriyor (`LimitBox.test.tsx`,
+      düzeltmesiz üçü kırmızı). Eşi Kurallar'ın altı sayı kutusu `todo/p4-kagit-izgara`'da aynı yoldan 0
+      ile 16 arasına kırpılıyor (`Rules.test.tsx`).
+- [x] **TB3 `npm run kapsam` `library.ts`'i yüzde 50 ölçüyor (2026-10-09).** Raporun
       "kapsanmadı" dediği on iki fonksiyonun hepsinin geçen testi var (`library.test.ts`).
       Ölçüm kusuru; aday sebep aynı test dosyasının `import.meta.glob('./**/*.ts', { query:
       '?raw' })`'si. TP24'ün tabanı bundan önce çözülmeli, yoksa yanlış sayıyı dondurur.
+      **Yeniden üretilemedi (2026-11-19, dal `todo/p3-test-agi`, yazıldı, birleşmedi):** bütün süitle
+      `library.ts` fonksiyon %100, satır %100, deyim %98,75, `?raw` globu yerinde. TESTFINDINGS'te
+      kayıt, `vite.config.ts` değişmedi. TP24'ün tabanı artık alınabilir.
 - [x] **TB4 `useRowOrder.tsx`'in eksik bağımlılık uyarısı (2026-10-09).** `t` `useCallback`'in
       bağımlılıklarında yoktu (`npm run lint`'in tek uyarısı). Analiz sırasında `main`'de
       düzeldi (b84ab3e, "Kanca: liste tutamağı dil değişince yeni dilde").
 - [→] **TB5 `useHttpsScheme` sabitlenmemiş (2026-10-09).** Exe'nin verisi
       `http://tauri.localhost` kökeninde; ayar bir gün `true` olursa köken değişir ve veri
       görünmez olur. `fix/veri-kaybi` dalında sabitleniyor (K9).
-- [ ] **TB6 Bir dersin haftalık saati anlamsız bir sayıyla kabul ediliyor (2026-10-09).** Aynı
+- [x] **TB6 Bir dersin haftalık saati anlamsız bir sayıyla kabul ediliyor (2026-10-09).** Aynı
       fuzz yoklaması, sonra elle: `weeklyHours` −5 ya da 10⁹ taşıyan bir ders olduğu gibi
       açılıyor (2,5 ise 3'e yuvarlanıyor), dosya reddedilmiyor.
       Test TP4'te "BİLİNEN KUSUR".
-- [ ] **TB9 Yapıştırılan haftalık saatin üst sınırı yok (2026-10-09).** `parseLessons` saati
+      **Yapıldı (2026-11-19, dal `todo/p1-veri-girdisi`, yazıldı, birleşmedi):** `clampWeeklyHours`
+      (`leaf/model/blocks.ts`) haftalık saati 1 ile max(7×16, gün×saat) arasına kırpıyor: okuyucuda,
+      `sanitize`'da ve ders eklerken ya da düzenlerken. Ders hiç düşmüyor, hafta küçülünce saat düşmüyor
+      (tuzak 5). Yukarıdaki "BİLİNEN KUSUR" artık sıradan bir test. 112'nin üstündeki eski bir değerin
+      sessizce 112 olması bir not, §8a'da.
+- [x] **TB9 Yapıştırılan haftalık saatin üst sınırı yok (2026-10-09).** `parseLessons` saati
       yalnız pozitif ve tam sayıya çeviriyor; blok listesini ondan kuruyor
       (`Array(saat / blok)`). 100 000 saat kabul ediliyor, 10 milyonda beş milyonluk bir dizi
       (22,7 ms, kirli). Fuzz bunu kendiliğinden buldu: üreteç onaltılık ve üslü yazımlarla
       (`Number`'ın kabul ettiği) dev bir sayı üretti ve koşu dakikalarca sürdü. Bir hafta en
       çok gün × saat kadar saattir. Test `src/pure/io/fuzz.test.ts`'te "BİLİNEN KUSUR". TB6'nın
       yapıştırma tarafındaki eşi.
+      **Yapıldı (2026-11-19, dal `todo/p1-veri-girdisi`, yazıldı, birleşmedi):** `parseLessons` 7×16'nın
+      üstündeki saati okumuyor, satır var olan "saat okunamadı" uyarısıyla atlanıyor. Fuzz'un "BİLİNEN
+      KUSUR"u sıradan bir test.
 - [~] **TB7 Kapanan sekmenin son değişikliği klasöre inmiyor (2026-10-09).** Klasör (sitede
       Dosya Sistemi Erişimi, exe'de Belgeler) son değişiklikten 2 s sonra yazılıyor; araya giren
       kapanışı `useFolder.ts`'in `beforeunload` flush'ı karşılamalı, ama flush eşzamansız bir
