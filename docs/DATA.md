@@ -61,6 +61,7 @@ Alanların anlamı:
 - `Teacher.color` ve `ClassGroup.color` paletin indeksi, bir hex değer değil.
 - `ClassGroup.roomId` sınıfın sabit dersliği. `null` ise derslik çakışması denetlenmez.
 - `ClassGroup.maxSameLessonPerDay` ve `Lesson.maxPerDay` günlük sınırın katmanları, `null` bir üstteki katmanı kullan demek.
+- `Lesson.weeklyHours` 1'den küçük olamayan bir tam sayı. Üst sınırı `WEEK_CEILING` (7 gün × 16 saat, ayarların kurabileceği en büyük hafta) ya da haftanın kendi gün × saati, hangisi büyükse; okuyucu, `sanitize()` ve ders düzenleme bu aralığa kırpar, ders hiç düşmez (`clampWeeklyHours`, TODO TB6). Sınır bilerek haftanın kendi boyu değil: hafta küçülüp program yeniden açılınca sığmayan her dersin saati düşer, hafta büyüyünce geri gelmezdi (tuzak 5).
 - `Lesson.blocks` birden uzun blokların listesi, büyükten küçüğe. Her eleman 2 ya da 3, toplamı `weeklyHours`'u geçmez, kalanı tek saat: 9 saat ve `[3, 2]` 3+2+1+1+1+1 demek. Karar veren tek yer `blocks.ts`'teki `clampBlocks`.
 - `answers`, babanın öneri paneline verdiği cevaplar (TODO B5.11):
   - `accepted`: "Olur" dediği değişiklikler. Sonraki arama onları yapılmış sayar ve bedel saymaz.

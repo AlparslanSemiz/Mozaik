@@ -8,6 +8,7 @@ import {
   type State,
   type Teacher,
   clampBlocks,
+  clampWeeklyHours,
   hasTwoSubjects,
   parseKey,
   cleanEmail,
@@ -60,16 +61,22 @@ export function sanitize(d: State): State {
   // a placement pointing at a deleted lesson, and it is cleaned in the same
   // place for the same reason.
   const twoSubjects = new Set(d.teachers.filter(hasTwoSubjects).map((t) => t.id));
+  //
+  // And the weekly hours themselves: a file can say −5 or 10⁹ (TODO TB6). They
+  // are clamped, never the lesson dropped, and the ceiling does not follow the
+  // week's size, so a smaller week lowers nothing (`clampWeeklyHours`).
+  const slots = dayCount * hourCount;
   const lessons = kept.map((x) => {
-    const blocks = clampBlocks(x.weeklyHours, x.blocks);
+    const weeklyHours = clampWeeklyHours(x.weeklyHours, slots);
+    const blocks = clampBlocks(weeklyHours, x.blocks);
     const second = x.second && twoSubjects.has(x.teacherId);
     const sameBlocks =
       Array.isArray(x.blocks) &&
       blocks.length === x.blocks.length &&
       blocks.every((b, i) => b === x.blocks[i]);
-    if (sameBlocks && second === x.second) return x;
+    if (sameBlocks && second === x.second && weeklyHours === x.weeklyHours) return x;
     changed = true;
-    return { ...x, blocks, second };
+    return { ...x, weeklyHours, blocks, second };
   });
   const lessonById = new Map(lessons.map((x) => [x.id, x]));
 

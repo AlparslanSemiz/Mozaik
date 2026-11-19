@@ -5,6 +5,7 @@ import {
   type Lesson,
   type State,
   clampBlocks,
+  clampWeeklyHours,
   lessonSubject,
   subjectKey,
   teacherSubjects,
@@ -16,6 +17,9 @@ import { newId } from './identity';
 
 // ------------------------------------------------------------------- lesson
 
+/** The week's own hours, the floor `clampWeeklyHours` never cuts below. */
+const slotsOf = (d: State) => d.settings.days.length * d.settings.hours.length;
+
 export function addLesson(
   d: State,
   // `second` is optional for the same reason `gender` is on addTeacher: every
@@ -23,7 +27,7 @@ export function addLesson(
   // teacher's only subject — is the one a missing field should mean.
   fields: Omit<Lesson, 'id' | 'maxPerDay' | 'second'> & { second?: boolean },
 ): State {
-  const weeklyHours = Math.max(1, Math.round(fields.weeklyHours));
+  const weeklyHours = clampWeeklyHours(fields.weeklyHours, slotsOf(d));
   const created: Lesson = {
     id: newId(),
     classId: fields.classId,
@@ -41,9 +45,11 @@ export function updateLesson(d: State, id: Id, fields: Partial<Lesson>): State {
   const lessons = d.lessons.map((x) => {
     if (x.id !== id) return x;
     const merged = { ...x, ...fields, id };
-    // Raising the hours leaves the blocks alone; lowering them can force the
-    // shape to shrink, and the clamp is the one place that says by how much.
-    return { ...merged, blocks: clampBlocks(merged.weeklyHours, merged.blocks) };
+    // A typed 10⁹ is clamped like a file's (TODO TB6). Raising the hours
+    // leaves the blocks alone; lowering them can force the shape to shrink,
+    // and the clamp is the one place that says by how much.
+    const weeklyHours = clampWeeklyHours(merged.weeklyHours, slotsOf(d));
+    return { ...merged, weeklyHours, blocks: clampBlocks(weeklyHours, merged.blocks) };
   });
 
   // If the SPLIT changed, the placed blocks are the wrong lengths and the

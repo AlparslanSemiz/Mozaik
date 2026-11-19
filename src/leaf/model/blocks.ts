@@ -23,6 +23,29 @@ export const MAX_BLOCK = 3;
 export const BLOCK_SIZES = [3, 2] as const;
 
 /**
+ * The most hours a week holds under any settings the program offers: seven
+ * days of sixteen hours (`hourLabels` stops at 16). TODO TB6.
+ */
+export const WEEK_CEILING = 7 * 16;
+
+/**
+ * A lesson's weekly hours as a count a week can hold: a whole number, at
+ * least 1, and at most the larger of `WEEK_CEILING` and `slots` (the week's
+ * own days × hours). A file could say −5 or 10⁹, and 10⁹ is a list of that
+ * many hours in `blockPlan` (TODO TB6, TB9).
+ *
+ * The ceiling is NOT the week's own size: shrinking the week and reloading
+ * would then lower every lesson that no longer fits, and growing it back
+ * would not bring the number back (pitfall 5). Above `WEEK_CEILING` no week
+ * the settings can make holds the lesson, so nothing that could be placed is
+ * lost.
+ */
+export function clampWeeklyHours(hours: number, slots = 0): number {
+  if (!Number.isFinite(hours)) return 1;
+  return Math.min(Math.max(1, Math.round(hours)), Math.max(WEEK_CEILING, slots));
+}
+
+/**
  * The only place that decides which blocks a week can hold.
  *
  * Out-of-range lengths are dropped, the rest are sorted biggest first, and the

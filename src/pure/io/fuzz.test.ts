@@ -11,9 +11,10 @@
 // and cut at any byte. The paste side gets rows of cells joined the three ways
 // Excel and a hand-written list join them.
 //
-// One answer is pinned as BİLİNEN KUSUR (TODO §8l): a lesson's weekly hours are
-// taken at any size (TB6, TB9). The properties below step around exactly that,
-// and the pinned cases go red by name when the readers are fixed. `readPlanFile`
+// A lesson's weekly hours were taken at any size (TB6) until 2026-11-19: a
+// file's are now clamped and `wholeness` asks for it. One answer is still
+// pinned as BİLİNEN KUSUR: the paste's hours have no ceiling (TB9), and the
+// paste property steps around exactly that. `readPlanFile`
 // used to THROW on some broken files (TB1); since 2026-10-24 it refuses them,
 // and the properties hold it to never throwing.
 //
@@ -29,6 +30,7 @@ import { readPlanFile } from './parseState';
 import { parseClasses, parseLessons, parseRooms, parseTeachers, splitGrid } from './import';
 import { buildBundle, parseBundle } from './bundle';
 import { readBundlePlans } from './parseState';
+import { WEEK_CEILING } from '../../leaf/model';
 
 const RUNS = Number(process.env['FUZZ_RUNS'] ?? 300);
 // Each run of the full course clones a large tree: measured 1.6–2.0 s per
@@ -110,12 +112,12 @@ function broken(root: Json) {
   });
 }
 
-/** What "a plan that is whole" means, short of the hour count (TB6). */
+/** What "a plan that is whole" means. */
 function wholeness(state: {
   rooms: Array<{ id: string }>;
   teachers: Array<{ id: string }>;
   classes: Array<{ id: string }>;
-  lessons: Array<{ id: string; classId: string; teacherId: string }>;
+  lessons: Array<{ id: string; classId: string; teacherId: string; weeklyHours: number }>;
   programs: Array<{ id: string; placements: Record<string, string> }>;
   activeProgramId: string;
   settings: { days: unknown[]; hours: unknown[] };
@@ -136,6 +138,14 @@ function wholeness(state: {
   for (const l of state.lessons) {
     if (!classes.has(l.classId)) return `ders ${l.id}: olmayan sınıf ${l.classId}`;
     if (!teachers.has(l.teacherId)) return `ders ${l.id}: olmayan öğretmen ${l.teacherId}`;
+    // TB6: a week holds a whole number of hours, at least one.
+    const slots = state.settings.days.length * state.settings.hours.length;
+    if (
+      !Number.isInteger(l.weeklyHours) ||
+      l.weeklyHours < 1 ||
+      l.weeklyHours > Math.max(WEEK_CEILING, slots)
+    )
+      return `ders ${l.id}: haftalık saat ${l.weeklyHours}`;
   }
   if (!state.programs.some((p) => p.id === state.activeProgramId)) return 'etkin program yok';
   for (const p of state.programs)
@@ -234,11 +244,24 @@ describe('fuzz · "Dosyadan aç" (readPlanFile)', () => {
     expect('state' in bozuk(() => undefined)).toBe(true);
   });
 
-  it('BİLİNEN KUSUR (TB6): haftalık saati eksi olan ders olduğu gibi açılıyor', () => {
-    const x = load('src/fixtures/v16.json') as { lessons: Array<{ weeklyHours: number }> };
-    x.lessons[0]!.weeklyHours = -5;
-    const read = readPlanFile(JSON.stringify(x));
-    expect('state' in read && read.state.lessons[0]!.weeklyHours).toBe(-5);
+  // TB6 (2026-10-09). A lesson's weekly hours opened as written: −5, or 10⁹,
+  // which `blockPlan` turns into a list that long. They are clamped, the
+  // lesson kept, and the file still opens.
+  it('TB6: anlamsız haftalık saat kırpılıyor, ders düşmüyor', () => {
+    const opened = (hours: unknown) => {
+      const x = load('src/fixtures/v16.json') as { lessons: Array<{ weeklyHours: unknown }> };
+      const count = x.lessons.length;
+      x.lessons[0]!.weeklyHours = hours;
+      const read = readPlanFile(JSON.stringify(x));
+      if (!('state' in read)) throw new Error('dosya açılmadı');
+      expect(read.state.lessons).toHaveLength(count);
+      return read.state.lessons[0]!.weeklyHours;
+    };
+    expect(opened(-5)).toBe(1);
+    expect(opened(0)).toBe(1);
+    expect(opened(2.5)).toBe(3);
+    expect(opened(1e9)).toBe(WEEK_CEILING);
+    expect(opened(4)).toBe(4);
   });
 });
 

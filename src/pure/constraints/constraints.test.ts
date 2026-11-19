@@ -27,6 +27,7 @@ import type { BlockRef } from './index';
 import { DEFAULT_BELL, DEFAULT_LIMITS, DEFAULT_RULES, NO_TEACHER_LIMITS } from '../entities';
 import type { RuleLevel, State } from '../../leaf/model/types';
 import { SCHEMA_VERSION } from '../../leaf/model/types';
+import { WEEK_CEILING } from '../../leaf/model';
 import { makeWorld } from '../worlds';
 import type { WorldSpec } from '../worlds';
 import { aktifDil, setAktifDil } from '../../leaf/i18n/i18n';
@@ -626,6 +627,23 @@ describe('sanitize — cascade ve taşma', () => {
     const s = sanitize(d);
     expect(s.classes.find((c) => c.id === 's510')?.roomId).toBeNull();
     expect(s.classes.find((c) => c.id === 's433')?.roomId).toBe('dB');
+  });
+
+  // TB6. A lesson's weekly hours are clamped, the lesson kept; and the ceiling
+  // is not the week's own size, so a smaller week lowers nothing (pitfall 5).
+  it('anlamsız haftalık saat kırpılıyor, hafta küçülünce saat düşmüyor (TB6)', () => {
+    const withHours = (d: State, hours: number): State => ({
+      ...d,
+      lessons: d.lessons.map((x) => (x.id === 'x1' ? { ...x, weeklyHours: hours } : x)),
+    });
+    const hoursOf = (d: State) => d.lessons.find((x) => x.id === 'x1')!.weeklyHours;
+    expect(hoursOf(sanitize(withHours(build(), -5)))).toBe(1);
+    expect(hoursOf(sanitize(withHours(build(), 1e9)))).toBe(WEEK_CEILING);
+    // 2 days × 4 hours is 8 slots; 30 hours do not fit, and are kept.
+    const big = withHours(build(), 30);
+    expect(sanitize(big)).toBe(big);
+    const smaller = { ...big, settings: { ...big.settings, hours: ['1'] } };
+    expect(hoursOf(sanitize(smaller))).toBe(30);
   });
 
   it('saat sayısı azalınca taşan yerleşimler temizlenir', () => {
