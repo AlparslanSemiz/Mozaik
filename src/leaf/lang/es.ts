@@ -196,7 +196,7 @@ const ES: Sozluk = {
     "No se han encontrado los datos de este borrador",
   "{ad} kopyası": "copia de {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
-    'Se ha abierto un plan nuevo desde el borrador "{ad}".',
+    "Se ha abierto un plan nuevo desde el borrador «{ad}».",
 
   // src/ui/program/Grid.tsx
   "Öğle arası": "Descanso del mediodía",
@@ -348,7 +348,7 @@ const ES: Sozluk = {
   "Sınıf · Öğretmen (ad veya kısa ad) · Haftalık saat · Blok (1 · 2 · 3)":
     "Grupo · Profesor (nombre o nombre corto) · Horas semanales · Bloque (1 · 2 · 3)",
   "Günde en fazla {n} saat kuralı bu dersi hiçbir yere sığdırmaz":
-    "La regla \"como máximo {n} horas al día\" no deja sitio a esta clase",
+    "La regla «como máximo {n} horas al día» no deja sitio a esta clase",
   "{boy} saat > günde {n}": "{boy} h > {n}/día",
   "{sinif} · {kim}: {saat} saat ({dagilim})":
     "{sinif} · {kim}: {saat} horas ({dagilim})",
@@ -411,13 +411,13 @@ const ES: Sozluk = {
   "Otomatik diz takılınca vazgeçmiyor, bulduğu en iyi programı onararak devam ediyor.":
     "La colocación automática ya no se rinde al atascarse: sigue reparando el mejor horario encontrado.",
   "Dersin sayfasında “Aynı gün olmasın” satırı: iki ders aynı güne konmuyor.":
-    "Una fila \"No el mismo día\" en la ficha de la clase: dos clases nunca van el mismo día.",
+    "Una fila «No el mismo día» en la ficha de la clase: dos clases nunca van el mismo día.",
   "Bir kart, bırakıldığı saatleri dolduran kartlarla yer değiştirebiliyor.":
     "Una tarjeta puede intercambiarse con las tarjetas que llenan las horas donde se suelta.",
   "Ayarlar → Hakkında, öneri aramasının bu bilgisayarda ne kadar sürdüğünü gösteriyor.":
     "Ajustes → Acerca de muestra cuánto tarda la búsqueda de sugerencias en este ordenador.",
   "Kontrol, program tamamken sıkışık satırlar için artık “Dikkat” demiyor.":
-    "Comprobación ya no dice \"atención\" por filas justas cuando el horario está completo.",
+    "Comprobación ya no dice «atención» por filas justas cuando el horario está completo.",
   "Dil değişince bildirimler yeni dilde; boş ekranlar dersler için Dersler sekmesini gösteriyor.":
     "Los avisos siguen al cambio de idioma; las pantallas vacías remiten a la pestaña Clases para las clases.",
   "Program düğme satırında Renk menüsü: kartlar öğretmene, sınıfa, dersliğe ya da branşa göre boyanıyor.": "Un menú Color en la barra de botones del horario colorea las tarjetas por profesor, grupo, aula o asignatura.",
@@ -428,10 +428,10 @@ const ES: Sozluk = {
   "Mozaik’in penceresi artık ekranı kaplayarak açılıyor, küçük bir kutuda değil.":
     "La ventana de Mozaik se abre ocupando la pantalla, no en un recuadro pequeño.",
   "Sığdır yoğunluğunda kart yazıları kırpılmıyor: sınıf numarası “4…” değil “411” okunuyor.":
-    "En la densidad Ajustar el texto de las tarjetas ya no se corta: el número de grupo dice \"411\", no \"4…\".",
+    "En la densidad Ajustar el texto de las tarjetas ya no se corta: el número de grupo dice «411», no «4…».",
   "Sığdır, satır başından ve gün ayraçlarından kazandığı yeri ders sütunlarına veriyor.":
     "Ajustar da a las columnas de clases el espacio que ahorra en los encabezados de fila y los separadores de día.",
-  "Yazı büyüklüğü yüzde 100'ün altındayken kart yazısı da onunla birlikte küçülüyor.":
+  "Yazı büyüklüğü yüzde 100’ün altındayken kart yazısı da onunla birlikte küçülüyor.":
     "Con un tamaño de texto por debajo del 100 por ciento, el texto de las tarjetas también se reduce.",
   "Sınıf ve öğretmen boşluk kuralları, planlama analizi ve Danışman notları eklendi.":
     "Se añadieron reglas de huecos para grupos y profesores, análisis de planificación y notas del asesor.",
@@ -527,7 +527,7 @@ const ES: Sozluk = {
   "Bu işlem geri alınamaz.": "Esto no se puede deshacer.",
   "{ogretmen} öğretmen, {sinif} sınıf, {ders} ders ve yerleşmiş {saat} saat silinecek. Bu işlem geri alınamaz.":
     "Se borrarán {ogretmen} {ogretmen:profesor|profesores}, {sinif} {sinif:grupo|grupos}, {ders} {ders:clase|clases} y {saat} {saat:hora colocada|horas colocadas}. Esto no se puede deshacer.",
-  "“{ad}” planı silinecek": 'Se borrará el plan "{ad}"',
+  "“{ad}” planı silinecek": "Se borrará el plan «{ad}»",
   "Planı sil": "Borrar el plan",
   "Planlar ({n})": "Planes ({n})",
   "Yeni plan": "Plan nuevo",
@@ -650,7 +650,7 @@ const ES: Sozluk = {
   "Hazır kısaltma": "Abreviatura predefinida",
   "Listeden çıkar": "Quitar de la lista",
   "Bu branş zaten listede değil": "Esta asignatura ya no está en la lista",
-  "“{ad}” branşı kullanılıyor": 'La asignatura "{ad}" está en uso',
+  "“{ad}” branşı kullanılıyor": "La asignatura «{ad}» está en uso",
   "{n} öğretmen bu branşta ({kimler}). Önce onların branşını değiştirin, sonra bu branşı silin.":
     "{n} {n:profesor tiene|profesores tienen} esta asignatura ({kimler}). Cambie primero su asignatura y bórrela después.",
   "Yeni branş (örn. Robotik)": "Asignatura nueva (p. ej. Robótica)",
@@ -838,15 +838,15 @@ const ES: Sozluk = {
 
   // src/import.ts
   "{n}. satır: “{ad}” iki kez geçiyor, biri alındı.":
-    'Fila {n}: "{ad}" aparece dos veces; se ha tomado una.',
+    "Fila {n}: «{ad}» aparece dos veces; se ha tomado una.",
   "{n}. satır: “{ad}” için branş boş.":
-    'Fila {n}: la asignatura de "{ad}" está vacía.',
+    "Fila {n}: la asignatura de «{ad}» está vacía.",
   "{n}. satır: “{ad}” sınıfı iki kez geçiyor, biri alındı.":
-    'Fila {n}: el grupo "{ad}" aparece dos veces; se ha tomado uno.',
+    "Fila {n}: el grupo «{ad}» aparece dos veces; se ha tomado uno.",
   "{n}. satır: sınıf veya öğretmen boş, atlandı.":
     "Fila {n}: el grupo o el profesor está vacío; se ha omitido.",
   "{n}. satır: “{sinif} / {kim}” için saat okunamadı, atlandı.":
-    'Fila {n}: no se han podido leer las horas de "{sinif} / {kim}"; se ha omitido.',
+    "Fila {n}: no se han podido leer las horas de «{sinif} / {kim}»; se ha omitido.",
 
   // src/library.ts
   "Adsız plan": "Plan sin nombre",
@@ -1219,11 +1219,11 @@ const ES: Sozluk = {
   "{n} ders": "{n} {n:clase|clases}",
   Dersler: "Clases",
   "{ad} branşının adı": "Nombre de la asignatura {ad}",
-  "“{ad}” adı zaten kullanılıyor": 'El nombre "{ad}" ya está en uso',
+  "“{ad}” adı zaten kullanılıyor": "El nombre «{ad}» ya está en uso",
   "İki branş aynı adı taşıyamaz. Başka bir ad seçin.":
     "Dos asignaturas no pueden llamarse igual. Elija otro nombre.",
   "“{eski}” branşı “{yeni}” olacak":
-    'La asignatura "{eski}" pasará a ser "{yeni}"',
+    "La asignatura «{eski}» pasará a ser «{yeni}»",
   "{n} öğretmenin branşı da bu adla değişecek ({kimler}).":
     "La asignatura de {n} profesores cambiará con ella ({kimler}).",
   Değiştir: "Renombrar",
@@ -1308,7 +1308,7 @@ const ES: Sozluk = {
     "**Su navegador no puede escribir en una carpeta.** Chrome y Edge sí pueden.",
   "**Tercih** yalnız sayar, **Kesin** dersi o hücreye hiç bıraktırmaz.":
     "**Preferencia** solo cuenta; **Estricta** nunca deja la clase en esa celda.",
-  "**Yük**, **Açık**'ı geçerse o sınıfın programı tutmaz.":
+  "**Yük**, **Açık**’ı geçerse o sınıfın programı tutmaz.":
     "Si **Carga** supera **Abierto**, el horario de ese grupo no cuadra.",
   "Arayüzün dili. Bu bilgisayara aittir, plan dosyasına girmez.":
     "El idioma de la interfaz. Pertenece a este ordenador, no al archivo de plan.",
@@ -1452,13 +1452,13 @@ const ES: Sozluk = {
     "si la lista «Para empezar» está abierta",
   "Bu Mozaik onu açamıyor. Önce Mozaik’i güncelleyin, sonra dosyayı yeniden açın.":
     "Este Mozaik no puede abrirlo. Actualice primero Mozaik y vuelva a abrir el archivo.",
-  "Dosyada öğretmen, sınıf, ders ya da derslik listesi yok; kesilmiş ya da elle düzenlenmiş olabilir. 'Kaydet' ile kaydettiğiniz dosyayı seçin.":
+  "Dosyada öğretmen, sınıf, ders ya da derslik listesi yok; kesilmiş ya da elle düzenlenmiş olabilir. “Kaydet” ile kaydettiğiniz dosyayı seçin.":
     "Al archivo le falta la lista de profesores, grupos, clases o aulas; puede que esté cortado o editado a mano. Elija el archivo que guardó con «Guardar».",
-  "Bu, Mozaik’in kaydettiği bir dosya değil. 'Kaydet' ile kaydettiğiniz dosyayı seçin.":
+  "Bu, Mozaik’in kaydettiği bir dosya değil. “Kaydet” ile kaydettiğiniz dosyayı seçin.":
     "Este no es un archivo guardado por Mozaik. Elija el archivo que guardó con «Guardar».",
-  "**Mozaik başka bir pencerede de açık ve plan orada değiştirildi.** Bu penceredeki son değişiklikler kaydedilmedi. **Yenile**'ye basın.":
+  "**Mozaik başka bir pencerede de açık ve plan orada değiştirildi.** Bu penceredeki son değişiklikler kaydedilmedi. **Yenile**’ye basın.":
     "**Mozaik también está abierto en otra ventana y el plan se cambió allí.** Los últimos cambios de esta ventana no se guardaron. Pulse **Recargar**.",
-  "**Kayıtlı plan açılışta okunamadı.** Üzerine yazılmadı. **Yenile**'ye basın; plan yine gelmezse kaydettiğiniz plan dosyasını **Dosyadan aç** ile açın.":
+  "**Kayıtlı plan açılışta okunamadı.** Üzerine yazılmadı. **Yenile**’ye basın; plan yine gelmezse kaydettiğiniz plan dosyasını **Dosyadan aç** ile açın.":
     "**No se pudo leer el plan guardado al iniciar.** No se ha sobrescrito. Pulse **Recargar**; si el plan no vuelve, abra su archivo de plan con **Abrir desde archivo**.",
   "**Kayıtlı plan daha yeni bir sürümle yazılmış.** Bu sürüm onu açamıyor ve üzerine yazmıyor; burada yapılanlar kaydedilmez. Mozaik’i güncelleyin.":
     "**El plan guardado lo escribió una versión más reciente.** Esta versión no puede abrirlo y no lo sobrescribe; lo que haga aquí no se guarda. Actualice Mozaik.",
@@ -1544,17 +1544,17 @@ const ES: Sozluk = {
   "Geri alındı: {ne}": "Deshecho: {ne}",
   "Geri almak için Ctrl+Z.": "Ctrl+Z para deshacer.",
   "Arada başka bir değişiklik oldu. Ctrl+Z ile adım adım geri alın.": "Algo más cambió entretanto. Deshaga paso a paso con Ctrl+Z.",
-  "Öğretmenler, sınıflar, dersler ve dizilmiş program. Bu plan bomboş kalacak. Hemen ardından “Geri al” ile geri gelir.": "Profesores, grupos, clases y el horario montado. Este plan quedará completamente vacío. \"Deshacer\" justo después lo devuelve todo.",
+  "Öğretmenler, sınıflar, dersler ve dizilmiş program. Bu plan bomboş kalacak. Hemen ardından “Geri al” ile geri gelir.": "Profesores, grupos, clases y el horario montado. Este plan quedará completamente vacío. «Deshacer» justo después lo devuelve todo.",
   "Bu plandaki her şey silindi.": "Se borró todo lo de este plan.",
   "**Açık olan plan** tamamen silinir; hemen ardından **Geri al** ile geri gelir.": "**El plan abierto** se borra; **Deshacer** justo después lo devuelve.",
-  "{kayip} Yerine 25 öğretmen, 20 sınıf, 8 derslik ve 99 ders olan örnek bir okul gelir. Diğer planlara dokunulmaz. Hemen ardından “Geri al” ile geri gelir.": "{kayip} En su lugar viene una escuela de ejemplo con 25 profesores, 20 grupos, 8 aulas y 99 clases. Los demás planes no se tocan. \"Deshacer\" justo después devuelve sus datos.",
+  "{kayip} Yerine 25 öğretmen, 20 sınıf, 8 derslik ve 99 ders olan örnek bir okul gelir. Diğer planlara dokunulmaz. Hemen ardından “Geri al” ile geri gelir.": "{kayip} En su lugar viene una escuela de ejemplo con 25 profesores, 20 grupos, 8 aulas y 99 clases. Los demás planes no se tocan. «Deshacer» justo después devuelve sus datos.",
   "Derslik silindi.": "Aula eliminada.",
   "{ad} dersliği silindi.": "Aula {ad} eliminada.",
   "{ad} dersliği silindi, {sinif} sınıfının dersliği boşaldı.": "Aula {ad} eliminada; el grupo {sinif} ya no tiene aula.",
   "{ad} dersliği silindi, {n} sınıfın dersliği boşaldı ({hangileri}). Bu sınıflar artık aynı saate konabilir.": "Aula {ad} eliminada; {n} {n:grupo ya no tiene|grupos ya no tienen} aula ({hangileri}). Estos grupos ya pueden ir a la misma hora.",
   "Öğretmen silindi.": "Profesor eliminado.",
   "Sınıf silindi.": "Grupo eliminado.",
-  "“{ad}” branşı listeden çıkarıldı.": "\"{ad}\" se quitó de la lista de materias.",
+  "“{ad}” branşı listeden çıkarıldı.": "«{ad}» se quitó de la lista de materias.",
   "Program yeniden yapıldı.": "El horario se ha rehecho.",
   "Program yeniden yapıldı, sabitlenen {n} saat yerinde kaldı.": "El horario se ha rehecho; {n} {n:hora fijada se quedó|horas fijadas se quedaron} en su sitio.",
   "Açıklama: {konu}": "Explicación: {konu}",
@@ -1681,9 +1681,9 @@ const ES: Sozluk = {
     "Las horas se cerraron **después** de colocar las clases; no se eliminó nada. Arrastre la clase a una hora abierta o abra la hora en la página de la persona.",
   "Bu derslere konacak hücre kalmamış. Dersin adı onu havuzda gösterir; yer açmak için kişinin sayfasında saat açın ya da bir dersi taşıyın.":
     "No queda ninguna celda para estas clases. El nombre de una clase la muestra en la bandeja; para hacer sitio, abra horas en la página de la persona o mueva una clase.",
-  "Program, **Okul bilgileri → Kurallar**'da girdiğiniz sınırları aşıyor.":
+  "Program, **Okul bilgileri → Kurallar**’da girdiğiniz sınırları aşıyor.":
     "El horario supera los límites fijados en **Datos del centro → Reglas**.",
-  "Tek bir planı değil, bu bilgisayardaki bütün planların yerine geçer. Okul bilgileri → Planlar ve yedek bölümündeki “Bütün planları dosyadan aç” düğmesini kullanın.": "Sustituye todos los planes de este ordenador, no uno solo. Use el botón \"Abrir todos desde archivo\" en Datos del centro → Planes y copias de seguridad.",
+  "Tek bir planı değil, bu bilgisayardaki bütün planların yerine geçer. Okul bilgileri → Planlar ve yedek bölümündeki “Bütün planları dosyadan aç” düğmesini kullanın.": "Sustituye todos los planes de este ordenador, no uno solo. Use el botón «Abrir todos desde archivo» en Datos del centro → Planes y copias de seguridad.",
   "**Kurulum tamamlanamadı** (kod {kod}). Mozaik eski hâliyle açıldı, planlarınız yerinde. Bilgisayarı yeniden başlatıp Okul bilgileri → Hakkında’dan tekrar deneyebilirsiniz.":
     "**La instalación no terminó** (código {kod}). Mozaik se abrió como estaba, sus planes siguen ahí. Reinicie el ordenador y vuelva a intentarlo desde Datos del centro → Acerca de.",
   "Aynısı sınıf için. Yalnız Programın durumu’nda sayılır.": "Lo mismo para un grupo. Solo cuenta en el Estado del horario.",
