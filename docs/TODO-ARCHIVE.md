@@ -1053,6 +1053,7 @@ kapandı — o yüzden nerede kapandığı da yazılı.
 | Program kısmında renkleri ayarlama olmalı sınıfa göre öğretmene göre ona göre buna göre. | **B4.11** — özellik var, bulunabilirlik bulgusu |
 | kartları kaydırırken başka bir kartın üzerine gelip koyma yani değiştirme var ya... yani kırmızı mı turuncu mu falan. | **B4.8** — performans değil görünürlük, 2026-09-12'de ölçüldü |
 | Her şeyden önce program kısmının çalışıyor olması gerek. Babam roboderste aynı dersleri aynı hocaları aynı müsaitlikleri girmesine rağmen roboderste program oluşurken bizde oluşmuyor. Bunu çözmeliyiz. | **B5.8** — çözücü güçlendi; veri aynı değil ve bizimki kanıtlı imkânsız, soru §8b'de · **B5.9** doğdu |
+| (2026-11-16) Babanın iki alışkanlığı: otomatik dizmeden sonra elle düzeltiyor; program oturduktan sonra soru çözüm saatleri ekliyor (Alp'in aktardığı). | [plan-elle-duzeltme-soru-cozum.md](plan-elle-duzeltme-soru-cozum.md) — A1–A4 ve B1–B10 yazıldı (2026-11-19); A5 ve B6'nın ikinci maddesi **§8b**'de, babayı izlemeyi bekliyor. Satır, 2026-10-08 notu gibi, §0'da durumuyla duruyor; §8b'deki madde kapanınca §0'dan kalkar |
 
 ### 9b · Kapanmış satırlar — ve nerede kapandıkları
 
