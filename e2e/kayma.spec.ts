@@ -159,6 +159,14 @@ test.describe('76. Şeritte gezinmek hiçbir şeyi kaydırmıyor', () => {
     // take any away.
     expect(fits.overflowing, '"Görünüm" taşıyor — çift seçilmeli').toBe(false);
     expect(overflows.overflowing, '"Kurallar" taşmıyor — çift seçilmeli').toBe(true);
+    // macOS draws overlay scrollbars that take no room even with the flag
+    // gone (TODO B7.7): there is no gutter to measure, so the test has nothing
+    // to say there and says so instead of failing. Only on macOS: anywhere
+    // else a zero gutter means the flag came back, and that stays red.
+    test.skip(
+      process.platform === 'darwin' && overflows.gutter === 0,
+      'macOS bindirmeli kaydırma çubuğu yer kaplamıyor, ölçülecek oluk yok',
+    );
     expect(
       overflows.gutter,
       'kaydırma çubuğu yer kaplamıyor — bu test hiçbir şey ölçmüyor',

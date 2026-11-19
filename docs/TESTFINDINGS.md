@@ -26,6 +26,16 @@ Kalıcı kural: <yok | TRAPS.md, tuzak N>
 
 ## Kayıtlar
 
+### 2026-11-19 · `npm run kapsam` (`todo/p3-test-agi`, `0e2c208`'in üstü) · `pure/io/library.ts`
+Bulgu: TB3'ün %50'si yeniden üretilemedi. Bütün süitle `library.ts` satırda %100, fonksiyonda
+%100, deyimde %98,75; tek açık satır 114 (`plans` dizisinde nesne olmayan girdi). Yalnız
+`library.test.ts` ile de %97,5. `library.test.ts`'in `?raw` glob'u yerinde duruyor, yani aday
+sebep değilmiş ya da araç (Vitest 4, v8) o günden beri değişti; hangisi olduğu aranmadı.
+Tür: test kusuru (ölçüm aracı), bugün yok.
+Ne yapıldı: TB3 kapanabilir, TP24'ün tabanı bu sayıyla alınabilir. 114 `library.test.ts`'in
+yeni çöp kapısı testiyle kapandı (P3).
+Kalıcı kural: yok.
+
 ### 2026-10-24 · `exe-windows.yml` 40126622451, `guncelleme-windows.yml` 40126620642 → 40128285002 (`tp7-windows-exe`) · zincir `main`'e bağlandıktan sonra
 Bulgu: (1) `main`'in iki A2 gerçek exe testi Windows'ta ilk kez koştu ve düştü: oturum dil için
 sayfayı bir kez yeniden yüklediğinden boş açılış iki açılış oluyor ve ikincisi boş paketi boş

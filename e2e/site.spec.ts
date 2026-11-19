@@ -51,6 +51,50 @@ test.describe('36. Site sürümü', () => {
     }
   });
 
+  test('maskable ikon kendi dosyasında: zemin kenardan kenara, resim güvenli dairenin içinde', async ({
+    page,
+  }) => {
+    // TODO B7.33. A launcher may cut the icon to the centred circle of 80 % of
+    // its side: every pixel outside that circle is the background then, and the
+    // corners are not transparent.
+    await page.goto('/');
+    const manifest = await (await page.request.get('/manifest.webmanifest')).json();
+    const maskable = manifest.icons.find((i: { purpose: string }) => i.purpose === 'maskable');
+    const others = manifest.icons.filter((i: { purpose: string }) => i.purpose !== 'maskable');
+    expect(others.map((i: { src: string }) => i.src)).not.toContain(maskable.src);
+    const found = await page.evaluate(async (src: string) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0);
+      const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const at = (x: number, y: number) => {
+        const i = (y * width + x) * 4;
+        return [data[i]!, data[i + 1]!, data[i + 2]!, data[i + 3]!].join(',');
+      };
+      const background = at(0, 0);
+      const r = 0.4 * width;
+      let outsideOther = 0;
+      let transparent = 0;
+      for (let y = 0; y < height; y++)
+        for (let x = 0; x < width; x++) {
+          const px = at(x, y);
+          if (px.endsWith(',255') === false) transparent++;
+          const outside = Math.hypot(x + 0.5 - width / 2, y + 0.5 - height / 2) > r;
+          if (outside && px !== background) outsideOther++;
+        }
+      return { width, height, background, outsideOther, transparent };
+    }, maskable.src);
+    expect(found.width).toBe(512);
+    expect(found.height).toBe(512);
+    expect(found.transparent, 'saydam piksel var').toBe(0);
+    expect(found.outsideOther, 'güvenli dairenin dışında zeminden başka piksel').toBe(0);
+  });
+
   test('service worker kaydoluyor', async ({ page, baseURL }) => {
     await page.goto('/');
     const scope = await page.evaluate(async () => {

@@ -201,9 +201,9 @@ Arayüzün ikinci bir kopyası yok. Kurulum paketinin içindeki uygulama
 Yardımcı kaynaklar:
 
 ```
-site/                        manifest.webmanifest · sw.js · icon.svg · icon-small.svg · icon-192/512.png
+site/                        manifest.webmanifest · sw.js · icon.svg · icon-small.svg · icon-192/512.png · icon-maskable-512.png
 kurulum/                     Kur.cmd · Guncelle.cmd · kur.ps1 · sunucu.ps1 · OKU.txt · icon.ico
-scripts/simge.mjs            icon.svg'den 192 ve 512 PNG (Chromium ile)
+scripts/simge.mjs            icon.svg'den 192, 512 ve maskable 512 PNG (Chromium ile)
 scripts/ikon.mjs             kurulum/icon.ico: 16-24 px sade, 32 px ve üstü ayrıntılı
 scripts/ikon-karsilastir.mjs eşiğin reçetesi: iki çizim, altı boy, iki zemin
 scripts/exe-ikon.mjs         yayınlanmış bir exe'nin içindeki simge boylarını okur
