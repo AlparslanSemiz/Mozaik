@@ -238,7 +238,11 @@ export function buildRows(
       id: group.id,
       kind: 'class' as const,
       name: group.name,
-      secondary: letter === '' ? t('derslik yok') : t('{ad} dersliği', { ad: letter }),
+      // Nothing under a class without a room: "derslik yok" on nearly every
+      // row said nothing the father needed (TODO B4.6). The row keeps its
+      // height without it (pitfall 82): the cards set it, 38.5px before and
+      // after at 1920x1080, and the name sits centred in the head instead.
+      secondary: letter === '' ? '' : t('{ad} dersliği', { ad: letter }),
       color: group.color,
       cells,
       closed,

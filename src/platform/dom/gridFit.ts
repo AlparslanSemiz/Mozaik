@@ -114,7 +114,7 @@ export function attachGridFit(wrap: HTMLElement): () => void {
     // the row head's text and padding do not move with --cell-min, nor a card
     // line's with --head-min.
     const floor = floorOf(table, LINES);
-    // The row head the same way: "Mat1 · Mat2" and "derslik yok" whole.
+    // The row head the same way: "Mat1 · Mat2" and "A dersliği" whole.
     const head = floorOf(table, HEADS);
     if (floor > 0) table.style.setProperty('--cell-min', `${floor}px`);
     if (head > 0) table.style.setProperty('--head-min', `${head}px`);
