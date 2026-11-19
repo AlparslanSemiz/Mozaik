@@ -270,6 +270,20 @@ describe('fuzz · "Dosyadan aç" (readPlanFile)', () => {
     expect(opened(1e9)).toBe(WEEK_CEILING);
     expect(opened(4)).toBe(4);
   });
+
+  // v1..v8 build the block list from the hours before `sanitize()` sees them
+  // (`blockSize`, `pairs`): the reader clamps first, or 10⁹ is a list that long.
+  it('TB6: eski biçimde de dev saat blok listesinden önce kırpılıyor', () => {
+    const x = load('src/fixtures/v8.json') as {
+      lessons: Array<{ weeklyHours: unknown; pairs?: unknown }>;
+    };
+    x.lessons[0]!.weeklyHours = 1e9;
+    x.lessons[0]!.pairs = 1e9;
+    const read = readPlanFile(JSON.stringify(x));
+    if (!('state' in read)) throw new Error('dosya açılmadı');
+    expect(read.state.lessons[0]!.weeklyHours).toBe(WEEK_CEILING);
+    expect(read.state.lessons[0]!.blocks.length).toBeLessThanOrEqual(WEEK_CEILING / 2);
+  });
 });
 
 // ------------------------------------------------------------------- paste
