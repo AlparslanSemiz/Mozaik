@@ -156,6 +156,11 @@ exe penceresi, exe köprüsünün `withGlobalTauri` bayrağı ve güncelleme adr
 fonksiyonunun testi var ([ARCHITECTURE.md](ARCHITECTURE.md)). `sat.test.ts` SAT
 çözücüyü bin küçük rastgele formülde bütün atamaları deneyen bir kaba kuvvetle
 karşılaştırır: ikili ve uzun cümleler, sonradan eklenen cümleler ve varsayımlar.
+`starts.test.ts` kısıtların iki yazımını boş ızgarada karşılaştırır (RF2): 400 küçük rastgele
+dünyada her dersin her blok boyu için SAT kodlamasının izin verdiği başlangıçlar, başlangıç
+varsayılıp hiçbir kapalı saat açılmadan sorulunca, `blocker()`'ın kabul ettiği hücrelerle aynı
+küme. Sınıf, öğretmen ve derslik kapalı saati, soru çözüm saati, gün sonu ve üç günlük sınır
+en az bir dünyada ret sebebi olarak görülüyor; beşi elle bozulunca test kırmızı.
 
 **Süre sınırı.** Vitest'in 5 s'si bir askıda kalmayı yakalamak için, makinenin hızını
 ölçmek için değil. Belirli ama ağır bir dosya (bütün uygulamayı jsdom'da çizen, alt süreç
