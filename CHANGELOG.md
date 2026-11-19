@@ -19,6 +19,7 @@ release is incomplete, the entry says so.
 
 ### Fixed
 
+- Kurallar: the "Şu an" badge ("Altında kalan yok") stays on one line from 640 px wide up; at 1920 it broke in two. A phone still wraps it.
 - "Bugün kim yok?": "Sil" on an absence that had covers says how many went ("… için yokluk silindi; 2 ikame kalktı.") with "Geri al", as a shorter "Son gün" does; it removed them silently, with Ctrl+Z the only way back.
 - A copied plan's name starts with a capital in English, French and Spanish ("Copy of …", "Copie de …", "Copia de …"); German already did.
 - Moving a lesson to another class counts the hours that go back to the tray, in every program (it counted blocks, so a 2-hour block said "1 lesson"), and like handing it to another teacher it keeps the week before and offers "Geri al" when hours or pins go.

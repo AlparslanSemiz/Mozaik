@@ -149,7 +149,7 @@ export default function Rules({ state, change }: PanelProps) {
                   {/* What this number costs on the timetable as it stands. A
                       limit is an abstraction until you can see what it catches
                       — and this is the screen where you pick it. */}
-                  <td>
+                  <td className="rule-now">
                     {state.settings.rules[rule.name] === 'off' ? (
                       <span className="hint">–</span>
                     ) : (perRule[rule.name] ?? 0) === 0 ? (
