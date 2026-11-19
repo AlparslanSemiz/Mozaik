@@ -362,8 +362,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       if (cameFrom.current?.isConnected === true) cameFrom.current.focus();
                       else {
                         // Pressed with the pointer there is no place to go
-                        // back to, and Safari does not focus the button at
-                        // all: either way the keyboard would fall to <body>.
+                        // back to. `drop()` covers a focused button; Safari
+                        // never focuses it, so the focus is still on <body>
+                        // and only this catches it.
                         const at = document.activeElement;
                         if (at === null || at === document.body || region.current?.contains(at))
                           document.getElementById('icerik')?.focus();

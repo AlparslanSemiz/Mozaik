@@ -19,7 +19,7 @@ release is incomplete, the entry says so.
 
 ### Fixed
 
-- Audit round 4, finished: typing a year into an absence's "Son gün" no longer cuts the absence to one day and drops the later days' covers on the way; handing a lesson to another teacher counts the hours that went back to the tray, in the open program only, as the question did; Esc closes the notice the keyboard is in; a notice's button pressed with the mouse leaves the keyboard in the page; "Kendi okulumla başla" with the Başlarken list closed leaves the focus on its one-line way back; the two plan buttons in Planlar ve yedek name the new plan in the chosen language.
+- Audit round 4, finished: a "Son gün" before the absence's first day (as while typing its year digit by digit) is no longer written, which cut the absence to one day and dropped the later days' covers; handing a lesson to another teacher counts the hours that went back to the tray, in the open program only, as the question did; Esc closes the notice the keyboard is in; a notice's button pressed with the mouse leaves the keyboard in the page; "Kendi okulumla başla" with the Başlarken list closed leaves the focus on its one-line way back; the two plan buttons in Planlar ve yedek name the new plan in the chosen language.
 - "Bugün kim yok?" no longer suggests a teacher who is in a question-solving hour as the substitute, nor moves a lesson onto its teacher's question-solving hour.
 - At 1280×720 the menu of an empty hour near the bottom right opened under a notice, and the click went to the notice.
 - German low quotation marks (‚ „) are in the built-in font.
