@@ -83,7 +83,7 @@ Hangi katmanın ne zaman koşulduğu [TESTPLAN.md](TESTPLAN.md)'de.
 `knip` ve `bicim` geliştirme araçları, `dist/index.html`'e girmezler ve
 `kontrol`'ün parçası değiller. `lint` 2026-09-12'de `kontrol`'e girdi: tip
 farkında dört kural açıldı, bulguları kapatıldı ve komut sıfır hatayla
-koşuyor (dört uyarı duruyor, onlar kanca bağımlılıkları). Bir kapı kırmızı
+koşuyor; 2026-11-19'da uyarı da yok (`--max-warnings 0` henüz açılmadı, TODO RK12). Bir kapı kırmızı
 başlarsa kapı olmaktan çıkar, o yüzden sıraya girmesi sıfıra inmesini bekledi.
 `knip.json`'un `ignoreBinaries`'i testlerin çağırdığı üç sistem aracı: `src/linuxKur.test.ts`'in
 `desktop-file-validate`'i ve `shellcheck`'i (test onlar yoksa o adımı atlıyor) ve
