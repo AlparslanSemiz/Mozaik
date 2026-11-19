@@ -166,7 +166,7 @@ export function DayDialog({
                   Yazdır, sending `paper` (the same rows) by WhatsApp or e-mail. */}
               <button
                 className="btn primary"
-                disabled={paper.length === 1}
+                disabled={lines.length === 0}
                 onClick={() => setPrinting(true)}
               >
                 <Printer size={16} strokeWidth={2} aria-hidden="true" />
@@ -268,7 +268,7 @@ export function DayDialog({
               ))}
           </select>
 
-          {paper.length === 1 ? (
+          {lines.length === 0 ? (
             <p className="hint">
               {person !== undefined &&
               away.some((a) => a.id === person) &&
@@ -286,9 +286,9 @@ export function DayDialog({
                 </tr>
               </thead>
               <tbody>
-                {lines.map(({ r }, i) =>
+                {lines.map(({ r, hour, who }, i) =>
                   r === undefined ? (
-                    <tr key={i}>
+                    <tr key={`s|${hour}|${who}`}>
                       {paper[i + 1]!.slice(0, 4).map((c, j) => (
                         <td key={j}>{c}</td>
                       ))}
