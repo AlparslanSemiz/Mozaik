@@ -1,5 +1,8 @@
 import { useT } from './T';
 
+/** A day holds at most sixteen hours (`hourLabels`), so no limit says more. */
+const MAX_LIMIT = 16;
+
 /**
  * One limit box. Empty means "fall back to the wider number", and that number
  * is shown as the placeholder so nobody has to remember what it was.
@@ -28,16 +31,21 @@ export default function LimitBox({
     <input
       type="number"
       min={0}
-      max={16}
+      max={MAX_LIMIT}
       className="num"
       title={title}
       aria-label={label ?? title}
       placeholder={fallback > 0 ? String(fallback) : t('yok')}
       defaultValue={value ?? ''}
       onBlur={(e) => {
+        // `max` only stops the arrows: a typed 40 used to land as 40 (TODO
+        // TB2). Clamped to a day's hours and a whole number, and the box shows
+        // what was kept.
         const text = e.target.value.trim();
-        const next = text === '' ? null : Math.max(0, Number(text) || 0);
-        onSet(next === null || next > 0 ? next : null);
+        const read = text === '' ? 0 : Math.round(Number(text) || 0);
+        const next = read > 0 ? Math.min(MAX_LIMIT, read) : null;
+        e.target.value = next === null ? '' : String(next);
+        onSet(next);
       }}
     />
   );
