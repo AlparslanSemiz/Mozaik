@@ -83,5 +83,6 @@ describe('packed dictionaries', () => {
       `if (k === __sozlukK[1]) f(tag\`Dersler\`, "Öğretmenler!", \`Dersler \${n}\`);`,
     ]);
     expect(kimlikle('const a = "Başka";', index)).toBeNull();
+    expect(kimlikle(`export * as "Dersler" from "./a"; import j from "./b" with { type: "Dersler" };`, index)).toBeNull();
   });
 });

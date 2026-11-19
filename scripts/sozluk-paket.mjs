@@ -9,9 +9,11 @@
 // without any decompression step.
 //
 // What it also saves: a language nobody picked is never turned into an object.
-// The packed strings are only split the first time that language is asked for
+// A language's packed string is only split the first time it is asked for
 // (`leaf/i18n`'s `sozlukOf`), so a Turkish opening — and every suggestion
 // worker, which runs the same script — skips building four 1 200-key objects.
+// The shared key string is split once at startup, because the call sites
+// below read from it (`K`).
 //
 // The call sites too: `t('Öğretmenler')` in the built file reads the same
 // sentence out of the shared key string (`kimlikle`, below), so a sentence
@@ -128,9 +130,11 @@ function yerindeKalir(parent, field) {
       return field === 'key' && !parent.computed;
     case 'ImportDeclaration':
     case 'ExportNamedDeclaration':
-    case 'ExportAllDeclaration':
     case 'ImportExpression':
       return field === 'source';
+    case 'ExportAllDeclaration':
+      return field === 'source' || field === 'exported';
+    case 'ImportAttribute':
     case 'ImportSpecifier':
     case 'ImportDefaultSpecifier':
     case 'ImportNamespaceSpecifier':
