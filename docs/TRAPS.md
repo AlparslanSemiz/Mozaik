@@ -696,7 +696,7 @@ ama işe yarayacağı sanılan çare yaramadı.
 Sürüklerken gerekçe çubuğunun cümlesini yazmak, 6704 nesnelik bir belgede kökü
 `#document` olan tam bir yerleşim tetikliyordu: hedef hücre her değiştiğinde bir
 kez, 5,37 ms, yanında 5,24 ms tam görüntü alanı boyaması. Sebep `textContent`'in
-kendisi değil durduğu yer — metin `nowrap` ve `ellipsis` taşıyan bir flex
+kendisi değil durduğu yer, metin `nowrap` ve `ellipsis` taşıyan bir flex
 öğesinin içinde, içerik değişince kutusu da değişebiliyor, ve Blink kökten
 başlıyor.
 
@@ -1709,7 +1709,7 @@ yeşil bir ağaç derlenebilir bir ağaç demek değil.
 koşturuyordu ve düşen kareyi %60–72 gördü; aynı yama, aynı derleme, sessiz
 pencerede %0–1,9 verdi. Aynı gün ikinci kez yaşandı: bir oturumun tip farkında
 lint koşusu öteki oturumun kasma sayılarını iki katına çıkardı. Kural "başkası ölçerken bekle" değil, **koşan her
-şey sayılır** — kendi başlattığın arka plan işi dahil, ve asıl tehlike orada:
+şey sayılır**: kendi başlattığın arka plan işi dahil, ve asıl tehlike orada:
 başkasının yükünü fark edersin, kendininkini fark etmezsin. Ölçtüğün sayı senin
 olmayan bir yük taşır ve bunu hiçbir şey söylemez. Sessizce düşen bir ölçüm
 kırmızıya dönen bir testten beterdir, çünkü kendini bildirmez. İkinci yarısı ölçütte: tek yönlü bir koşu makinenin o anki yüküyle

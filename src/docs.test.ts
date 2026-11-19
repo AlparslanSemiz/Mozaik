@@ -893,3 +893,43 @@ describe('A12 · oturumun okuduğu bölümler yerinde', () => {
     expect(missing).toEqual([]);
   });
 });
+
+// ------------------------------------- A13 · one number, one TODO item
+
+/**
+ * A TODO item's number is how every other file finds it (`TODO B7.37` in a
+ * comment, a commit, a WORKLOG entry), so two items under one number send a
+ * reader to the wrong one without a word. It happened three times: `B4.9` and
+ * `B7.13` on 2026-09-12, then `SD9`, `B7.37`, `B7.38` and `B7.39` by
+ * 2026-11-19 (TODO §8f said the third time turns it into a gate).
+ *
+ * Read: every checkbox item above the archive line (`## §10`), open, half done,
+ * done or moved (`[→]`, its number still points somewhere), whose bold title starts with a number. A number is `B<n>.<m>` or two
+ * to four capitals and digits (`SD9`, `RK17`, `TB6`), a letter after it a
+ * separate item (`B4.3b`). The one-letter series of §1 (`R6`) is left out:
+ * §8a has a question that starts with its subject, `**R6 ne zaman koşsun?**`.
+ */
+function todoNumbers(): Map<string, number[]> {
+  const out = new Map<string, number[]>();
+  const lines = (DOCS['docs/TODO.md'] ?? '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i] ?? '';
+    if (/^## §10/.test(line)) break;
+    const m = /^\s*- \[[ x~→]\] \*\*(B\d+\.\d+[a-z]?|[A-Z]{2,4}\d+[a-z]?)(?![\w.])/.exec(line);
+    if (m === null) continue;
+    const id = m[1] ?? '';
+    out.set(id, [...(out.get(id) ?? []), i + 1]);
+  }
+  return out;
+}
+
+describe('A13 · TODO’da her madde numarası tek maddede', () => {
+  it('canlı bölümde aynı numara iki maddeye verilmemiş', () => {
+    const numbers = todoNumbers();
+    expect(numbers.size, 'TODO.md’de numaralı madde bulunamadı').toBeGreaterThan(100);
+    const twice = [...numbers]
+      .filter(([, at]) => at.length > 1)
+      .map(([id, at]) => `${id}  satır ${at.join(', ')}`);
+    expect(twice).toEqual([]);
+  });
+});

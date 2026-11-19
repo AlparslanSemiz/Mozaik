@@ -83,14 +83,14 @@ Hangi katmanın ne zaman koşulduğu [TESTPLAN.md](TESTPLAN.md)'de.
 `knip` ve `bicim` geliştirme araçları, `dist/index.html`'e girmezler ve
 `kontrol`'ün parçası değiller. `lint` 2026-09-12'de `kontrol`'e girdi: tip
 farkında dört kural açıldı, bulguları kapatıldı ve komut sıfır hatayla
-koşuyor (dört uyarı duruyor, onlar kanca bağımlılıkları). Bir kapı kırmızı
+koşuyor; 2026-11-19'da uyarı da yok (`--max-warnings 0` henüz açılmadı, TODO RK12). Bir kapı kırmızı
 başlarsa kapı olmaktan çıkar, o yüzden sıraya girmesi sıfıra inmesini bekledi.
 `knip.json`'un `ignoreBinaries`'i testlerin çağırdığı üç sistem aracı: `src/linuxKur.test.ts`'in
 `desktop-file-validate`'i ve `shellcheck`'i (test onlar yoksa o adımı atlıyor) ve
 `src/agir.test.ts`'in `pgrep`'i. Bir paket değiller.
 
 `boyut` da `kontrol`'ün parçası ve derlemeden hemen sonra koşuyor: eşik
-`.size-limit.json`'da, bugünkü değerin biraz üstünde, ve iki tane — çift
+`.size-limit.json`'da, bugünkü değerin biraz üstünde, ve iki tane, çift
 tıklanan dosyanın ham boyu ile siteden inen brotli hâli. **Eşik değişirse
 gerekçesi WORKLOG'a yazılır**, çünkü sessizce yükseltilen bir eşik hiç olmayan
 bir eşiktir. İlk eşiklerde ikisinde de on üç kilobayt kadar pay vardı (`8ef234c`).
@@ -113,7 +113,7 @@ yaklaşık yirmi beş yeni cümle: kaybı sayan sorular, durdurulan arama, eksik
 Kontrol'ün kapalı saat hükmü, takasın gerekçesi), yeni kısaltma tablosu 2,8 kB, kalanı kod.
 Ham eşik on iki buçuk kilobayt kadar pay bırakacak yere çekildi, 1 171 000. Brotli hâli
 280,2 kB ile eşiğin altında kaldığı için brotli eşiği yerinde (WORKLOG 2026-09-27).
-`fix/okunamayan-plan` (2026-10-24, TODO B7.37) ham boyu 5 946 bayt büyüttü (1 164 918'den
+`fix/okunamayan-plan` (2026-10-24, TODO B7.44) ham boyu 5 946 bayt büyüttü (1 164 918'den
 1 170 864'e; yaklaşık 3,2 kB'ı dört dile giren dört yeni cümle, kalanı kod), yani eşiğin 136
 bayt altına. Ondan önce birleşecek `tb7-sekme-kapanis` (`tb8-eksik-plan` içinde) kendisi
 3 175 bayt getiriyor, ve üçü birlikte 1 174 043 bayt, eşiğin 3 kB üstü. Ham eşik birleşik boyun
@@ -167,7 +167,7 @@ yalnız derlemede ve iki yapılandırmada da koşar.
 
 `sinir` `kontrol`'ün parçası, çünkü sıfır bulguyla başlıyor ve saniyenin biraz
 üstünde koşuyor. Ölçtüğü şey çalışma zamanı grafiği: `import type` derlemede
-silindiği için grafikte yok, ve bu bilerek — döngüyü kıran üç desenden biri tam
+silindiği için grafikte yok, ve bu bilerek, döngüyü kıran üç desenden biri tam
 olarak o. Kural ile grafiğin yapılandırması `.dependency-cruiser.cjs`'te. Biçim değişikliği
 yalnız başına commit'lenir ve `.git-blame-ignore-revs`'e yazılır. `git blame`'in onu
 atlaması için bir kez `git config blame.ignoreRevsFile .git-blame-ignore-revs`.

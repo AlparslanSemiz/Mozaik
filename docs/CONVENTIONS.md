@@ -212,7 +212,7 @@ listesi [DATA.md](DATA.md)'de.
 `CLAUDE.md` ve `docs/` altındaki belgeler aynı üslupla yazılır.
 
 - **Türkçe, düzyazı.** Madde işareti yalnız gerçekten liste olan yerde kullanılır.
-- **Çizgi yok.** Uzun çizgi ve kısa tire kullanılmıyor (kullanıcı isteği, 2026-09-11), cümleler virgül ya da noktayla bağlanır veya yeniden kurulur. Bir kuralın konusu olan karakter kod içinde gösterilir.
+- **Çizgi yok.** Uzun çizgi ve kısa tire kullanılmıyor (kullanıcı isteği, 2026-09-11), cümleler virgül ya da noktayla bağlanır veya yeniden kurulur. Bir kuralın konusu olan karakter kod içinde gösterilir. Kapsamı kural belgeleri: `docs/asc/`'deki aSc kopyaları kaynak metin, README İngilizce vitrin, tarihli kayıtlar geriye dönük düzeltilmez (2026-11-19). Aralık çizgisi (`1–2`, `13:30–14:10`) bir cümle çizgisi değil, yerinde kalır.
 - **Noktalı virgülden kaçınılır.**
 - **Büyük harfli vurgu seyrek.** Bir kelimeyi büyük harfle yazmak bir paragrafta bir kez bir şey söyler, her satırda hiçbir şey.
 - **Her `docs/` dosyası başlığının hemen altında tek cümlelik bir "bu dosya neyi anlatır" satırı taşır**, ve CLAUDE.md'deki yönlendirme satırı aynı cümledir.

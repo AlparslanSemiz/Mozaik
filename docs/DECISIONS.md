@@ -36,6 +36,16 @@ varsayım değil" cümlesi hedef makineyi kastediyor.
 
 ---
 
+### 2026-11-19 · Refactor turları açık, 2026-10-24'ün teyidi
+
+**Ne.** Alp (2026-11-19): refactor genel olarak yapılabilir. Bu yeni bir izin değil, 2026-10-24
+kuralının teyidi: tur davranış değiştirmez, kendi dalında yürür, bulduğu hatayı TODO §8k'ye
+yazar, veri kaybı riskinde durur. CLAUDE.md'deki "Yeni refactor turu açılmıyor (DECISIONS
+2026-10-23)" cümlesini Alp 2026-10-24'te kaldırmıştı (15420c1), bir birleştirme geri getirdi
+(e225856); cümle 2026-10-24'ün kuralını anıyor.
+
+---
+
 ### 2026-11-19 · Dördüncü denetim turunun bitirilmesi (`denetim/tur4-bitir`)
 
 2026-11-17 gecesi kesilen iki yarım commit'ten (`denetim/tur4-css` 63af984, `denetim/tur4-tsx` 3b10c18) alınanlar ve bırakılanlar. Alınmayan: reddedilen bırakmada sebebin "öbür kart eski yere geçemiyor" olması (sınıfın kendi dersi de oradaysa bu bir takas değil, hücre zaten reddedilir; cümle var olmayan bir çıkış ima ediyordu, öğretmenin o saatte başka sınıfta olduğu doğru sebep), derslik çakışmasında dersin ve öğretmenin adı ve `Son gün, tarihten önce olamaz` bildirimi (ham boyut payı: üçü birlikte ~1,5 kB, eşik yükseltilmedi), paletten `Kalanı diz`in odağı `Hepsi yerleşti`ye götürmesi (modül düzeyinde süreli bir bayrak; koşu `Hepsi yerleşti`yle bitmezse iki dakika içindeki ilgisiz bir koşu odağı çalabilirdi), koyu temada yer tutucunun soluklaştırılması (yalnız eğiklik alındı: 2026-11-15'te az gören okur için `--muted`'a yükseltilmişti) ve `? Yardım`ın dar çubuktaki hâli (site denetiminde `font-size: 0` ile çözülmüştü; yarım dalın `display: none`'ı adı erişilebilirlik ağacından da silerdi). Plan seçici yarım daldaki gibi hiç daralmayan değil: 1280'de Kaydet'i ikinci satıra itiyordu; önce okul adı, sonra seçici (en az 6rem) daralır.

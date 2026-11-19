@@ -217,7 +217,6 @@ hareket      --dur-fast 110ms · --dur 180ms · --dur-slow 280ms   (süre)
              [data-motion="kapali"] → hepsi 0
              prefers-reduced-motion → hepsi 0, ve ayar bu tabanın gerisine geçmez
 şerit        --ribbon-h 2.25rem   (şeritteki her kontrolün yüksekliği)
-odak         --focus-ring (iki halka: kâğıt boşluğu ve accent)
 sütun        --w-col-xs 8ch … --w-col-2xl 32ch
 geometri     --cell-w/-h · --rowhead-w · --dock-w · --break-w   (rem)
              --day-rule-w 3px   (gün çizgisi; ızgara o sütuna geri verir)
@@ -234,7 +233,7 @@ Süre bir token olduğu hâlde mesafe uzun süre değildi, 2026-08-27'de o da ol
 ### Kabuk
 | Sınıf | İş |
 |---|---|
-| `.app` `.workspace` `.main` | kök sütun · içerik alanı · kaydırma kutusu. `data-section` kökte (tuzak 52), `.main`'de `key={tab}` var, geçiş `@starting-style` |
+| `.app` `.workspace` `.main` | kök sütun · içerik alanı · kaydırma kutusu. `data-section` kökte (tuzak 52). `.main`'de `key={tab}` yok: Program ızgarası `<Activity>`'nin içinde ve bir anahtar onu da yeniden kurardı (`App.tsx`), o yüzden `.main`'in `@starting-style` girişi yalnız açılışın ilk boyamasında koşar, sekme değişince solma yok (TODO RK6) |
 | `.scroll-fade` + `.faded-top` `.faded-bot` | kayan kutunun üstünde ya da altında içerik olduğunu söyler (`scrollFade.ts`). `.grid-wrap`'e uygulanmaz (tuzak 54) |
 | `.topbar` | tek satır. Üstünde ince bir bölüm rengi şeridi, içinde o rengin hafif bir washı |
 | `.tabstrip` `.tab` `.tab-label` | seçili sekme kâğıt zeminli ve accent alt çizgili, tek ve nötr. `flex: 0 0`, daralan çubukta feda edilmez (tuzak 48) |
@@ -247,7 +246,7 @@ Süre bir token olduğu hâlde mesafe uzun süre değildi, 2026-08-27'de o da ol
 ### Kontroller
 | Sınıf | İş |
 |---|---|
-| `.btn` + `.primary` `.danger` `.danger-solid` `.icon` `.link` | `.danger` mürekkeple, `.danger-solid` yalnız diyalogda |
+| `.btn` + `.primary` `.danger` `.danger-solid` `.icon` | `.danger` mürekkeple, `.danger-solid` yalnız diyalogda |
 | `.field` `.field-label` `.form-row` (+`.nowrap`) | etiketli kontrol · bir satırda duranlar |
 | `.num` `.text-sm` `.clock-pick` `.sort-pick` | boyutlanmış girdiler |
 | `.color-pick` + `dialog.color-dialog` `.swatches` `.swatch` | renk seçici ve 36 renklik diyaloğu |
@@ -295,7 +294,7 @@ Süre bir token olduğu hâlde mesafe uzun süre değildi, 2026-08-27'de o da ol
 | `table.availability` (+`.heat`) | boyanan çizelge ve haftanın darlığı ısı tablosu |
 | `.pickers` `.pick-list` `.pick-item` | hangi sayfaların basılacağı |
 | `.print-area` `.print-sheet` `.print-page` `.p-title-main` `.p-daycol` … | kâğıt. Ekranda `.print-page` kâğıdın kendisi, mm cinsinden aynı kutu ve üstünde gölge. `@media print` ekrana özel süsleri geri alır |
-| `.panel` `.panel.inset` `.panel-grid` `.cols` (+`wide-left`) | yüzeyler ve düzen |
+| `.panel` `.panel.inset` `.cols` | yüzeyler ve düzen |
 | `.empty-screen` `.badge` `.hint` `.reason-bar` `.warn-box` … | geri bildirim |
 
 ---
@@ -312,7 +311,7 @@ listesi [DATA.md](DATA.md)'de.
 ## Yeni ekran kurarken
 
 1. **Sekmenin araçları şeride mi?** "Şu an neye bakıyorum" ve "tek tıkla ne yaparım" şeride, liste, sayaç ve açıklama panele. Aracın durumu şeride çıkıyorsa `src/platform/prefs/toolState.ts`'e taşınır (tuzak 18). Şeridin beş maddelik standardı [LAYOUT.md](LAYOUT.md)'de ve `e2e/serit.spec.ts` beşini de ölçer. Üç varlık türünün simgesi `KIND_ICON`'dan gelir.
-2. Yüzey `.panel`, düzen `.cols` ya da akan `.panel-grid`.
+2. Yüzey `.panel`, düzen `.cols`.
 3. Soru sorulacaksa `useDialogs()`, `window.confirm` kullanılmıyor.
 4. Bir şey olduğunu söylemek için `useToast()`.
 5. Bir varlık adı yazılıyorsa `.inspect` ve `useInspect()`, panel onunla gelir.

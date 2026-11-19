@@ -334,7 +334,7 @@ describe('exe klasörü · budama yalnız dolu günlükleri sayıyor', () => {
 // The audit of 2026-11-16 (scratch probe `veri.probe.test.ts`): a wiped WebView2
 // profile opened empty, one teacher went over the live file and today's
 // backup, and on each new day the tiny backup counted as "full", so after ten
-// days none of the ten real backups was left. And B7.37's last hole: a plan
+// days none of the ten real backups was left. And B7.44's last hole: a plan
 // that is not even JSON stopped every folder write without a word.
 const ONE_TEACHER = { ...EMPTY_STATE, teachers: [FULL_STATE.teachers[0]] };
 
@@ -457,7 +457,7 @@ describe('exe klasörü · silinmiş profil (denetim 2026-11-16)', () => {
   });
 });
 
-describe('exe klasörü · JSON olmayan plan ekranda söyleniyor (B7.37)', () => {
+describe('exe klasörü · JSON olmayan plan ekranda söyleniyor (B7.44)', () => {
   it('klasör yazılmıyor ve satır kırmızı, planın adıyla', async () => {
     localStorage.setItem(BASE_KEY, FULL);
     localStorage.setItem(planKey('zz'), FULL.slice(0, 5000));

@@ -35,14 +35,14 @@ Tuzaklar işe başlarken okunur: [docs/TRAPS.md](docs/TRAPS.md)'nin başındaki 
 - [docs/TODO.md](docs/TODO.md): açık işler, karar bekleyen sorular ve kullanıcının not defteri.
 - [docs/TODO-ARCHIVE.md](docs/TODO-ARCHIVE.md): TODO.md'den taşınan biten maddeler, ham notlar ve biten turlar, o günkü hâlleriyle. Oturum başında okunmaz.
 - [docs/ROADMAP.md](docs/ROADMAP.md): Sıradaki sürümler, her birinin çıkma şartı ve hâlâ cevabı beklenen sorular.
-- [docs/ROBODERS.md](docs/ROBODERS.md): asıl rakip Roboders'in, yani babanın bugün kullandığı programın incelemesi.
-- [docs/ASC.md](docs/ASC.md): ikinci kaynak aSc Timetables'ın bölümleri, hangisinin alındığı, hangisinin bilerek alınmadığı ve hangisinin sırada olduğu.
+- [docs/ROBODERS.md](docs/ROBODERS.md): Asıl rakip Roboders'in, yani babanın bugün kullandığı programın incelemesi.
+- [docs/ASC.md](docs/ASC.md): İkinci kaynak aSc Timetables'ın bölümleri, hangisinin alındığı, hangisinin bilerek alınmadığı ve hangisinin sırada olduğu.
 - [CHANGELOG.md](CHANGELOG.md): dışarı bakan, İngilizce sürüm geçmişi.
-- [docs/plan-v0-arsiv.md](docs/plan-v0-arsiv.md): tarihsel, güncellenmiyor. Projenin ilk teknik planı, donmuş bir tarihsel kayıt olarak.
+- [docs/plan-v0-arsiv.md](docs/plan-v0-arsiv.md): Projenin ilk teknik planı, donmuş bir tarihsel kayıt olarak.
 
 ## Çalışma düzeni
 
-- Tek kalıcı checkout, Linux'ta `~/dev/Mozaik`, sürekli worktree yok. Her iş `main`'den açılan kısa ömürlü bir dalda yürür. Checkout aynı anda tek dalda durduğu için orada aynı anda tek oturum yazar; paralel çalışan her oturum ya da ajan geçici bir worktree alır (`git worktree add ~/dev/Mozaik-<iş> -b <dal> main`), dalı birleşince worktree kaldırılır. Biten dallar ve worktree'leri `npm run dal-temizle` temizler: önce kuru koşu, sonra `-- --uygula`; yalnız `origin/main`'e birleşmişi siler, önce bundle'a, `arsiv/<dal>` etiketine ve `scratch/`'i `~/dev/Mozaik-arsiv/`'e alarak (tuzak 154). Elle `git worktree remove` `scratch/`'i siler. Yeni refactor turu açılmıyor (DECISIONS 2026-10-23).
+- Tek kalıcı checkout, Linux'ta `~/dev/Mozaik`, sürekli worktree yok. Her iş `main`'den açılan kısa ömürlü bir dalda yürür. Checkout aynı anda tek dalda durduğu için orada aynı anda tek oturum yazar; paralel çalışan her oturum ya da ajan geçici bir worktree alır (`git worktree add ~/dev/Mozaik-<iş> -b <dal> main`), dalı birleşince worktree kaldırılır. Biten dallar ve worktree'leri `npm run dal-temizle` temizler: önce kuru koşu, sonra `-- --uygula`; yalnız `origin/main`'e birleşmişi siler, önce bundle'a, `arsiv/<dal>` etiketine ve `scratch/`'i `~/dev/Mozaik-arsiv/`'e alarak (tuzak 154). Elle `git worktree remove` `scratch/`'i siler. Refactor turu açılabilir: davranış değiştirmez, kendi dalında yürür (DECISIONS 2026-10-24).
 - Bir TODO maddesine başlamadan önce `git worktree list`'e ve dal adlarına (`git branch -a`) bakılır; o madde için bir dal varsa madde alınmıştır: başlanmaz, raporda söylenir.
 - Commit'ten önce `main`'e bakılır, ilerlediyse `git merge main` ile alınır, rebase yok. Taşıma, içerik ve biçim değişikliği ayrı commit'lerde.
 - Push SSH ile ve yalnız kendi dalı: `git push origin <dal>`. Zorla push, etiket ve `main`'e push yok. CI'ın sonucu beklenmez, `gh run view` ile okunur, dalın CI'ı kırmızıysa önce o düzeltilir.

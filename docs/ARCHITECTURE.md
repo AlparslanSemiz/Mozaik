@@ -22,9 +22,13 @@ bir klasör sınırını geçen import olarak görünsün diye. Birim testi test
 modülün yanında durur, birden çok paketi saran test ana konusunun paketinde
 (2026-10-24). Ağacı `import.meta.glob` ile tarayan iki test (`leaf/lang/i18n.test.ts`,
 `pure/io/library.test.ts`) taşınırken globlarının kökü `src/`'de tutuldu, yani
-taradıkları küme değişmedi. `src/`'nin kökünde kalanlar: `styles.css`, ve konusu
-`src/`'nin dışında olan yedi test (belgeler, betikler, sürüm akışı ve `index.html`'i
-de okuyan `preferences.test.ts`).
+taradıkları küme değişmedi. `src/`'nin kökünde kalanlar: `styles.css`, konusu
+`src/`'nin dışında olan testler (belgeler, betikler, sürüm akışı ve `index.html`'i
+de okuyan `preferences.test.ts`), ve `src/fixtures/`. Fikstürler kökte kalıyor
+(2026-11-19, TODO RF22): tek bir paketin değiller (şema örneklerini `pure/io`, tam dolu
+kursu çözücü, öneri araması, ızgara ve depolama testleri okuyor), ve yolla okunuyorlar:
+birim testleri, E2E dosyaları, betikler ve üç iş akışı. `pure/io/`'nun yanına almak bu
+yolların hepsini değiştirir ve demete bir şey kazandırmaz.
 
 Her kaynak dosya bir katmanın altındaki bir klasörde, yani bir pakette durur (2026-10-24);
 en derin `src/<katman>/<alan>/<altalan>/`, altalan yalnız on beş dosyayı aşan bir alanda.
@@ -123,6 +127,8 @@ altında bir yaprakta durur. Kuralı ölçen şey `.dependency-cruiser.cjs`'teki
 | `pure/dated/dated.ts` | taban haftanın üstündeki tarihli katman (şema v18): tarihin gün sütunu (`dayOf`), gelmeyenler (`addAway`, `moveAway`, `setAwayEnd`), ikame (`setCover`, `coverRows` ile önerilerin sırası, `coverCount`), haftanın sayısı, adı ve geri alınması (`weekChanges`, `weekLabel`, `clearWeek`); çözücü ve ızgara onu okumaz |
 | `pure/entities/relations.ts` | aynı gün olmasın ilişkileri |
 | `pure/solver/solver.ts` | otomatik dizme, kendi kısıt mantığı yok |
+| `pure/solver/improve.ts` | aramadan sonraki iyileştirme geçişi: blok taşıma ve takasla boşluk ve Uyar kuralları azalır, her adım `blocker()`'a sorulur |
+| `pure/solver/shortfall.ts` | takılan koşunun cümlesi: dersleri açık saatini aşan öğretmen, sınıf ya da derslik, ya da aynı güne düşemeyen iki ders için haftada yetmeyen gün (`shortfalls`, `bindingPair`) |
 | `pure/relax/index.ts` | öneri aramasının giriş noktası: bölünmeden önceki tek dosyanın dışa açtığı her şey; `sat.ts` ve dosyaların paylaştığı yardımcılar paketin içinde kalır |
 | `pure/relax/options.ts` | aramaya ne sorulur ve ne döner: aileler ve neyi ucuz saydıkları, seçenekler, bütçeler (`FAMILY_CONFLICTS`), öneri, ilerleme ve sonuç |
 | `pure/relax/verify.ts` | öneriyi veriye uygulamak ve denetlemek (`applyRelaxations`, `applySuggestion`, `verifySuggestion`) |
@@ -293,7 +299,7 @@ için Vite budar, `dist/index.html`'e girmez.
 ### İş mantığı bileşende durmaz
 
 Çakışma, sınır, kapasite ya da blok hesabı saf mantık katmanında yazılır.
-Program şeridindeki "Otomatik diz (N)"in N'i ve iki yıkıcı sorunun saydığı saatler `programView.ts`'teki `describeStrip`'ten,
+Program şeridinin sayıları (havuzda bekleyen blok, sabit olmayan yerleşmiş saat, `N sabit ders`) ve iki yıkıcı sorunun saydığı saatler `programView.ts`'teki `describeStrip`'ten,
 Sorun listesinin sayıları `pure/feasibility/`'ten gelir. Program'ın satırları, havuzu ve
 araç çubuğunun altındaki satır `programView.ts`'te hesaplanır; ne zaman
 hesaplanacakları `Program.tsx`'te kalır, çünkü `Grid`'in memo sınırı `rows`'un
@@ -404,13 +410,17 @@ durduğu için onu gösteren durum da orada olmalı.
 `solver.ts` her yasallık sorusunu `blocker()`'a sorar, yani sürüklemeyi yargılayan
 fonksiyonun kendisine. Kendine ait olanların hepsi aramayla ilgili: her dersin
 arama başlamadan hesaplanan tavanı (tuzak 26), tam dolu bir sınıfın boş kalamayacak
-hücrelerini soran pay denetimi (`coverable`, tuzak 122), ve iki aşama. Önce
+hücrelerini soran pay denetimi (`coverable`, tuzak 122), takıldığında sebebi söyleyen
+sayım (`shortfall.ts`), ve üç aşama. Önce
 geri sarmalı bir arama kurar. Izgara `STALL_LIMIT` kadar düğüm iyileşmezse ya da
 ağaç tükenirse en iyi ızgara bir onarım aşamasına geçer: yersiz bir blok en az
 blok iten hücreye konur, itilenler sıraya girer. Onarımın itmek için saydığı
 günlük sınırlar (aynı ders günde, öğretmen günde) kendi hesabı, ama son söz yine
 `blocker()`'da: onun hayır dediği bir hamle yapılmaz. Onarım rastgeleliği tohumlu
-bir üreteçten alır, yani aynı girdi aynı programı verir.
+bir üreteçten alır, yani aynı girdi aynı programı verir. Bulunan yasal hafta son olarak
+bir iyileştirme geçişinden geçer (`improve.ts`): aramanın koyduğu blokları taşıyıp takas ederek (sabit ve tutulan hücreler yerinde)
+boşlukları ve Uyar kurallarını azaltır, her konan bloğu yine `blocker()`'a sorar ve
+haftayı hiç kötüleştirmez.
 
 Bir ders blok boyu başına bir iş kalemine ayrılır, yani en çok üçe (`solver.ts`
 `[3, 2, 1]` üstünde dönüyor), çünkü aramanın sayaçları (aday hücre kümesi, MRV,

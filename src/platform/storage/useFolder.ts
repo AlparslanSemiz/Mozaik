@@ -56,7 +56,7 @@ export type FolderStatus =
   | { kind: 'izin-gerek'; name: string }
   | { kind: 'yazildi'; name: string; at: Date; files: string[] }
   | { kind: 'bekliyor'; name: string }
-  // `plan`: the folder is fine, a plan's text is not (B7.37); choosing the
+  // `plan`: the folder is fine, a plan's text is not (B7.44); choosing the
   // folder again would not help.
   | { kind: 'hata'; name: string; text: string; plan?: string }
   // The start found this browser's storage empty or unreadable, and the folder
@@ -104,7 +104,7 @@ export interface FolderRun {
  * missing a plan the folder had (A1, A2). A newer copy's plan is still JSON and
  * goes in verbatim, so that copy can open it again from here. Text that is not
  * even JSON cannot go anywhere, and then nothing is written: `broken` names
- * the plan, and the folder's line says so (it used to stop silently, B7.37).
+ * the plan, and the folder's line says so (it used to stop silently, B7.44).
  */
 function withUnreadable(
   lib: Library,
@@ -177,7 +177,7 @@ export function useFolder(library: Library, planId: Id, present: State, rescue =
       if (bundle === null) return;
       if ('broken' in bundle) {
         // A plan whose text is not even JSON: no bundle can carry it, so the
-        // folder is not written at all, and that has to be on screen (B7.37).
+        // folder is not written at all, and that has to be on screen (B7.44).
         setStatus({
           kind: 'hata',
           name: handle.name,
