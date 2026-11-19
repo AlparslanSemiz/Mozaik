@@ -1,5 +1,7 @@
 # ASC — aSc Timetables'ta ne var, bizde ne var, ve neden
 
+İkinci kaynak aSc Timetables'ın bölümleri, hangisinin alındığı, hangisinin bilerek alınmadığı ve hangisinin sırada olduğu.
+
 Bu dosya projenin **özellik pusulası**: aSc'nin ne yaptığı, bizim ne yaptığımız,
 ve aradaki farkın her biri için verilmiş karar.
 
