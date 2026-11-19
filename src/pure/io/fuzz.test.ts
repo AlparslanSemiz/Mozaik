@@ -26,7 +26,15 @@ import { readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { readPlanFile } from './parseState';
-import { parseClasses, parseLessons, parseRooms, parseTeachers } from './import';
+import {
+  parseClasses,
+  parseLessons,
+  parseRooms,
+  parseTeachers,
+  splitGrid,
+  teacherColumns,
+  type TeacherColumn,
+} from './import';
 import { buildBundle, parseBundle } from './bundle';
 import { readBundlePlans } from './parseState';
 import { WEEK_CEILING } from '../../leaf/model';
@@ -325,6 +333,64 @@ describe('fuzz · Excel’den yapıştırma (import.ts)', () => {
     const read = parseLessons(`411\tMÇ\t100000\t2\n412\tMÇ\t1e7\t2\n413\tMÇ\t${WEEK_CEILING}\t2`);
     expect(read.accepted.map((r) => r.className)).toEqual(['413']);
     expect(read.errors).toHaveLength(2);
+  });
+});
+
+// TODO §8f (2026-11-19): the paste readers with what a clipboard can really
+// hold. Any code unit, lone surrogates and U+FFFD (half a UTF-8 sequence
+// decoded), quotes and separators inside cells, header words, rows of any
+// width; and a paste far larger than a school.
+
+/** Bytes cut anywhere and decoded the way a browser decodes a broken file. */
+const halfUtf8 = fc
+  .uint8Array({ maxLength: 64 })
+  .map((bytes) => new TextDecoder('utf-8').decode(bytes));
+const wildCell = fc.oneof(
+  cell,
+  fc.string({ unit: 'binary', maxLength: 12 }),
+  halfUtf8,
+  fc.constantFrom('"', '""', '"a;b"', '\uD800', '\uDFFF', '\uFFFD', '\u0000', '\t\t', ';;', ',,'),
+  fc.constantFrom('Sınıf', 'Ad', 'Adı', 'Soyadı', 'Kısa ad', 'Branş', 'E-posta', 'Derslik'),
+  fc.constantFrom('0x10', '1e3', '1e400', '-0', 'Infinity', 'NaN', '  12  '),
+);
+const wildPaste = fc
+  .record({
+    rows: fc.array(fc.array(wildCell, { maxLength: 9 }), { maxLength: 15 }),
+    sep: fc.constantFrom('\t', ';', ','),
+    eol: fc.constantFrom('\n', '\r\n', '\r'),
+  })
+  .map(({ rows, sep, eol }) => rows.map((r) => r.join(sep)).join(eol));
+const columns = fc.array(
+  fc.constantFrom<TeacherColumn>('name', 'short', 'subject', 'subject2', 'gender', 'email', 'skip'),
+  { maxLength: 10 },
+);
+
+describe('fuzz · bozuk yapıştırma (import.ts, TODO §8f)', () => {
+  it('hiçbir okuyucu atmıyor, alınanlar yine bütün', { timeout: TIMEOUT }, () => {
+    fc.assert(
+      fc.property(wildPaste, columns, (text, given) => {
+        for (const read of [parseRooms, parseClasses]) {
+          for (const row of read(text).accepted) expect(row.name.trim()).not.toBe('');
+        }
+        const found = teacherColumns(splitGrid(text), []);
+        expect(found.cols.length).toBeLessThanOrEqual(
+          Math.max(1, ...splitGrid(text).map((r) => r.length)),
+        );
+        for (const cols of [undefined, given]) {
+          for (const row of parseTeachers(text, undefined, cols).accepted) {
+            expect(row.name.trim()).not.toBe('');
+            expect(row.short).not.toBe('');
+          }
+        }
+        for (const row of parseLessons(text).accepted) {
+          expect(Number.isInteger(row.weeklyHours)).toBe(true);
+          expect(row.weeklyHours).toBeGreaterThan(0);
+          expect(row.weeklyHours).toBeLessThanOrEqual(WEEK_CEILING);
+          expect(row.blocks.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(row.weeklyHours);
+        }
+      }),
+      { numRuns: RUNS, seed: 20261119 },
+    );
   });
 });
 
