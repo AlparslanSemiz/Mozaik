@@ -458,6 +458,16 @@ describe('placedBlocks ve pendingBlocks — ızgaradaki bloklar', () => {
     expect(pendingBlocks(d, d.lessons[3]!)).toEqual([]);
   });
 
+  // Review 4, finding 3: fewer lessons a day cut a 2-hour block to one hour,
+  // and that hour was taken for the whole block: no card, "Hepsi yerleşti".
+  it('2 saatlik bloğun tek saati bloğu bitirmiyor: kalan saat borçlu', () => {
+    const one = withLesson({ id: 'y1', weeklyHours: 2, blocks: [2] }, [[0, 3]]);
+    expect(pendingBlocks(one, lessonById(one, 'y1'))).toEqual([1]);
+    const d = withLesson({ id: 'y1', weeklyHours: 5, blocks: [3, 2] }, [[0, 0]]);
+    // The single is a piece of the 3: two hours of it are left, and the 2.
+    expect(pendingBlocks(d, lessonById(d, 'y1'))).toEqual([2, 2]);
+  });
+
   // The contract says BIGGEST FIRST, and with only 1 and 2 in the model there
   // was no way to tell that apart from "twos first". These are the cases that
   // can tell.

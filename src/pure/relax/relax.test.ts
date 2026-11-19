@@ -13,11 +13,11 @@ import {
 import type { RelaxFamily, RelaxOptions, Suggestion } from './index';
 import { solve } from '../solver/solver';
 import { activePlacements, replaceActiveGrid } from '../grid/programs';
-import { buildIndex } from '../constraints';
+import { buildIndex, pendingBlocks } from '../constraints';
 import { findViolations } from '../constraints/rules';
 import { parseKey } from '../../leaf/model/keys';
 import { WORLDS, closeHours, closeWeek, illegalBlocks, makeWorld } from '../worlds';
-import { forbids } from '../entities';
+import { addNotSameDay, forbids } from '../entities';
 import type { State } from '../../leaf/model/types';
 
 // Every case here runs the solver to a stuck week and then the suggestion
@@ -464,6 +464,91 @@ describe('öneri — veri ve denetçi', () => {
     // One laid hour beside the kept one makes the 2 with it, the other is the
     // 1 (review 3, finding 4: the solver lays that, seed 377).
     expect(check({ ...kept, 's510|0|1': 'l', 's510|1|2': 'l' })).toEqual([]);
+  });
+
+  it('tutulan tek saatli 2 saatlik blok bir saat borçlu: öneri o saati de diziyor (tohum 9)', () => {
+    // Review 4, finding 3: pendingBlocks took a kept single of a 2-hour block
+    // for the whole block, so the lesson owed nothing; 70 of 400 worlds' accepted
+    // suggestions left it an hour short, the pool said "Hepsi yerleşti" and
+    // "Kalanı diz" never laid the hour. The cmp test's world, seed 9.
+    let d = makeWorld({
+      days: 2,
+      hours: 3,
+      rooms: [{ id: 'rA', name: 'A' }],
+      teachers: [
+        { id: 't0', short: 'T0' },
+        { id: 't1', short: 'T1' },
+      ],
+      classes: [
+        { id: 'c0', name: 'C0', roomId: 'rA' },
+        { id: 'c1', name: 'C1', roomId: null },
+      ],
+      lessons: [
+        { id: 'l0', classId: 'c1', teacherId: 't1', weeklyHours: 3, blockSize: 2 },
+        { id: 'l1', classId: 'c1', teacherId: 't0', weeklyHours: 2, blockSize: 2 },
+        { id: 'l2', classId: 'c1', teacherId: 't0', weeklyHours: 1 },
+      ],
+      unavailable: { 't0|0|1': 1, 't0|1|2': 1, 't1|0|2': 1, 't1|1|1': 1, 'c0|1|1': 1 },
+    });
+    d = addNotSameDay(d, 'l0', 'l1');
+    d = replaceActiveGrid(d, { placements: { 'c1|0|0': 'l0', 'c1|1|0': 'l1' } });
+    const l1 = d.lessons.find((x) => x.id === 'l1')!;
+    expect(pendingBlocks(d, l1)).toEqual([1]);
+    const stuck = solve(d, { keepPlaced: true });
+    const list = suggest(d, activePlacements(stuck.state), {
+      keepPlaced: true,
+      budgetMs: 600_000,
+    }).suggestions;
+    expect(list.length).toBeGreaterThan(0);
+    for (const s of list) {
+      expect(verifySuggestion(d, s, { keepPlaced: !s.relaid }), s.family).toEqual([]);
+      const applied = applySuggestion(d, s);
+      const ix = buildIndex(applied);
+      for (const lesson of applied.lessons)
+        expect(ix.placedHours.get(lesson.id) ?? 0, `${s.family} ${lesson.id}`).toBe(
+          lesson.weeklyHours,
+        );
+    }
+    // The week that passed before: l1's kept hour and nothing else.
+    const short: Suggestion = {
+      family: 'teacherHours',
+      changes: [{ kind: 'teacherHour', teacherId: 't1', day: 0, hour: 2 }],
+      placements: {
+        'c1|0|0': 'l0',
+        'c1|1|0': 'l1',
+        'c1|0|1': 'l0',
+        'c1|0|2': 'l0',
+        'c1|1|1': 'l2',
+      },
+      size: 1,
+      proven: false,
+      relaid: false,
+      accepted: [],
+    };
+    expect(verifySuggestion(d, short, { keepPlaced: true })).toContain('eksik kaldı: l1');
+  });
+
+  it('tutulan tek saatli 2 saatlik bloğun borçlu saatini düşmek dersi 1 saat yapıyor, 0 değil', () => {
+    // The kept single owes a 1 the plan does not name; the weeklyHours family
+    // took the plan's 2 off for it and wrote 0 hours beside a placed hour
+    // (review 4, the 400-world run's seeds 187 and 238).
+    let d = makeWorld({
+      days: 1,
+      hours: 2,
+      lessons: [
+        { id: 'a', classId: 's510', teacherId: 'oMC', weeklyHours: 2, blockSize: 2 },
+        { id: 'b', classId: 's510', teacherId: 'oMC', weeklyHours: 1 },
+      ],
+    });
+    d = replaceActiveGrid(d, { placements: { 's510|0|0': 'a', 's510|0|1': 'b' } });
+    const stuck = solve(d, { keepPlaced: true });
+    const [s] = suggest(d, activePlacements(stuck.state), {
+      keepPlaced: true,
+      families: ['weeklyHours'],
+      budgetMs: 600_000,
+    }).suggestions;
+    expect(s?.changes).toEqual([{ kind: 'weeklyHours', lessonId: 'a', hours: 1, blocks: [] }]);
+    expect(verifySuggestion(d, s!, { keepPlaced: true })).toEqual([]);
   });
 
   it('saatler öğretmen ve gün başına birleşiyor', () => {

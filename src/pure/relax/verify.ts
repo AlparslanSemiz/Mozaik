@@ -196,8 +196,11 @@ export function verifySuggestion(
 
   // 5. The week is whole, in the blocks its plan names. Owed blocks alone do
   // not say it: a 2-hour block with one hour on the grid, or with its two
-  // hours on two days, reads as singles, and `pendingBlocks` counts a single
-  // as the block it does not match (cpModel.test.ts found both, 2026-11-15).
+  // hours on two days, reads as singles, and `pendingBlocks` counted a single
+  // as the block it did not match (cpModel.test.ts found both, 2026-11-15).
+  // Since review 4 a single takes only its own hour off that block: a kept
+  // single of a 2-hour lesson owes a 1, and the run has to lay it (seed 9;
+  // the hour short passed, and the pool said "Hepsi yerleşti").
   // So the hours the run laid out, outside the cells it was handed, have to
   // cut into exactly the blocks those cells leave owed: the question model.ts
   // and cpModel.ts ask. The kept cells themselves may sit in a shape the plan

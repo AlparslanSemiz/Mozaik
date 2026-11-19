@@ -13,7 +13,7 @@
 export { closedKey, placementKey } from '../../leaf/model';
 export { buildIndex, occupy, vacate, countPlacedHours, type Index } from './occupancy';
 export { blockerDetail, blocker, check, type BlockCode, type Block, type Verdict } from './engine';
-export { placedBlocks, blockSpans, pendingBlocks, type PlacedBlock } from './blocks';
+export { placedBlocks, blockSpans, pendingBlocks, spendBlock, type PlacedBlock } from './blocks';
 export {
   blockAt,
   place,

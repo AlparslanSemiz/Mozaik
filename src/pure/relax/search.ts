@@ -11,7 +11,7 @@ import {
   closedKey,
   parseKey,
 } from '../../leaf/model';
-import { buildIndex } from '../constraints';
+import { buildIndex, spendBlock } from '../constraints';
 import { activeStudy, withStudyClosed } from '../grid';
 import {
   type Model,
@@ -233,8 +233,10 @@ function relaxerCore(
           const lesson = lessonsById.get(lessonId)!;
           // What is left of the plan names the new shape: drop a 2 from 2+1
           // and the lesson is one hour, drop the 1 and it is one 2-hour block.
+          // A kept single of a 2-hour block owes a 1, which the plan does not
+          // name: dropping it leaves a 1-hour lesson, not none (review 4).
           const left = blockPlan(lesson);
-          for (const size of sizes) left.splice(left.indexOf(size), 1);
+          for (const size of sizes) spendBlock(left, size);
           out.push({
             kind: 'weeklyHours',
             lessonId,

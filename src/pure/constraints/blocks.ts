@@ -97,14 +97,32 @@ export function blockSpans(d: State): Map<string, number> {
  */
 export function pendingBlocks(d: State, lesson: Lesson): number[] {
   const owed = blockPlan(lesson);
-  for (const done of placedBlocks(d, lesson)) {
-    const at = owed.indexOf(done.size);
-    // Not found: the grid holds a shape the plan does not (an old backup, or
-    // hours edited under a placed lesson). Take the biggest thing left rather
-    // than pretend nothing was placed.
-    owed.splice(at === -1 ? 0 : at, 1);
-  }
+  for (const done of placedBlocks(d, lesson)) spendBlock(owed, done.size);
   return owed;
+}
+
+/**
+ * `size` hours off `owed` (biggest first, changed in place): the block of
+ * that size, or, when there is none (a shape the plan does not name: an old
+ * backup, or fewer lessons a day cutting a 2-hour block to one), its hours
+ * off the biggest blocks left, the rest of them still owed. Taking the whole
+ * biggest block away made one hour of a 2-hour lesson read as done: no card,
+ * "Hepsi yerleşti", and "Kalanı diz" never laid the other hour (review 4,
+ * finding 3).
+ */
+export function spendBlock(owed: number[], size: number): void {
+  const at = owed.indexOf(size);
+  if (at !== -1) {
+    owed.splice(at, 1);
+    return;
+  }
+  let hours = size;
+  while (hours > 0 && owed.length > 0) {
+    const big = owed.shift()!;
+    if (big > hours) owed.push(big - hours);
+    hours -= big;
+  }
+  owed.sort((a, b) => b - a);
 }
 
 /** The size a caller means when it does not say. See `blockerDetail`. */
