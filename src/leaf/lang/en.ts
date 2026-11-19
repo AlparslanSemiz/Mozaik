@@ -1223,8 +1223,6 @@ const EN: Sozluk = {
     "This lesson is not on the timetable yet, so nothing can be lost.",
   Aktar: "Hand over",
   "{ne} dersi {kim} öğretmenine geçti.": "The {ne} lesson went to {kim}.",
-  "{ne} dersi {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "The {ne} lesson went to {kim}. {n} lessons went back to the tray.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
     "Sorted descending. Click for ascending",
   "Artan sıralı. Azalana çevirmek için tıklayın":
@@ -1265,10 +1263,7 @@ const EN: Sozluk = {
     "The lesson moved to {ad}. {n} {n:lesson|lessons} went back to the tray.",
   "Ders {kim} öğretmenine geçsin mi?": "Hand the lesson to {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "The placed hours stay where they are.",
-  "{n} ders havuza döner.": "{n} {n:lesson goes|lessons go} back to the tray.",
   "Ders {kim} öğretmenine geçti.": "The lesson went to {kim}.",
-  "Ders {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "The lesson went to {kim}. {n} {n:lesson|lessons} went back to the tray.",
   "Art arda en fazla": "Consecutive at most",
   "Geldiği gün en az": "At least, on a day worked",
   "Günde aynı dersten en fazla": "Same lesson per day at most",
@@ -1821,6 +1816,9 @@ const EN: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Move the {ders} lesson of class {sinif} to {gun} hour {saat}?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} placed and pinned; {sinif} {ders} moved to {gun} hour {saat}.",
   "Kaydır ve koy": "Move and place",
+  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "The {ne} lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
+  "{n} saat havuza döner.": "{n} {n:hour goes|hours go} back to the tray.",
+  "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "The lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
 };
 
 registerSozluk("en", EN);

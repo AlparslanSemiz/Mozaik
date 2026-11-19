@@ -1236,8 +1236,6 @@ const DE: Sozluk = {
     "Dieser Unterricht steht noch nicht im Stundenplan, es kann also nichts verloren gehen.",
   Aktar: "Übergeben",
   "{ne} dersi {kim} öğretmenine geçti.": "Der Unterricht {ne} ging an {kim}.",
-  "{ne} dersi {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "Der Unterricht {ne} ging an {kim}. {n} Stunden gingen zurück ins Ablagefach.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
     "Absteigend sortiert. Klicken für aufsteigend",
   "Artan sıralı. Azalana çevirmek için tıklayın":
@@ -1278,10 +1276,7 @@ const DE: Sozluk = {
     "Die Stunde ist zu {ad} gewechselt. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçsin mi?": "Die Stunde an {kim} übergeben?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Die belegten Stunden bleiben, wo sie sind.",
-  "{n} ders havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçti.": "Die Stunde ist an {kim} gegangen.",
-  "Ders {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "Die Stunde ist an {kim} gegangen. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "Art arda en fazla": "Höchstens am Stück",
   "Geldiği gün en az": "Mindestens an Anwesenheitstagen",
   "Günde aynı dersten en fazla": "Gleicher Unterricht pro Tag höchstens",
@@ -1835,6 +1830,9 @@ const DE: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Die Stunde {ders} der Klasse {sinif} auf {gun}, {saat}. Stunde verschieben?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} eingeplant und angeheftet; {sinif} {ders} auf {gun}, {saat}. Stunde verschoben.",
   "Kaydır ve koy": "Verschieben und einsetzen",
+  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Der Unterricht {ne} ging an {kim}. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
+  "{n} saat havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
+  "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Die Stunde ist an {kim} gegangen. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
 };
 
 registerSozluk("de", DE);

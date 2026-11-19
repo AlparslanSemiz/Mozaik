@@ -1242,8 +1242,6 @@ const FR: Sozluk = {
     "Ce cours n’est pas encore placé, il n’y a donc rien à perdre.",
   Aktar: "Confier",
   "{ne} dersi {kim} öğretmenine geçti.": "Le cours de {ne} est passé à {kim}.",
-  "{ne} dersi {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "Le cours de {ne} est passé à {kim}. {n} cours sont retournés au bac.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
     "Tri décroissant. Cliquez pour croissant",
   "Artan sıralı. Azalana çevirmek için tıklayın":
@@ -1284,10 +1282,7 @@ const FR: Sozluk = {
     "Le cours a été déplacé vers {ad}. {n} {n:leçon est retournée|leçons sont retournées} au bac.",
   "Ders {kim} öğretmenine geçsin mi?": "Confier le cours à {kim} ?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Les heures placées restent en place.",
-  "{n} ders havuza döner.": "{n} {n:leçon retourne|leçons retournent} au bac.",
   "Ders {kim} öğretmenine geçti.": "Le cours est passé à {kim}.",
-  "Ders {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "Le cours est passé à {kim}. {n} {n:leçon est retournée|leçons sont retournées} au bac.",
   "Art arda en fazla": "Consécutives au maximum",
   "Geldiği gün en az": "Au moins, un jour travaillé",
   "Günde aynı dersten en fazla": "Même cours par jour au maximum",
@@ -1841,6 +1836,9 @@ const FR: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Déplacer le cours de {ders} de la classe {sinif} au {gun}, {saat}e heure ?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} placé et épinglé ; {sinif} {ders} déplacé au {gun}, {saat}e heure.",
   "Kaydır ve koy": "Déplacer et placer",
+  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours de {ne} est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
+  "{n} saat havuza döner.": "{n} {n:heure retourne|heures retournent} au bac.",
+  "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
 };
 
 registerSozluk("fr", FR);

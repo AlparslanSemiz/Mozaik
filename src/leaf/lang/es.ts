@@ -1235,8 +1235,6 @@ const ES: Sozluk = {
     "Esta clase aún no está en el horario, así que no hay nada que perder.",
   Aktar: "Pasar",
   "{ne} dersi {kim} öğretmenine geçti.": "La clase de {ne} pasó a {kim}.",
-  "{ne} dersi {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "La clase de {ne} pasó a {kim}. {n} clases volvieron a la bandeja.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
     "Orden descendente. Haga clic para ascendente",
   "Artan sıralı. Azalana çevirmek için tıklayın":
@@ -1277,10 +1275,7 @@ const ES: Sozluk = {
     "La clase se movió al grupo {ad}. {n} {n:clase volvió|clases volvieron} a la bandeja.",
   "Ders {kim} öğretmenine geçsin mi?": "¿Pasar la clase a {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Las horas colocadas se quedan donde están.",
-  "{n} ders havuza döner.": "{n} {n:clase vuelve|clases vuelven} a la bandeja.",
   "Ders {kim} öğretmenine geçti.": "La clase pasó a {kim}.",
-  "Ders {kim} öğretmenine geçti. {n} ders havuza döndü.":
-    "La clase pasó a {kim}. {n} {n:clase volvió|clases volvieron} a la bandeja.",
   "Art arda en fazla": "Máximo seguidas",
   "Geldiği gün en az": "Mínimo el día que viene",
   "Günde aynı dersten en fazla": "Máximo de la misma clase al día",
@@ -1834,6 +1829,9 @@ const ES: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "¿Mover la clase de {ders} del grupo {sinif} al {gun}, hora {saat}?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} colocada y fijada; {sinif} {ders} movida al {gun}, hora {saat}.",
   "Kaydır ve koy": "Mover y colocar",
+  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase de {ne} pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
+  "{n} saat havuza döner.": "{n} {n:hora vuelve|horas vuelven} a la bandeja.",
+  "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
 };
 
 registerSozluk("es", ES);
