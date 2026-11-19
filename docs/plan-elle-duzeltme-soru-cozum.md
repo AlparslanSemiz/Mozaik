@@ -1,6 +1,6 @@
 # Plan · Elle düzeltme ve soru çözüm saatleri
 
-Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; A3 yapıldı (`elle/oneri`, 2026-11-19); A4 yapıldı (`elle/degisiklik`, 2026-11-19); açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
+Tarih: 2026-11-16. Durum: **A1 ve A2 yapıldı (`denetim/program` dalında); B çekirdek yapıldı (`soru-cozum/cekirdek`, 2026-11-19); B8 ve B10 yapıldı (`soru-cozum/ciktilar`, 2026-11-19); B6'nın ilk maddesi yapıldı (`soru-cozum/toplu`, 2026-11-19), ikincisi babayla denenmeyi bekliyor; A3 yapıldı (`elle/oneri`, 2026-11-19); A4 yapıldı (`elle/degisiklik`, 2026-11-19); İkame ile ilişkisi yapıldı (`soru-cozum/ikame`, 2026-11-19); açık sorular cevaplandı (Alp, 2026-11-16).** Kaynak: Alp'in aktardığı babanın iki alışkanlığı.
 Bu dosya işin niçinini ve önerilen yolu tutar; uygulamaya geçerken maddeler [TODO.md](TODO.md)'ye
 numaralı olarak taşınır, verilen kararlar [DECISIONS.md](DECISIONS.md)'ye yazılır.
 
@@ -157,6 +157,11 @@ ProgramVariant {
 
 Gelmeyen öğretmenin soru çözümü "Bugün kim yok?" listesinde ayrı satır olarak görünür, ikame
 istemez (boş geçebilir). İlk sürümde yalnız görünür, atama yok.
+
+**Yapıldı** (`soru-cozum/ikame`, 2026-11-19): `studyRows` (`pure/dated/dated.ts`) o gün yok olan öğretmenlerin o
+günkü soru çözüm saatleri; tarih sayfasının tablosunda saat sırasıyla `3 · Soru çözüm saati · Ayşe Yılmaz · İkame gerekmez`,
+seçicisi yok, `weekChanges`'e ve ikame sayısına girmez, İkame listesi kâğıdında aynı satır. Sınıfa giden bir çıktı bu katmanı
+okumuyor (B9 yerinde). Yokluk tam gün olduğu için (`Absence` saat taşımıyor) "yarım gün" durumu yok.
 
 ---
 

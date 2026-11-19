@@ -19,7 +19,7 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `soru-cozum/inceleme` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
@@ -56,6 +56,22 @@ eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni 
 **Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
 dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
 olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 222.
+
+## 2026-11-19 · Gelmeyenin soru çözüm saati İkame listesinde (`soru-cozum/ikame`)
+
+`soru-cozum/inceleme` (6998970) üstünden; planın "İkame ile ilişkisi" maddesi. `studyRows` (`pure/dated/dated.ts`) o gün yok olan
+öğretmenlerin o günkü soru çözüm saatlerini verir (saat, sonra öğretmen sırası); `coverRows`'a girmez, yani `weekChanges`, çipin
+sayısı, ikame sayısı ve `weekView` onu görmez. Tarih sayfasının tablosunda (`DayDialog.tsx`) saat sırasıyla `3 · Soru çözüm saati ·
+Ayşe Yılmaz · İkame gerekmez`, seçicisi yok; Yazdır'ın İkame listesinde aynı satır, Derslik boş. Yalnız soru çözüm satırı olan günde
+de tablo ve Yazdır görünür. Yeni cümle `İkame gerekmez` dört sözlükte; Sınıf sütunundaki yazı var olan `Soru çözüm saati` (kâğıdın
+kısa `Soru çözümü`'sü İngilizcede "Help" kalıyordu). Sınıfa giden çıktı tarih katmanını okumuyor (B9 yerinde). "Yarım gün devamsızlık"
+yok: `Absence` saat taşımıyor, yokluk hep tam gün. Testler: `dated.test.ts` (satır çıkar, sayılmaz, başka gün ve başkasının saati çıkmaz,
+gezideki sınıf ve derssiz gün boş), `e2e/ikame.spec.ts` (satır, tek seçici, kâğıt, ertesi gün yok). **Boyut** (`npm run boyut`): 6998970
+ham 1 207 927 / brotli 311 320 → 1 208 637 / 311 335 (+710 / +15; eşikler yükseltilmedi). **İnceleme** (taze alt ajan): önemli
+bulgu yok; soru çözüm satırının React anahtarı sıraya bağlıydı ve boş liste koşulu `paper.length === 1` dolaylıydı (düzeldi), LAYOUT
+cümlesi eklendi. Reddedilen: ekran okuyucu ikinci hücreyi "Sınıf: Soru çözüm saati" okur (anlaşılır, gizli yazı bayt ister).
+**Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check (dokunulan dosyalar), vitest 2019 geçti 5 atlandı, hizli 1900
+geçti, boyut yeşil, Playwright `ikame` + `soru-cozum` 8 geçti (`lockf`, iki işçi). Tıklama testi 1920×1080, `scratch/tik/`.
 
 ## 2026-11-19 · İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`)
 
