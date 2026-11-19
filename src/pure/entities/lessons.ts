@@ -11,7 +11,15 @@ import {
   teacherSubjects,
 } from '../../leaf/model';
 import { t } from '../../leaf/i18n';
-import { blocker, buildIndex, place, placedBlocks, placementKey, sanitize } from '../constraints';
+import {
+  blocker,
+  buildIndex,
+  closedKey,
+  place,
+  placedBlocks,
+  placementKey,
+  sanitize,
+} from '../constraints';
 import { activePinned, activePlacements, mapProgramGrids, replaceActiveGrid } from '../grid';
 import { newId } from './identity';
 
@@ -255,8 +263,8 @@ export function moveLessonToClass(
  * `updateClass(d, id, { roomId })` alone wrote the new room and judged
  * nothing: every placed hour that met another class of the new room became a
  * room clash on the grid, quietly. So each of the class's placed blocks is
- * offered the new room as it stands; a block that meets another class there
- * at any of its hours goes back to the tray, with its pins, in every program
+ * offered the new room as it stands; a block that meets another class there,
+ * or an hour the room is closed, goes back to the tray, with its pins, in every program
  * (the rooms are the plan's, only the grids differ). Nothing else is judged:
  * the class, its teachers and its hours did not move.
  *
@@ -277,13 +285,16 @@ export function moveClassToRoom(
     roomId === null ? [] : classes.filter((x) => x.roomId === roomId && x.id !== classId);
   const originalActive = d.activeProgramId;
   let work: State = { ...d, classes };
-  if (mates.length > 0) {
+  if (roomId !== null) {
     for (const program of d.programs) {
       let grid: State = { ...work, activeProgramId: program.id };
       const placements = { ...activePlacements(grid) };
       const pinned = { ...activePinned(grid) };
       const open = program.id === originalActive;
+      // Another class of the room at that hour, or the room itself closed then:
+      // the two room questions `blocker()` asks of a drop.
       const taken = (day: number, hour: number) =>
+        d.unavailable[closedKey(roomId, day, hour)] !== undefined ||
         mates.some((m) => placements[placementKey(m.id, day, hour)] !== undefined);
       for (const lesson of grid.lessons) {
         if (lesson.classId !== classId) continue;

@@ -2114,6 +2114,18 @@ describe('moveClassToRoom', () => {
     expect(moveClassToRoom(d, d.classes[0]!.id, d.rooms[0]!.id).state).toBe(d);
   });
 
+  it('yeni dersliğin KAPALI saatine düşen blok da havuza dönüyor', () => {
+    let d = school();
+    d = {
+      ...d,
+      classes: d.classes.filter((c) => c.name !== '511'),
+      lessons: d.lessons.slice(0, 1),
+    };
+    d = setAvailability(d, d.rooms[1]!.id, [{ day: 0, hour: 1 }], true);
+    const { returned } = moveClassToRoom(d, d.classes[0]!.id, d.rooms[1]!.id);
+    expect(returned).toBe(2);
+  });
+
   it('SABİTLEME kalkıyor ve öteki programın saati ayrı sayılıyor', () => {
     let d = school();
     d = setBlockPinned(d, d.classes[0]!.id, 0, 0, true);
