@@ -111,13 +111,7 @@ function world(seed: number): Case {
   // Now and then a laid-out part that stays where it is.
   const keepPlaced = r() < 0.3;
   if (keepPlaced) {
-    // `improve: false` here and below: the weeks this test compares come out
-    // of the solver's answer, and a better answer is a different random pool.
-    // With the improvement pass on, seed 55 draws a broken week on which the
-    // CP model and `legal()` disagree (TODO B5.13); the pool is kept as it was.
-    const laid = {
-      ...activePlacements(solve(d, { keepPlaced: false, improve: false }).state),
-    };
+    const laid = { ...activePlacements(solve(d, { keepPlaced: false }).state) };
     for (const key of Object.keys(laid)) if (r() < 0.6) delete laid[key];
     d = replaceActiveGrid(d, { placements: laid });
   }
@@ -343,7 +337,7 @@ describe('CP-SAT modeli (cpModel.ts)', () => {
       const c = world(seed);
       const r = rng(seed * 7919);
       const frame = frameOf(c.d, c.opts);
-      const stuck = solve(c.d, { keepPlaced: c.opts.keepPlaced, improve: false });
+      const stuck = solve(c.d, { keepPlaced: c.opts.keepPlaced });
       const pool: Array<Record<string, Id>> = [activePlacements(stuck.state)];
       for (const which of FAMILIES) {
         const found = suggest(c.d, activePlacements(stuck.state), {
@@ -402,6 +396,31 @@ describe('CP-SAT modeli (cpModel.ts)', () => {
     // Not a free green: both answers have to come up often.
     expect(accepted).toBeGreaterThan(100);
     expect(refused).toBeGreaterThan(100);
+  });
+
+  it('tutulan tek saati olan 2+1 derste eksik ya da bölünmüş haftayı ikisi de reddediyor (tohum 55)', () => {
+    // B5.13: with l1's single kept, verifySuggestion passed a week one hour
+    // short, and one with the owed 2-hour block as two singles; the CP model
+    // and model.ts did not. Seed 55's world with the grid another solver seed
+    // keeps (the improvement pass drew it once).
+    const c0 = world(55);
+    const c: Case = { ...c0, d: replaceActiveGrid(c0.d, { placements: { 'c0|0|1': 'l1' } }) };
+    expect(c.opts.keepPlaced).toBe(true);
+    const frame = frameOf(c.d, c.opts);
+    const weeks: Array<[Record<string, Id>, boolean]> = [
+      [{ 'c0|0|1': 'l1', 'c0|0|2': 'l0', 'c0|1|1': 'l1' }, false],
+      [{ 'c0|0|1': 'l1', 'c0|0|2': 'l0', 'c0|1|1': 'l1', 'c0|1|3': 'l1' }, false],
+      [{ 'c0|0|1': 'l1', 'c0|0|2': 'l0', 'c0|1|0': 'l1', 'c0|1|1': 'l1' }, true],
+    ];
+    for (const which of FAMILIES) {
+      const cw = buildCpWeek(c.d, frame, which, c.opts, {});
+      for (const [week, ok] of weeks) {
+        const values = cpValuesOf(c.d, frame, cw, week);
+        const cp = values !== null && cpEvaluate(cw, values).ok;
+        expect(cp, `${which} ${JSON.stringify(week)}`).toBe(ok);
+        expect(legal(c, which, week), `${which} ${JSON.stringify(week)}`).toBe(ok);
+      }
+    }
   });
 
   it('yazılan baytlar, reddedilen haftada da kaydın kendisiyle aynı cevabı veriyor', () => {

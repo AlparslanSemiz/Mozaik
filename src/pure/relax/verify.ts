@@ -7,7 +7,6 @@ import {
   type Id,
   type Relaxation,
   type State,
-  blockPlan,
   closedKey,
   lessonSubject,
   parseKey,
@@ -198,11 +197,14 @@ export function verifySuggestion(
   // not say it: a 2-hour block with one hour on the grid, or with its two
   // hours on two days, reads as singles, and `pendingBlocks` counts a single
   // as the block it does not match (cpModel.test.ts found both, 2026-11-15).
-  // So for a lesson the run laid out whole, its runs on the grid have to cut
-  // into its plan. Not for one with kept cells: those may sit in a shape the
-  // plan does not (an old backup), and the run did not make it.
+  // So the hours the run laid out, outside the cells it was handed, have to
+  // cut into exactly the blocks those cells leave owed: the question model.ts
+  // and cpModel.ts ask. The kept cells themselves may sit in a shape the plan
+  // does not (an old backup), and the run did not make them. Until 2026-11-19
+  // a lesson with a kept cell was not cut at all, and two singles of a 2+1
+  // lesson, one hour short, passed (TODO B5.13).
   const fixed = fixedCells(base, opts.keepPlaced);
-  const keptOf = new Set(Object.values(fixed));
+  const fixedState = replaceActiveGrid(applied, { placements: fixed });
   const grid = activePlacements(applied);
   const days = applied.settings.days.length;
   const hourCount = applied.settings.hours.length;
@@ -211,19 +213,20 @@ export function verifySuggestion(
       problems.push(`eksik kaldı: ${lesson.id}`);
       continue;
     }
-    if (keptOf.has(lesson.id)) continue;
     const runs: number[] = [];
     for (let g = 0; g < days; g++) {
       let run = 0;
       for (let h = 0; h <= hourCount; h++) {
-        if (h < hourCount && grid[placementKey(lesson.classId, g, h)] === lesson.id) run++;
+        const key = placementKey(lesson.classId, g, h);
+        if (h < hourCount && grid[key] === lesson.id && fixed[key] === undefined) run++;
         else if (run > 0) {
           runs.push(run);
           run = 0;
         }
       }
     }
-    if (!cutsInto(runs, blockPlan(lesson))) problems.push(`eksik kaldı: ${lesson.id}`);
+    if (!cutsInto(runs, pendingBlocks(fixedState, lesson)))
+      problems.push(`eksik kaldı: ${lesson.id}`);
   }
 
   // 6. What the run could not move did not move.

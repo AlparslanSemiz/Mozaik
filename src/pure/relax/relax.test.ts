@@ -434,6 +434,35 @@ describe('öneri — veri ve denetçi', () => {
     ).toEqual([]);
   });
 
+  it('denetçi tutulan hücresi olan derste de dizilen saatleri borçlu bloklara bölüyor', () => {
+    // A 2+1 lesson with one kept single owes a 2-hour block. Two singles, or
+    // one single an hour short, passed: the kept lesson was not cut and
+    // pendingBlocks took a single for the 2 (cpModel.test.ts, seed 55, B5.13).
+    let d = makeWorld({
+      days: 2,
+      hours: 4,
+      lessons: [{ id: 'l', classId: 's510', teacherId: 'oMC', weeklyHours: 3, blockSize: 2 }],
+    });
+    d = replaceActiveGrid(d, { placements: { 's510|0|0': 'l' } });
+    const s: Suggestion = {
+      family: 'teacherHours',
+      changes: [],
+      placements: {},
+      size: 0,
+      proven: false,
+      relaid: false,
+      accepted: [],
+    };
+    const check = (placements: Record<string, string>) =>
+      verifySuggestion(d, { ...s, placements }, { keepPlaced: true });
+    const kept = { 's510|0|0': 'l' };
+    expect(check({ ...kept, 's510|1|0': 'l', 's510|1|2': 'l' })).toContain('eksik kaldı: l');
+    expect(check({ ...kept, 's510|1|0': 'l' })).toContain('eksik kaldı: l');
+    expect(check({ ...kept, 's510|1|0': 'l', 's510|1|1': 'l' })).toEqual([]);
+    // Next to the kept hour: the run the search laid is still the 2.
+    expect(check({ ...kept, 's510|0|1': 'l', 's510|0|2': 'l' })).toEqual([]);
+  });
+
   it('saatler öğretmen ve gün başına birleşiyor', () => {
     const d = world('ogretmen-hafta-kapali');
     const lines = suggestionLines(d, {
