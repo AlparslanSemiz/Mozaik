@@ -77,8 +77,8 @@ async function park(page: Page) {
 
 /**
  * The lowest painted contrast of any ink in these rows, with who it was.
- * Skipped, by name: what TODO E1 has yet to raise ("Sil"), and what WCAG exempts
- * (a disabled control).
+ * Skipped, by name: what WCAG exempts (a disabled control). "Sil" was skipped
+ * too until TODO E1 gave it --bad-ink (6.84 on --paper, 5.98 on --zebra before).
  */
 const lowestInk = (rows: Locator) =>
   rows.evaluateAll((list) => {
@@ -121,8 +121,7 @@ const lowestInk = (rows: Locator) =>
         o *= parseFloat(getComputedStyle(e).opacity);
       return o;
     };
-    const skipped = (el: Element) =>
-      el.closest('.btn.danger, :disabled, [aria-disabled="true"]') !== null;
+    const skipped = (el: Element) => el.closest(':disabled, [aria-disabled="true"]') !== null;
     let worst = { ratio: 99, who: '' };
     for (const row of list) {
       const inks: Element[] = [];

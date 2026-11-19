@@ -185,6 +185,30 @@ test.describe('8. Tema', () => {
         contrast(t['--muted']!, t['--closed']!),
         'kapalı saatteki soluk yazı — ızgaranın en küçük puntosu',
       ).toBeGreaterThanOrEqual(5);
+
+      // A state WRITTEN AS TEXT holds the rows' 7:1 (DESIGN, Erişilebilirlik;
+      // TODO E1): the badge on its own ground, "Sil" in a row on both stripes
+      // and under the pointer, the split picker's reason on its popover. The
+      // bare --ok/--warn/--bad stay at the AA floor above: they are the edges,
+      // dots and rules of the same states, not their words.
+      const ink = await tokens(page, [
+        '--ok-ink',
+        '--warn-ink',
+        '--bad-ink',
+        '--zebra',
+        '--raised',
+      ]);
+      const all = { ...t, ...ink };
+      for (const [fg, bg] of [
+        ['--ok-ink', '--ok-bg'],
+        ['--warn-ink', '--warn-bg'],
+        ['--warn-ink', '--raised'],
+        ['--bad-ink', '--bad-bg'],
+        ['--bad-ink', '--paper'],
+        ['--bad-ink', '--zebra'],
+      ] as const) {
+        expect(contrast(all[fg]!, all[bg]!), `${fg} on ${bg}`).toBeGreaterThanOrEqual(7);
+      }
     });
   }
 
@@ -732,8 +756,9 @@ test.describe('11. Görsel cila', () => {
     ]);
     // Not identical to a plain button until the pointer is already on it
     expect(danger).not.toBe(plain);
-    const bad = await tokens(page, ['--bad']);
-    expect(danger).toBe(bad['--bad']);
+    // In its state's ink, the row-readable one (TODO E1), not the bare --bad.
+    const bad = await tokens(page, ['--bad-ink']);
+    expect(danger).toBe(bad['--bad-ink']);
   });
 });
 

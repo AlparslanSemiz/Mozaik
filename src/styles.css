@@ -155,7 +155,8 @@
   --warn: #8a6100;  --warn-bg: #fdf0cf;
   --bad: #b0201c;  --bad-bg: #fbdcda;
   /* THE INK of a state written ON its own ground: a badge, the health pill,
-     the reason bar. --ok on --ok-bg was 4.84:1 at 12-13px (and --warn 4.89,
+     the reason bar; and of a state written as text in a row ("Sil", the split
+     picker's reason), where --bad and --warn were 6.84 and 5.54. --ok on --ok-bg was 4.84:1 at 12-13px (and --warn 4.89,
      --bad 5.33), under the 7:1 the rows hold (TODO E1). The three colours above
      are searched and stay what they are — they are the borders, dots and
      edges of the same states. The ink is the same colour pushed toward black
@@ -1683,9 +1684,12 @@ textarea {
    until the pointer was already on it. The INK carries that, not the border:
    a red rule around every "Sil" is 25 red rectangles down a teacher list, and
    the danger colour stops meaning danger when it is the page's background
-   pattern. The border comes back on hover, with --bad-bg behind it. */
+   pattern. The border comes back on hover, with --bad-bg behind it.
+   The ink is --bad-ink and not --bad: "Sil" sits in list rows, and rows hold
+   7:1. --bad was 6.84 on --paper and 5.98 on --zebra; --bad-ink is 9.24 /
+   8.08, and 7.19 on --bad-bg under the pointer (TODO E1). */
 .btn.danger {
-  color: var(--bad);
+  color: var(--bad-ink);
 }
 
 .btn.danger:hover:not(:disabled) {
@@ -4737,7 +4741,7 @@ table.sheet-lessons td:last-child {
 .split-option.disabled:hover,
 .split-option.disabled:focus-visible {
   background: var(--warn-bg);
-  color: var(--warn);
+  color: var(--warn-ink);
 }
 
 .split-option-mark {
@@ -4754,8 +4758,10 @@ table.sheet-lessons td:last-child {
   font-variant-numeric: tabular-nums;
 }
 
+/* --warn-ink, not --warn: the reason is the smallest type in the picker, and
+   --warn was 5.54 on --paper (TODO E1); the ink is 8.64, 7.63 on --warn-bg. */
 .split-option-why {
-  color: var(--warn);
+  color: var(--warn-ink);
   font-size: var(--fs-xs);
   font-weight: 600;
   white-space: nowrap;
