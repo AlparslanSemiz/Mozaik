@@ -299,6 +299,34 @@ Süre bir token olduğu hâlde mesafe uzun süre değildi, 2026-08-27'de o da ol
 
 ---
 
+## Okul bilgileri'nin iskeleti
+
+Okul bilgileri'nin tasarımı öteki sekmelere benzemek zorunda değil, tek şartı kendi
+içinde simetrik olması (Alp, TODO B2). Seçilen iskelet yine de `.cols`, çünkü ölçüldüğünde
+simetriyi zaten veriyordu ve ayrı bir iskelet aynı sözü ikinci bir yerde tutmak olurdu
+(2026-11-19, B2.1):
+
+- **İki sütun, her bölümde aynı.** Solda bölümün işi, sağda `--aside-w` genişliğinde ray
+  (23,5–37 rem). Yedi bölümün yedisinde sol sütun ve ray aynı x'te başlar ve aynı
+  genişlikte biter; sayfanın iki yanındaki boşluk eşit (%100'de 19,5 px, %150'de 29,3 px).
+  Zil ve günler, Derslikler ve Branşlar'da Başlarken iki sütunun üstünde tam genişlikte.
+- **Bir sütunun panelleri aynı kenarda**, başlık yazıları tek bir sol eksende (panel
+  dolgusu ve 4 px'lik bölüm çizgisi her panelde aynı).
+- **İki sütunun ilk başlığı aynı y'de.** Rayın yapışkan başlık bandı, dar rayda alta
+  sarılan "?" ve ekleme panelinin 3 rem'lik ilk satırı bunu 2 ile 3 px bozuyordu; üçü de
+  düzeltildi. Kalan tek fark Hakkında'nın rayı: `Teknik bilgiler` katlı bir `summary`,
+  `Sıfırla` bir `h3`, ikisi de panel başlığından küçük (1,1 px yukarıda).
+- **68 rem'in altında** ray sola iner ve iki sütun aynı kenarlarla üst üste biner.
+
+Ölçüm `getBoundingClientRect` ile ve hareket bittikten sonra (tuzak 59 ve 99): 1366, 1600
+ve 1920 genişlikte Windows %100, %125 ve %150 benzetimi (CSS kutusu ve DPR), 1920'de
+uygulama ölçeği %80, %100 ve %150, iki tema; ayrıca 2560×1440, 1440×900 ve 1280×800 DPR 2
+ve 1920×1200. Hepsinde yatay taşma 0, kırpılan kutu 0, Hakkında'da bütün katlı paneller
+açıkken de yatay kaydırma yok. Bunlar bir tarih, kural değil (tuzak 42); gerçek ekranda
+bakılmadı, benzetim.
+
+---
+
 ## Makine tercihleri
 
 Tema, ölçek, havuz, şerit, müsaitlik saati, hareket, dil ve program
