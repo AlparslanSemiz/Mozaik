@@ -112,7 +112,7 @@ altında bir yaprakta durur. Kuralı ölçen şey `.dependency-cruiser.cjs`'teki
 | `pure/entities/defaults.ts` | yeni bir okulun başlangıcı: zil, günler, sınırlar ve kurallar, saat adları, `emptyState` |
 | `pure/entities/subjects.ts` | branşlar: kısa adları, seçicinin seçenekleri, öğretmen sırası, ekleme, ad değiştirme ve silme |
 | `pure/entities/roster.ts` | derslikler, öğretmenler ve sınıflar: ekleme, güncelleme, silme, derslik aramaları ve listelerin elle sırası (`reorderList`) |
-| `pure/entities/lessons.ts` | dersler: ekleme, güncelleme, başka öğretmene ya da sınıfa taşıma (`transferLesson`, `moveLessonToClass`), silme |
+| `pure/entities/lessons.ts` | dersler: ekleme, güncelleme, başka öğretmene ya da sınıfa taşıma (`transferLesson`, `moveLessonToClass`) ve bunun sorusu ile bildirimi (`handQuestion`, `handNotice`), silme |
 | `pure/entities/settings.ts` | okul ayarları ve `remapDays` (gün listesi değişince program kaymasın, tuzak 11), `settingsLoss` |
 | `pure/entities/availability.ts` | kapalı saatler, bütün hafta ve açık kalan saatler (`openHours`) |
 | `pure/entities/rows.ts` | Excel'den yapıştırılan satırlar öğretmen, sınıf ve derse |
