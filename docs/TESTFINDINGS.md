@@ -26,6 +26,35 @@ Kalıcı kural: <yok | TRAPS.md, tuzak N>
 
 ## Kayıtlar
 
+### 2026-11-19 · `playwright.webkit.config.ts` (Playwright WebKit 2388, Mac, iki işçi) · `ikame.spec.ts` ve tam süit (`duzelt/webkit-ikame`)
+Bulgu: `ikame.spec.ts` iki test kırmızıydı. (1) "tarihli değişiklikleri taşıyan plan dosyası…" (`:138`)
+fe317c0'dan (testin yazıldığı commit, 2026-11-16) beri: WebKit tıklanan düğmeye odak vermez, yani fareyle
+açılan tarih sayfasının açanı yok ve kapanınca odak `useReturnFocus`'un yedeğine, `<main>`'e gidiyor (ölçüldü);
+klavyeyle açılınca çipe dönüyor. Safari'de ve iPad'de de tıklama ve dokunma düğmeye odak vermez, yani
+kullanıcının gördüğü bir kayıp değil (odak `body`'ye değil içeriğe düşüyor). (2) "Son gün rakam rakam" (`:230`)
+704fb8a'dan (testin yazıldığı commit) beri: Playwright'ın WebKit'i kutuyu tr-TR sırasıyla (gün.ay.yıl) diziyor
+ve odakta gün seçili, Chromium ve Firefox dile bakmadan ay/gün/yıl; testin Tab'ı WebKit'te aya yazıyordu
+(2026-12-18). Kutu WebKit'te klavyeyle değişiyor ve her rakamda `input` atıyor ("tarih kutusu klavyeyle hiç
+değişmiyor" ve tuzak 223'ün "WebKit yazarken hiç atmaz"ı yanlıştı); `DateBox`'ın taslağı orada da tutuyor.
+Eski iki commit'te geçici worktree ile aynı iki kırmızı görüldü. Tam süit: 826 testte 790 geçti, 19 kırmızı,
+17 atlandı (18,5 dk). 19'un 18'i `main`'de (abc991f) aynı dosyalar WebKit'te koşunca da aynı testlerde kırmızı:
+Tab ve odak (`bos-ekran` 359/386, `erisim` 221, `renk` 704, `zebra` 469 iki temada, `kontrol` 498, `otomatik`
+137; WebKit'in Tab'ı varsayılan olarak bağlantıda ve düğmede durmuyor, tıklama odak vermiyor), PDF dosya
+adı görünüşte aynı ama eşit değil (`kisi` 274/322/346, `yazdir` 1297; büyük olasılıkla Unicode normalizasyonu,
+ölçülmedi), `temel` 1074 (16 px .ico), ve beşi `ResizeObserver loop completed with undelivered notifications`
+sayfa hatası (`gorunum` 522/702, `kurulum` 146, `planlar` 93, `program` 1436). 19.'su bu gecenin yeni testi
+`soru-cozum.spec.ts:11`, üç tekrarda üçü aynı `ResizeObserver` hatasıyla: havuz açılıp kapanıyor, `main`'deki
+havuz testi (`program` 1436) aynı hatayla kırmızı, yani sebep eski.
+Tür: (1) ve (2) test kusuru, ürün kusuru yok. Eski 18 ayrılmadı (2026-10-09 kaydının devamı; TODO B7.21 "yapılmayacak" diye kapalı);
+`ResizeObserver` döngüsü bir tarayıcı uyarısı (gözlenen kutu geri çağırmada boy değiştiriyor, bildirim sonraki
+kareye kalıyor), Safari'de görünen bir etkisi ölçülmedi.
+Ne yapıldı: (1) test WebKit'te çipi klavyeyle açıyor, (2) test WebKit'te günün bölümüne Tab'sız giriyor ve Esc'li
+taslak adımı WebKit'te de koşuyor; Chromium, Firefox ve WebKit `ikame` yeşil (takvim testi `:open` istediği için
+Firefox ve WebKit'te atlanıyor). Eski 18 ve `soru-cozum.spec.ts:11` bırakıldı: sebepleri bu dalın değil; `kapan.ts`
+`ResizeObserver` hatasını susturmuyor, çünkü döngü uygulamanın kendi gözlemcisinden (`gridFit.ts` ya da havuz) geliyor
+olabilir, bakılmadı.
+Kalıcı kural: TRAPS.md, tuzak 223 (WebKit notu).
+
 ### 2026-10-24 · `exe-windows.yml` 40126622451, `guncelleme-windows.yml` 40126620642 → 40128285002 (`tp7-windows-exe`) · zincir `main`'e bağlandıktan sonra
 Bulgu: (1) `main`'in iki A2 gerçek exe testi Windows'ta ilk kez koştu ve düştü: oturum dil için
 sayfayı bir kez yeniden yüklediğinden boş açılış iki açılış oluyor ve ikincisi boş paketi boş

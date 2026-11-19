@@ -608,7 +608,7 @@ hiçbirini kapatmaz. Bir satır kapandığında buradan çıkar ve neyle kapand�
 | Babanın makinesi: 4 GB RAM, eski işlemci | işlemcinin 4 kat yavaşlatılması ([WORKLOG.md](WORKLOG.md)) | bellek sınırı taklit edilmiyor, ve o makinede ölçüm yok ([TODO.md](TODO.md) §8b) |
 | Windows ekran ölçeği | `e2e/gorunum.spec.ts`'te 1920 ve "Windows %125" kutuları | babanın ölçeği %100 (2026-10-09, kesin). Babanın ayarı programa göre değiştirilmez: program %100'de de %125'te de düzgün görünmeli, %125 kutuları korunur. Süitin geri kalanı yalnız 1920×1080'de koşuyor |
 | Edge, WebView2, Brave | Playwright'ın Chromium'u | aynı Blink motoru, ama sürüm, politika ve font farkı var |
-| Safari, iPad ve WebKitGTK | `npm run test:webkit` (Playwright'ın WebKit'i, 2026-10-09'dan beri; 618'in 19'u kırmızı, TESTFINDINGS); dokunma `dokunmatik.spec.ts`'te taklit olaylarla (2026-11-16) | Playwright'ın WebKit'i, WebKitGTK ve Safari aynı ailenin üç ayrı portu, birinin geçmesi ötekini kanıtlamaz. Gerçek bir iPad'de parmakla hiç denenmedi |
+| Safari, iPad ve WebKitGTK | `npm run test:webkit` (Playwright'ın WebKit'i, 2026-10-09'dan beri; 2026-11-19'da 826'nın 19'u kırmızı, 18'i `main`'de de, TESTFINDINGS); dokunma `dokunmatik.spec.ts`'te taklit olaylarla (2026-11-16) | Playwright'ın WebKit'i, WebKitGTK ve Safari aynı ailenin üç ayrı portu, birinin geçmesi ötekini kanıtlamaz. Gerçek bir iPad'de parmakla hiç denenmedi |
 | Linux ikilisi (WebKitGTK) | `npm run exe:e2e`, gerçek pencere | WebDriver'ın girdi benzetimi yok, olaylar sayfanın içinde üretiliyor (tuzak 127) |
 | GTK'nın dosya seçicisi, kâğıda yazdırma | elle görüldü | WebDriver oturumunda açılmıyor (tuzak 133), kâğıt hiç ölçülmüyor |
 | macOS | hiçbir şey | `kayma.spec.ts`'in oluk farkı açık bir soru (TODO B7.7) |
