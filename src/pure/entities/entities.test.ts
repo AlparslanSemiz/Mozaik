@@ -5,7 +5,15 @@
 // from index 1 to index 0 — without remapping, every lesson would appear to
 // have been taught a day earlier and nobody would notice (docs/TRAPS.md pitfall 11).
 
-import { buildIndex, closedKey, place, placementKey, setBlockPinned } from '../constraints';
+import {
+  blockerDetail,
+  buildIndex,
+  closedKey,
+  place,
+  placementKey,
+  setBlockPinned,
+} from '../constraints';
+import { lessonName } from '../feasibility';
 import { lessonSubject } from '../../leaf/model/subjects';
 import {
   addClass,
@@ -1768,6 +1776,41 @@ describe('entityWeek', () => {
     expect(week[0]![0]!.bottom).toBe('Mat');
     // Colour is the TEACHER's, in every view — the same rule the grid follows.
     expect(week[0]![0]!.color).toBe(0);
+  });
+
+  // TODO §8d: three places read `teacher.subject` and ignored `second`, so a
+  // lesson taught under the teacher's OTHER subject was named by her first.
+  it('ikinci branştan verilen ders üç yerde de İKİNCİ branşla anılıyor', () => {
+    let d = emptyState();
+    d = addRoom(d, 'A');
+    d = addTeacher(d, {
+      name: 'Ayşe Var',
+      short: 'AV',
+      subject: 'Matematik',
+      subject2: 'Fizik',
+      gender: '',
+    });
+    d = addTeacher(d, { name: 'Can Er', short: 'CE', subject: 'Kimya', subject2: '', gender: '' });
+    d = addClass(d, '510', d.rooms[0]!.id);
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 1,
+      blocks: [],
+      second: true,
+    });
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 1,
+      blocks: [],
+    });
+    d = place(d, d.lessons[0]!.id, 0, 0, 1);
+    const ix = buildIndex(d);
+
+    expect(entityWeek(d, 'class', d.classes[0]!.id)[0]![0]!.bottom).toBe('Fzk');
+    expect(lessonName(ix, d.lessons[0]!.id)).toBe('510 · AV Fizik');
+    expect(blockerDetail(d, ix, d.lessons[1]!.id, 0, 0, 1)?.message).toContain('Fizik');
   });
 
   it('dersliğin haftası onu KULLANAN sınıfı yazar', () => {
