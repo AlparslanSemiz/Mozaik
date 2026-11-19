@@ -427,11 +427,6 @@
   --press: 1px;
   --pop: .97;
 
-  /* Focus. Two rings, so it survives on any plane: a --paper gap first, then
-     the accent. Keyboard navigation has to be visible on the grid, on a
-     palette swatch and on the top bar alike. */
-  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
-  --blur: 12px;
 
   /* Table column ladder. The unit is the HEADING's ch (table.list th =
      --fs-xs); a BOX's width lives on the box and is in the body's ch. The
@@ -1690,29 +1685,6 @@ textarea {
    a red rule around every "Sil" is 25 red rectangles down a teacher list, and
    the danger colour stops meaning danger when it is the page's background
    pattern. The border comes back on hover, with --bad-bg behind it. */
-/* A button that is a DESTINATION, inside a table cell: no frame, no surface,
-   because a bordered rectangle in every row of a four-row table is four
-   rectangles saying nothing. It still hovers and focuses like a button. */
-.btn.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) 0;
-  border-color: transparent;
-  background: none;
-  font-weight: 600;
-}
-
-.btn.link:hover:not(:disabled) {
-  background: none;
-  border-color: transparent;
-  color: var(--accent);
-}
-
-.btn.link[aria-current="true"] {
-  color: var(--accent);
-}
-
 .btn.danger {
   color: var(--bad);
 }
@@ -3667,11 +3639,6 @@ table.grid:not(.dragging) tbody tr:hover > .row-head {
 .step-icon svg {
   width: 1.125rem;
   height: 1.125rem;
-}
-
-/* In the Progress table the row is a `.btn.link`, which has no gap of its own. */
-.btn.link .step-icon {
-  margin-right: var(--space-2);
 }
 
 /* -------------------------------------------------------------------- form */
