@@ -559,7 +559,10 @@ test.describe('43. Veriler nerede', () => {
     expect(shown).toContain('ders-programi-planlar');
 
     // The open plan's row carries a real size, not a dash.
-    const row = panel.locator('tbody tr', { hasText: 'Örnek okul' });
+    // By the whole cell: "örnek okul satırı görüldü mü" is another row's label.
+    const row = panel.locator('tbody tr', {
+      has: page.locator('td', { hasText: /^Örnek okul$/ }),
+    });
     await expect(row.locator('td.num')).toHaveText(/KB|B$/);
   });
 
