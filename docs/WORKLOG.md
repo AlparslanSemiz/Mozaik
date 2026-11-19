@@ -19,27 +19,26 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **WebKit ikame testleri (`duzelt/webkit-ikame`, `duzelt/tur4` üstünde; zincire `todo/p7-okul-simetri`de birleşti):** `ikame.spec`'in WebKit'teki iki kırmızısı test altyapısıydı (WebKit tıklamada odak vermiyor; tarih kutusu tr-TR sırasında), uygulama doğru; tam WebKit süitinde 19 kırmızı, 18'i `main`'de de (aşağıda). **Parça borcu ölçümü (`cozucu/parca-borcu`, `cila/gece-2` üstünde, yalnız belge):** `spendBlock`'un "en büyük bloktan düş" kuralı ölçüldü, kod değişmedi; gerçek veride iki kural hiç ayrışmıyor, sade yolların ikisi de bir yerde kaybettiriyor (aşağıda, TODO B5.15). **Gece cilası 2 (`cila/gece-2`, `duzelt/tur4` üstünde):** sınıf değiştirme sabitlemeyi açık programın ve öteki programların ayrı sayıyor ve söylüyor, `da` yalnız açık program da saat kaybederken, kişi sayfasının aktarma sorusu Dersi düzenle'nin önizlemesinden (RK4 kapandı); ham pay 33,65 kB, brotli pay 2,43 kB (aşağıda). **İnceleme turu 4 (`duzelt/tur4`, `cila/gece` üstünde):** açık takvimde oklar artık her günü yazmıyor (Chromium, `:open`), taşınan yokluğun `Geri al`'ı sayfayı da geri götürüyor, 2 saatlik bloğun tek saati bloğu bitirmiyor (havuzda kart, `Kalanı diz` diziyor, öneriler eksik saatli hafta vermiyor); brotli pay 2,69 kB (aşağıda). **Gece cilası (`cila/gece`, `duzelt/tur3` üstünde; `duzelt/tur4` bunu birleştirdi):** sınıf değiştirme saat sayıyor, aktarma ve sınıf değiştirme açık programın havuzunu öteki programlarınkinden ayrı söylüyor (yedek ve Geri al ikisinde de), plan kopyası "Copy of …", Kurallar rozeti tek satır, yokluğun `Sil`'i bildirimli, Firefox'ta `ikame.spec`'in axe çökmesi Firefox'un (iki kural orada kapalı); ham pay 39,5 kB, brotli pay 2,64 kB (aşağıda). **İnceleme turu 3 (`duzelt/tur3`, `cozucu/b5-13` üstünde):** tarih kutusu Chromium'da her rakamda ara tarih yazıp ikameleri sessizce siliyordu (veri kaybı, düzeldi), aktarma alternatif programda havuza döneni sayıyor, `Kaydır ve koy` fareyle de odağı hücreye götürüyor, denetçi tutulan tek saatin yanındaki tek saati blok sayıyor; ham pay 42,9 kB, brotli 2,96 kB (aşağıda). **B5.13 (`cozucu/b5-13`, `soru-cozum/boyut2` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Boyut 2 (`soru-cozum/boyut2`, `soru-cozum/ikame` üstünde):** çağrı yerindeki Türkçe cümleler derlemede anahtar dizisinden okunuyor; ham 1 165 051 B (pay 44,9 kB), brotli 308 666 B (pay 3,3 kB); tarayıcı tabanı (es2022, cssTarget) Alp'in kararı (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `denetim/tur4-bitir` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **4. denetim turunun bitirilmesi (`denetim/tur4-bitir`, `soru-cozum/inceleme` üstünde):** yarım iki daldan alınanlar on dört commit'te; ham pay 239 B, brotli pay 356 B (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
-Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
-tarihli girdilerde, kararlar DECISIONS'ta.
+Son güncelleme: 2026-11-19 sabahı, gecenin zincirinin sonunda (`todo/p9-belgeler`). Bu blok yeni bir oturumun
+başlangıç noktası; ayrıntı aşağıdaki tarihli girdilerde, kararlar DECISIONS'ta.
 
-**2026-11-17 gece denetim döngüsü.** 4 denetim turu (simetri, metin, Program/ızgara, kişi/liste/
-yazdır, erişilebilirlik); 1-3. turların düzeltmeleri ve 4. turun plan kitaplığı düzeltmesi
-(`usePlans` ref'ten okuyor, aynı tick'te iki yazma birbirini silmiyor) `main`'de. Yarım kalan
-`denetim/tur4-css` ve `denetim/tur4-tsx` 2026-11-19'da `denetim/tur4-bitir`'de bitirildi
-(aşağıda; alınanlar ve bırakılanlar DECISIONS'ta); iki eski dal artık yalnız arşiv. Ham boyut 1,2 MB sınırına ~1 kB uzakta.
-Alp'e açık sorular: sabit (elle konmuş) ders sürüklenebilsin mi (öneri: evet); şeritlerin ilk
-etiketi ortalı mı sağa yaslı mı.
+**Sürüm.** 2.2.0 sahada, `main` `origin/main` (09fe80a, PR #94). Unreleased'de çok iş var. Windows'ta sürümün
+önünde bilinen engel yok. Etiket Alp'in (`npm run yayinla`).
 
-**2026-11-16 akşamı `main`'e giren (tek doğrusal zincir, sırayla):** #87 checkout yeri
-(`~/dev/Mozaik`), #86 Öğretmene gönder (kâğıdın üst satırı, PDF, WhatsApp, şema v19),
-`sade/inceleme` (babanın gözüyle kullanılabilirlik turu; kartta soyadı saat başına iki harf
-sığıyorsa), #85 ızgaranın DOM'u hafifledi, #78 öneri araması iki çekirdekte (brotli eşiği
-307 000 B, gerekçe aşağıda), bağımlılıklar: jsdom 31 (#60), libloading 0.9 (#57),
-vite-plugin-singlefile 2.3.4 (#58'in bir parçası).
+**Zincir (hiçbiri push'lanmadı, `main`'e birleşmedi).** `origin/main`'den sonra tek doğrusal zincir, her dal bir
+öncekinin ucunu içeriyor, Alp sırayla `--ff-only` ile alır: `soru-cozum/cekirdek` (ad8ff9a) → `soru-cozum/ciktilar`
+(419e6e2) → `soru-cozum/toplu` (570ae55) → `soru-cozum/boyut` (4b381b4) → `elle/oneri` (f1b74b5) → `elle/degisiklik`
+(cba65d3) → `soru-cozum/inceleme` (6998970) → `denetim/tur4-bitir` (d8d3611) → `soru-cozum/ikame` (9006732) →
+`soru-cozum/boyut2` (00bcb48) → `cozucu/b5-13` (ea8abf6) → `duzelt/tur3` (19d568b) → `cila/gece` (697a902) →
+`duzelt/tur4` (c7a88a1) → `cila/gece-2` (89febf8) → `cozucu/parca-borcu` (29ce6b7) → `todo/p1-veri-girdisi` (792793c)
+→ `todo/p2-belge-css` (0e2c208) → `todo/p4-kagit-izgara` (1206d57) → `todo/p5-gorunur-kucuk` (419360e) →
+`todo/p6-ceviri` (8b56500) → `todo/p7-okul-simetri` (141fc4c) → `todo/p9-belgeler` (uç, yalnız belge).
+`todo/p3-test-agi` (c9fca9a) ve `duzelt/webkit-ikame` (7fa4ed0) yan dallar, `todo/p7-okul-simetri`'de birleşti, ayrı
+alınmaz. Ne getirdikleri: şema v20 ve soru çözüm saatleri (B1–B10), elle düzeltmenin A3 ve A4'ü, beş inceleme ve
+düzeltme turu, B5.13, parça borcunun ölçümü (B5.15) ve TODO paketleri P1–P7 (aşağıda).
 
-**Sürüm.** 2.2.0 sahada; Unreleased'de çok iş var. Windows'ta sürümün önünde bilinen engel yok
-(gerçek 2.2.0 → yeni exe → kurulum → kaldırma, Windows CI). Etiket Alp'in (`npm run yayinla`).
+**Boyut, zincirin ucunda (141fc4c).** Ham 1,18 MB, eşik 1 210 000 B, pay 27,17 kB. Brotli 311,31 kB, eşik 312 000 B,
+**pay 695 B**: bir sonraki görünür özellik eşiği ya da bir küçültmeyi ister.
 
 **Bağımlılık kararları (2026-11-16 akşam).** Dependabot #57, #60 main'de; #59 (TypeScript 7)
 kapatıldı: typescript-eslint `<6.1.0` istiyor ve TS 7'nin klasik programatik API'si yok, peer
@@ -47,14 +46,80 @@ aralığı genişleyince yeniden bakılır. #58'in yerine açılan #88 (react/re
 brotli, radix dörtlüsü ≈ +0,9 kB, lucide-react) kapatıldı: birlikte 315,3 kB, eşik 307 kB, ve
 eşik bunun için yükseltilmedi (hedef makine yavaş). Sonraki sürümler yeni PR olarak gelir.
 
-**Alp'te bekleyenler:**
-1. #78'in Windows ölçümünde `mixed` (öncesi 5, son ölçülen 7, hedef ≤ 5) CI günlüğünde okunmadı.
-2. Babanın makinesi: çekirdek sayısı, CP-SAT süresi, ilk gerçek güncelleme, antivirüs/SmartScreen;
-   sadeleşmeden sonra babayı bir oturum izlemek.
+**Alp'te bekleyenler.**
+1. Zincirin push'u ve `--ff-only` ile alınması, yukarıdaki sırayla (önce `npm run hizli`, dalın CI'ı).
+2. TODO §8a'daki 2026-11-19 soruları: triyajın 19 C sorusu ve paketlerin altı sorusu, her biri öneriyle.
+3. Alp'in kararına rağmen yapılan iki iş, geri alınabilir: B7.7 (`kayma.spec` macOS'ta oluk yoksa atlıyor) ve B7.33
+   (maskable ikon). Commit'leri TODO'da.
+4. Tarayıcı tabanı (es2022, cssTarget, `soru-cozum/boyut2` girdisi); sabit dersin sürüklenmesi ve şeritlerin ilk
+   etiketi (2026-11-17 soruları).
+5. Babanın makinesi: çekirdek sayısı, CP-SAT süresi, ilk gerçek güncelleme, antivirüs ve SmartScreen, sadeleşmeden ve
+   soru çözümünden sonra bir oturum izlemek (A5, B6'nın ikinci maddesi). #78'in Windows ölçümünde `mixed` okunmadı.
+6. Gerçek ekranlar: B2.8 (2K, MacBook, ThinkPad) benzetimle ölçüldü, gerçek pikselde bakılmadı. B7.33'ün ikonu bir
+   telefonda yüklenmedi.
 
-**Açık notlar.** SD9 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor; NVDA/Narrator ile
-dene), kartın satır içi `background`'u çakışma köşesini ve açılmış saat taramasını örtüyor
-olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklarda en büyük numara 223. Babanın iki alışkanlığından kalan A5 ve B6'nın ikinci maddesi babayı izlemeyi bekliyor (TODO §8b).
+**Açık notlar.** SD10 (Daha fazla menüsü Windows UIA'da Hakkında'yı açmıyor, NVDA ya da Narrator ile dene), WhatsApp
+yolu gerçek Windows'ta denenmedi, WebKit süitinin `main`'den gelen 18 kırmızısı ayrılmadı (TESTFINDINGS). B3.2 (seçilenleri
+ayrı PDF, gecenin P8'i) yapılmadı. Tuzaklarda en büyük numara 223.
+
+## 2026-11-19 · TODO paketleri (P1–P7)
+
+Gecenin triyajı (`scratch/todo-triyaj.md`, bu worktree'de, `cila/gece-2` ucu 89febf8 üstünden): TODO'nun 128 açık maddesi
+A 36, B 16, C 19, D 39, X 18. Yedi paket, çiftler halinde ve zincirde, her biri TODO, WORKLOG ve CHANGELOG'a dokunmadan
+notunu kendi worktree'sinin `scratch/P<n>-NOT.md`'sine yazdı. P8 (B3.2, seçilenleri ayrı PDF) yapılmadı. Her kod
+paketinde taze bağlamlı bir alt ajan incelemesi ve görünür değişiklikte 1920×1080 `file://` tıklama testi yapıldı.
+
+**P1 · veri girdisi (`todo/p1-veri-girdisi`).** TB6: `clampWeeklyHours` haftalık saati 1 ile max(7×16, gün×saat)
+arasına kırpıyor (okuyucu, `sanitize`, ders ekleme ve düzenleme), ders düşmüyor (261f38e, f0a5034, 792793c). TB9:
+yapıştırmada 112'nin üstündeki saat uyarıyla atlanıyor (e5b1788). TB2: `LimitBox` 16'ya kırpıyor (6f8f2f4). RK14:
+bozuk arama günlüğü Hakkında'yı düşürmüyor (1e61e67). §8f import fuzz'u bir hata buldu, ~125 000 satırda `teacherColumns`'un
+`RangeError`'ı (17fa58e, 0280b14). Koşulanlar: vitest 2052, hizli 1934, Playwright temel+dersler+kisi 67; brotli pay
+2,43'ten 2,17 kB'a. Karar notu: eski bir dosyanın 112'nin üstündeki saati sessizce 112 oluyor (§8a).
+
+**P2 · belge ve CSS (`todo/p2-belge-css`).** CLAUDE.md'nin bayat refactor dondurma cümlesi 2026-10-24 kuralına döndü
+(fd56d13), dört çift numara ayrıldı (B7.44, B7.45, B7.46, SD10, e2609c0) ve belge kapısı A13 kuruldu (574f964), RK10,
+RK11 (uzun çizgi, kapsam kararı CONVENTIONS'ta), RF18 (ölü CSS ve bayat cümleler), RF22, RK6'nın belge yarısı. Ham
+−399 B, brotli −27 B, `npm run ekran` 38 görüntüde fark yalnız koşu gürültüsü. Koşulanlar: hizli 1925, Playwright
+temel+erisim+zebra 123. A13 tek harfli R serisini ve RF tablosunu okumuyor.
+
+**P3 · test ağı (`todo/p3-test-agi`).** RF2'nin kalanı: boş ızgarada SAT başlangıçları `blocker()`'ınkilerle aynı
+küme, 400 dünya, 5/5 elle mutasyon kırmızı (0343cb2). RF3: öneri araması kendi Stryker koşusunda ve kapsam listesinde,
+haftalığa eklenmedi çünkü ortak koşuda "derslik darboğazı" enstrümante kodda 120 s'ini aştı; kuru koşu 5092 mutant
+yeşil, taban skoru koşulmadı (dd0b30f). `library.ts`'in üç boşluğu (51338e9), TB3 yeniden üretilemedi (55d1102). B7.7
+(6e3497b) ve B7.33 (f90b04c) Claude kararıyla, ikisi de TODO'da Alp'in sorusu ya da "şimdi değil"i olarak duruyordu,
+geri alınabilir. Koşulanlar: vitest 2065, hizli 1946, `test:site` 32/32, Stryker yalnız `--dryRunOnly`.
+
+**P4 · kâğıt ve ızgara (`todo/p4-kagit-izgara`).** RK15: öğretmen kâğıdı günü ızgaranın yürüyüşüyle kesiyor
+(`teacherDayCut`, b5cadc1, 941bc55). B4.6: dersliksiz sınıfın satır başı boş, satır 38,5 px'te kaldı (f9efa62).
+Kurallar'ın altı sayı kutusu 0 ile 16 arasına kırpılıyor, P1'in TB2 notu (f68e9e4). RK5 ölçüldü, kod değişmedi:
+4× yavaş Chromium'da hücre başına medyan 2,4 ile 3,4 ms. Koşulanlar: vitest tam (161 s), Playwright altı dosya 213;
+brotli pay 1,92 kB.
+
+**P5 · görünür küçük işler (`todo/p5-gorunur-kucuk`).** E1: "Sil" `--bad-ink` (kâğıtta 9,24) ve dağılım gerekçesi
+`--warn-ink` (8,64), `zebra.spec`'in istisnası kalktı (bf4e3c5). B7.31: depo hiç yokken tek şerit (c7048e3, testi düşen
+yazımı bekliyor 07a245f). B1.6: arama kutusu yazınca genişlemiyor, temizle düğmesi hep kutuda (425bb7c, 419360e).
+B4.11 ve B4.16 ölçüldü, kod yok, ikisi de §8a'da soru. Kalan iki kontrast açığı RK19 ve RK20. Koşulanlar: vitest
+2058, hizli 1939, Playwright beş dosya 167; brotli pay 2,06 kB.
+
+**P6 · çeviri dizeleri (`todo/p6-ceviri`).** §8d'nin üç kalemi: RF15'in dizeleri (a028156, 19 yeni anahtar), yeni
+i18n kapısı (2c70019, cbfdcc4: kodun istediği her cümle dört dilde, JSX'te `t()` dışında Türkçe yok), `lessonSubject`
+(2513505) ve `updateClass`'ın derslik değişimi, soru ve `Geri al` ile (5e17b59, 672d2da). Brotli pay 2,06 kB'tan 541
+B'a. Koşulanlar: vitest 2067, hizli 1949, Playwright on dosya 200. Kalan: LessonEdit ile satırın ayrışması (RK21) ve
+`initialBox`'ın StrictMode'u (RK22) bu pakete alınmadı. Kapsam dışı notlar: `<T>`'nin değişkeninde `**` adı kalın
+bozar, kısayol ekranında tuş adları İngilizce, paletin arama kelimeleri yalnız Türkçe.
+
+**P7 · Okul bilgileri simetrisi (`todo/p7-okul-simetri`).** B2.2: iki sütunun ilk başlığı her ekranda aynı y'de
+(63f6a06, 30b04ad; önce −3,2 ile +2,1 px arası), B2.1'in kararı DESIGN'da (40f4727). B2.3 (154 ölçümde taşma 0), B2.5
+(yatay kaydırma yok), B2.6 ve B2.8 benzetimle ölçüldü, kod yok. Koşulanlar: hizli 1949, `npm run ekran` 2/2,
+Playwright ayarlar+gorunum+erisim 89 geçti 1 düştü (`ayarlar` 32, yük altında kararsız, tek başına 3/3). İki soru
+§8a'da: Hakkında rayının başlıkları, 2560'ta sol sütunun tavanı.
+
+**Belge paketi (`todo/p9-belgeler`).** TODO'da 45 madde `[x]`, üçü `[~]` (B2.8, RF3'ün adımı, RK6): P1–P7'nin bitenleri
+ve triyajın 18 X'i kanıtıyla, biten maddeler dalda olduğu için yerinde kaldı, arşive birleşmeden sonra taşınır. §8a'ya
+triyajın 19 C sorusu ve paketlerin altı sorusu öneriyle, §8k'ye RK19–RK23. Bayat cümleler: RK15'in teneffüs kesmesi
+(TODO §8k, ARCHITECTURE `cut.ts` satırı), TESTPLAN'ın zebra istisnası, B4.11'in şerit tarifi. CHANGELOG Unreleased'e
+gecenin görünür değişiklikleri. Bugünkü sayı: TODO'da 106 açık `[ ]` madde. Koşulanlar: `vitest run src/docs.test.ts`,
+`prettier --check docs CHANGELOG.md`, `npm run hizli`, `npm run boyut` (ham pay 27,17 kB, brotli pay 695 B).
 
 ## 2026-11-19 · Parça borcu ölçümü (`cozucu/parca-borcu`)
 
