@@ -108,6 +108,29 @@ test.describe('35. Boş ekranlar yönlendiriyor', () => {
       await expect(notice).not.toContainText('Ctrl+Z');
     });
 
+    // Denetim 4. tur: with the Başlarken list closed there is no `.checklist`,
+    // and the focus fell to <body> with the button.
+    test('Kendi okulumla başla: Başlarken kapalıyken odak geri açma satırında', async ({
+      page,
+    }) => {
+      await open(page);
+      await page.evaluate(() =>
+        localStorage.setItem(
+          'ders-programi-ilk-adimlar',
+          JSON.stringify({ show: 'kapali', printed: false }),
+        ),
+      );
+      await page.reload();
+      await page.getByRole('button', { name: /Örnek okulu yükle/ }).click();
+      await answerDialog(page);
+      await openSetup(page, 'Derslikler');
+      await page
+        .locator('.sample-line')
+        .getByRole('button', { name: 'Kendi okulumla başla' })
+        .click();
+      await expect(page.locator('.checklist-link button')).toBeFocused();
+    });
+
     test('Okul adı kutusu Geri al sonrası kayıttaki adı gösteriyor', async ({ page }) => {
       await open(page);
       await page.getByRole('button', { name: /Örnek okulu yükle/ }).click();
