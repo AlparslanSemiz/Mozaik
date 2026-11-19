@@ -4017,6 +4017,13 @@ input[type='checkbox'] {
   opacity: 1;
 }
 
+/* The print list's two selectors sit together at the far end of its row. */
+.pick-acts {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
 /* Buttons had no focus style at all: tabbing through the top bar was invisible.
    :focus-visible, so a mouse click does not leave a ring behind. */
 .btn:focus-visible,
@@ -4536,8 +4543,10 @@ table.list td input[aria-invalid='true']:hover:not(:disabled) {
      sentence, not the geometry. */
   grid-template-rows: minmax(3rem, auto) auto 1fr;
   /* 13rem to 9.75rem on 2026-11-16: the description rail went behind the
-     heading's "?" (Sadeleşme, phase 1). */
-  min-height: 9.75rem;
+     heading's "?" (Sadeleşme, phase 1). 9.75rem to 8.5rem in the 4th audit: the
+     tallest form (Dersler) fills it, so the space under the body is the space
+     above the heading (it was 15px more on the other two). */
+  min-height: 8.5rem;
   /* The padding is `.panel`'s own (--space-6): this block is a panel, and
      it stood 1rem in where every other panel stands 1.5rem. */
 }
@@ -4569,7 +4578,10 @@ table.list td input[aria-invalid='true']:hover:not(:disabled) {
 }
 
 .add-panel-body {
-  align-self: end;
+  /* Row 3 always, so the empty notice row and the 1fr row do not both sit
+     under the body (4th audit). */
+  grid-row: 3;
+  align-self: start;
   min-width: 0;
 }
 
@@ -4793,6 +4805,12 @@ table.sheet-lessons td:last-child {
 .sample-line > svg {
   flex: none;
   color: var(--accent);
+}
+
+/* Last in its panel the line's own 8px bottom margin sat on top of the panel's
+   padding (4th audit: 8px more below than the panel's other edges). */
+.hint.sample-line:last-child {
+  margin-bottom: 0;
 }
 
 .checklist-head .btn,
@@ -6654,7 +6672,7 @@ table.bell-preview td {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  max-width: 26rem;
+  max-width: min(36rem, calc(100vw - 2 * var(--space-6)));
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
   background: var(--paper);
   color: var(--text);
@@ -8172,7 +8190,8 @@ table.person-list td:not(.person-status) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0 var(--space-3);
+  /* No side padding: the rule beside it then has the same room each side. */
+  padding-inline: 0;
   min-height: 2.25rem;
   font-weight: 600;
   color: var(--ok-ink);
