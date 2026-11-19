@@ -321,12 +321,22 @@ describe('sözlükler kaynakla aynı şeyi konuşuyor', () => {
   });
 
   // And a sentence that never reached t() at all: Turkish typed straight into
-  // JSX, as text or as a name a screen reader says. Turkish letters only, so a
-  // person's name in a variable is not caught, and neither is a Turkish word
-  // spelt without them; the screen scan in the review catches those.
+  // JSX, as text, as a string or template drawn in `{…}`, or as a name a
+  // screen reader says. A string handed to a call (t() itself, subjectLabel)
+  // or compared is not drawn. Turkish letters only, so a Turkish word spelt
+  // without them is not caught; the screen scan in the review catches those.
   it('JSX’e t() dışında Türkçe metin yazılmamış', () => {
     const TURKCE = /[çğıöşüÇĞİÖŞÜ]/;
     const SAID = new Set(['title', 'aria-label', 'placeholder', 'alt', 'aria-description']);
+    const drawn = (node: ts.Node): boolean => {
+      for (let p = node.parent; p !== undefined; p = p.parent) {
+        if (ts.isCallExpression(p) || ts.isFunctionLike(p) || ts.isStatement(p)) return false;
+        if (ts.isBinaryExpression(p) && /^[!=]==?$/.test(p.operatorToken.getText())) return false;
+        if (ts.isJsxAttribute(p)) return SAID.has(p.name.getText());
+        if (ts.isJsxExpression(p)) return !ts.isJsxAttribute(p.parent) || drawn(p);
+      }
+      return false;
+    };
     const bad: string[] = [];
     for (const [path, text] of Object.entries(SOURCE)) {
       if (!path.endsWith('.tsx') || path.includes('.test.')) continue;
@@ -334,11 +344,11 @@ describe('sözlükler kaynakla aynı şeyi konuşuyor', () => {
       const visit = (node: ts.Node): void => {
         const said = ts.isJsxText(node)
           ? node.text
-          : ts.isStringLiteral(node) &&
-              ts.isJsxAttribute(node.parent) &&
-              SAID.has(node.parent.name.getText())
+          : (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) && drawn(node)
             ? node.text
-            : '';
+            : ts.isTemplateExpression(node) && drawn(node)
+              ? [node.head, ...node.templateSpans.map((x) => x.literal)].map((x) => x.text).join(' ')
+              : '';
         if (TURKCE.test(said)) bad.push(`${path}: ${said.trim()}`);
         ts.forEachChild(node, visit);
       };
