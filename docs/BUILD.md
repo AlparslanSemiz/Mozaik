@@ -142,6 +142,11 @@ eşik 1 320 000'den 1 200 000'e indi (45 kB pay, CLAUDE.md'nin ölçüm çizgisi
 306 000'de kaldı, payı 10,5 kB. Bugün bağlayıcı olan brotli: yeni bir cümle artık ham boya bir
 kez anahtar ve dört çeviri olarak giriyor, ama brotli hâline girdiği kadar girmeye devam ediyor
 (WORKLOG 2026-11-16, DECISIONS aynı gün).
+`soru-cozum/boyut2` (2026-11-19) aynı eklentiye çağrı yerlerini ekledi: Türkçe cümle anahtar
+dizgesinde bir kez ve kodda kullanıldığı her yerde bir kez daha duruyordu (1 221 cümle, 52,7 kB);
+derlemede kodun her anahtar dizgesi paylaşılan dizinin `K[i]`'si olur. Ham boy 1 210 447'den
+1 165 051 bayta (−45,4 kB), brotli hâli 311 782'den 308 666 bayta (−3,1 kB) indi; eşikler değişmedi
+(WORKLOG 2026-11-19, Boyut 2).
 `soru-cozum/cekirdek` (2026-11-19, şema v20, tık menüsü, dört dilde on cümle) ham boyu 1 199 982'den
 1 205 625 bayta çıkardı (+5,6 kB), ve CLAUDE.md'nin ölçüm çizgisi aşıldı: `file://` açılışı 4×
 yavaşlatılmış işlemcide ölçüldü (9 dönüşümlü koşu, medyan hazır 1169 → 1171 ms, ızgara 1434 → 1445
@@ -207,7 +212,7 @@ scripts/sunucu.mjs           sunucu.ps1'in Node ikizi, geliştirme ve ölçüm i
 scripts/font.mjs             gömülü yüzün reçetesi (kaynak scripts/font-source/)
 scripts/surum-notu.mjs       bir sürümün Release sayfası: Yenilikler, CHANGELOG bölümü, kurulum
 scripts/surum.mjs            sürüm numarasını okur (define ve service worker damgası)
-scripts/sozluk-paket.mjs     derlemenin eklentisi: dört sözlüğün Türkçe anahtarları bir kez, diller ilk istenince açılır
+scripts/sozluk-paket.mjs     derlemenin iki eklentisi: dört sözlüğün Türkçe anahtarları bir kez, çağrı yerleri o diziden okur, diller ilk istenince açılır
 scripts/yayinla.mjs          bir sürümün adımları, tek komutta
 scripts/git-komut.mjs        yayinla'nın git komutu ve yeri: düşeni bir cümleyle bildirir, worktree'de ve başka dalda durdurur
 scripts/dal-temizle.mjs      biten dal ve worktree'leri arşivleyip siler (kuru koşu varsayılan)

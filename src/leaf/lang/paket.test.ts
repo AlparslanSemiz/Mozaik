@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   PAKET_AYIRAC as BUILD_AYIRAC,
   PAKET_DILLER,
+  kimlikle,
   packSozlukler,
   readSozluk,
 } from '../../../scripts/sozluk-paket.mjs';
@@ -58,5 +59,29 @@ describe('packed dictionaries', () => {
       registerPaket(dil, keys, values.en!);
     }
     expect(sozlukOf(dil)).toEqual(before);
+  });
+
+  // The call-site half: a key string anywhere an expression may stand becomes
+  // the same string read from the shared array, and nowhere else.
+  it('read a key at its call site from the shared array, and leave names and specifiers alone', () => {
+    const index = new Map([
+      ['Öğretmenler', 0],
+      ['Dersler', 1],
+    ]);
+    const code = [
+      `import { t } from "Dersler";`,
+      `const a = t("Öğretmenler"), b = \`Dersler\`, c = { "Dersler": x, ["Dersler"]: y };`,
+      `class C { "Öğretmenler" = 1; }`,
+      `if (k === 'Dersler') f(tag\`Dersler\`, "Öğretmenler!", \`Dersler \${n}\`);`,
+    ].join('\n');
+    const out = kimlikle(code, index)!;
+    expect(out.split('\n')).toEqual([
+      `import { K as __sozlukK } from "\\u0000sozluk-anahtarlar";`,
+      `import { t } from "Dersler";`,
+      `const a = t(__sozlukK[0]), b = __sozlukK[1], c = { "Dersler": x, [__sozlukK[1]]: y };`,
+      `class C { "Öğretmenler" = 1; }`,
+      `if (k === __sozlukK[1]) f(tag\`Dersler\`, "Öğretmenler!", \`Dersler \${n}\`);`,
+    ]);
+    expect(kimlikle('const a = "Başka";', index)).toBeNull();
   });
 });

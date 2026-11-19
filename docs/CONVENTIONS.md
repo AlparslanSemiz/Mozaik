@@ -177,7 +177,10 @@ dört dosyayı okuyup Türkçe anahtarları bir kez, her dilin çevirilerini ayn
 dizge olarak yazar; dil ilk istendiğinde `sozlukOf` onu nesneye açar. Geliştirme sunucusu ve
 vitest `lang/*.ts`'i yazıldığı gibi yükler, yani sözlük her zamanki gibi elle düzenlenir.
 Ayırıcı `~`: hiçbir cümlede yok, ve olursa paketleyici derlemeyi durdurur; `paket.test.ts`
-paketin kaynakla aynı sözlük olduğunu ölçer.
+paketin kaynakla aynı sözlük olduğunu ölçer. Çağrı yerleri de: derlemede kodda sözlük
+anahtarı olan her dizge (`t('Öğretmenler')`'in cümlesi) paylaşılan anahtar dizisinden `K[i]` olarak
+okunur (`kimlikle`), yani bir cümle dosyada bir kez durur. Değer aynı dizge; nesne ve sınıf
+üyesi adları ile modül adları yerinde kalır.
 
 ## Vitrin İngilizce
 
