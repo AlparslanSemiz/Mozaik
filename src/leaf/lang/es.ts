@@ -1833,6 +1833,9 @@ const ES: Sozluk = {
   "{n} saat havuza döner.": "{n} {n:hora vuelve|horas vuelven} a la bandeja.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "El grupo {ad} no viene este día; las clases de ese día no se darán.",
+  "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Las horas que el mismo grupo tiene de la misma asignatura en un día.",
+  "Altında kalan yok": "Ninguno se queda corto",
+  "{n} altında": "{n} por debajo",
 };
 
 registerSozluk("es", ES);

@@ -1834,6 +1834,9 @@ const DE: Sozluk = {
   "{n} saat havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Die Stunde ist an {kim} gegangen. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "Klasse {ad} fehlt an diesem Tag; der Unterricht dieses Tages findet nicht statt.",
+  "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Die Stunden, die dieselbe Klasse an einem Tag im selben Fach hat.",
+  "Altında kalan yok": "Keine Unterschreitung",
+  "{n} altında": "{n} darunter",
 };
 
 registerSozluk("de", DE);
