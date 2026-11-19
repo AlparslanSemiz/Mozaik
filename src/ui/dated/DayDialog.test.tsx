@@ -10,6 +10,7 @@ import type { State } from '../../leaf/model/types';
 import { makeWorld } from '../../pure/worlds';
 import { LangProvider } from '../common/T';
 import { ToastProvider } from '../common/Toasts';
+import { UndoIfProvider } from '../common/Undo';
 import { DayDialog } from './DayDialog';
 
 declare global {
@@ -208,5 +209,65 @@ describe('DayDialog Son gün yazılırken', () => {
     });
     expect(writes.map((x) => x.dated.absent[0]!.to)).toEqual(['2026-11-25']);
     expect(document.body.textContent ?? '').not.toContain('ikame kalktı');
+  });
+});
+
+// Review 4, finding 2: "Bugün yok…" then another date moves the one-day
+// absence there; its notice's "Geri al" took the record back to the 17th, but
+// the page stayed on the 18th, showing a date where nobody was away any more.
+describe('DayDialog Tarih', () => {
+  it('Geri al kaydı geri alınca sayfa da eski güne dönüyor', () => {
+    const d = makeWorld({
+      days: 5,
+      hours: 4,
+      teachers: [{ id: 'oMC', short: 'MÇ' }],
+      classes: [{ id: 's510', name: '510', roomId: null }],
+      lessons: [{ id: 'l1', classId: 's510', teacherId: 'oMC', weeklyHours: 5 }],
+      placements: {
+        's510|0|0': 'l1',
+        's510|1|0': 'l1',
+        's510|2|0': 'l1',
+        's510|3|0': 'l1',
+        's510|4|0': 'l1',
+      },
+    });
+    const state: State = {
+      ...d,
+      dated: {
+        absent: [{ id: 'oMC', from: '2026-11-17', to: '2026-11-17' }],
+        covers: [{ date: '2026-11-17', classId: 's510', hour: 0, teacherId: null }],
+      },
+    };
+    const writes: State[] = [];
+    const dates: string[] = [];
+    act(() =>
+      root.render(
+        <LangProvider>
+          <UndoIfProvider value={() => true}>
+            <ToastProvider>
+              <DayDialog
+                state={state}
+                change={(apply) => void writes.push(apply(state))}
+                date="2026-11-17"
+                setDate={(iso) => void dates.push(iso)}
+                person="oMC"
+                onClose={() => undefined}
+              />
+            </ToastProvider>
+          </UndoIfProvider>
+        </LangProvider>,
+      ),
+    );
+    const box = document.querySelector<HTMLInputElement>('input[type="date"]:not([data-away])')!;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    act(() => {
+      setValue.call(box, '2026-11-18');
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(writes.map((x) => x.dated.covers.length)).toEqual([0]);
+    expect(dates).toEqual(['2026-11-18']);
+    const back = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Geri al')!;
+    act(() => back.click());
+    expect(dates).toEqual(['2026-11-18', '2026-11-17']);
   });
 });

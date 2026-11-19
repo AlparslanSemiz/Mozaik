@@ -169,9 +169,11 @@ export function DayDialog({
   /**
    * A changed date, as one undo step. When it takes covers with it, counted
    * first on the state on screen, that is said with the way back: a shorter
-   * absence used to drop them without a word (review 3, finding 1).
+   * absence used to drop them without a word (review 3, finding 1). `back`
+   * runs when that way back is taken: a moved absence takes the page with it
+   * (review 4, finding 2).
    */
-  const write = (apply: (d: State) => State, say: (n: number) => string) => {
+  const write = (apply: (d: State) => State, say: (n: number) => string, back?: () => void) => {
     const next = apply(state);
     if (next === state) return;
     const n = state.dated.covers.length - next.dated.covers.length;
@@ -179,7 +181,15 @@ export function DayDialog({
     if (said !== '') keepBefore(state, said);
     change((d) => (d === state ? next : apply(d)));
     if (said !== '')
-      notify(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
+      notify(said, 'info', {
+        label: t('Geri al'),
+        run: () => {
+          const undone = undoIf(next);
+          if (undone) back?.();
+          return undone;
+        },
+        expected: next,
+      });
   };
 
   return (
@@ -267,6 +277,7 @@ export function DayDialog({
                           gun: dayName(next),
                           n,
                         }),
+                      () => setDate(iso),
                     );
                   setDate(next);
                 }}
