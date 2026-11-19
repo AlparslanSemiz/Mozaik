@@ -193,7 +193,7 @@ const EN: Sozluk = {
 
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı": "This draft’s data could not be found",
-  "{ad} kopyası": "copy of {ad}",
+  "{ad} kopyası": "Copy of {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "A new plan was opened from the “{ad}” draft.",
 

@@ -194,7 +194,7 @@ const ES: Sozluk = {
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı":
     "No se han encontrado los datos de este borrador",
-  "{ad} kopyası": "copia de {ad}",
+  "{ad} kopyası": "Copia de {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "Se ha abierto un plan nuevo desde el borrador «{ad}».",
 

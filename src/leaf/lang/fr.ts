@@ -194,7 +194,7 @@ const FR: Sozluk = {
   // src/ui/plans/DraftStart.tsx
   "Bu taslağın verisi bulunamadı":
     "Les données de ce brouillon sont introuvables",
-  "{ad} kopyası": "copie de {ad}",
+  "{ad} kopyası": "Copie de {ad}",
   "“{ad}” taslağından yeni bir plan açıldı.":
     "Un nouveau plan a été ouvert à partir du brouillon « {ad} ».",
 
