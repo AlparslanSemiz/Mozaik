@@ -1248,9 +1248,10 @@ const DE: Sozluk = {
   //
   // The tray's order and filter, the pin ON a card, the timetable library
   // behind one button, and an entity sheet that edits. Written by hand, the
-  // way every entry here is: `i18n.test.ts` can tell us a key is DEAD, never
-  // that one is missing - an untranslated sentence falls back to correct
-  // Turkish and says nothing (pitfall 87).
+  // way every entry here is: `i18n.test.ts` tells us a key is DEAD, and that
+  // one is missing when the sentence is written into t() or <T k> as it is;
+  // a key that arrives in a variable still falls back to correct Turkish and
+  // says nothing (pitfall 87).
   "Seçenek {n}": "Variante {n}",
   Kaydet: "Speichern",
   "Öğretmeni düzenle": "Lehrkraft bearbeiten",
@@ -1871,7 +1872,7 @@ const DE: Sozluk = {
   "Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.": "Wählen Sie den Ordner erneut. Bis dahin liegt Ihre Arbeit nur im Browser.",
   "Renkli": "Farbig",
   "Siyah-beyaz": "Schwarz-weiß",
-  "{ad} sınıfı {oda} dersliğine geçecek": "Klasse {ad} kommt in Raum {oda}",
+  "{ad} sınıfı {oda} dersliğine geçecek": "Klasse {ad} wechselt in Raum {oda}",
   "{ad} sınıfı {oda} dersliğine geçti.": "Klasse {ad} ist jetzt in Raum {oda}.",
   "Dersliği değiştir": "Raum wechseln",
 };

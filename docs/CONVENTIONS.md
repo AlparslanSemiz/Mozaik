@@ -165,7 +165,10 @@ bölünür (tuzak 91).
 **Türkçe metni düzenlemek çevirisini öksüz bırakır.** `i18n.test.ts` dört sözlükte
 birden ölü anahtarı, yuva kümesini, dengeli `**`'yı, çoğulun iki biçimini ve uzun
 çizgiyi yakalar. Ölü anahtar taraması yorumlara da baktığı için bir arayüz metnini
-yeniden adlandıran `lang/*.ts`'i elle düzeltir (tuzak 87).
+yeniden adlandıran `lang/*.ts`'i elle düzeltir (tuzak 87). Tersini de yakalar: `t()` ya da `<T k>`'ya
+olduğu gibi yazılmış her cümlenin dört sözlükte karşılığı olmalı, ve JSX'te `t()` dışında Türkçe harfli
+bir metin ya da okunan ad (`title`, `aria-label`, `placeholder`) olmamalı. Bir değişkenle gelen anahtar
+(`t(x.hint)`) ve Türkçe harfsiz bir kelime ikisinden de kaçar, onları ekran taraması görür.
 
 **Süitin kalanı çevrilmemiş metni göremez.** E2E süiti `e2e/kapan.ts`'te Türkçeye
 sabitli, ve Türkçede `t()`'den geçmiş bir cümle ile geçmemiş bir cümle aynı

@@ -1240,7 +1240,8 @@ arayüz metnini yeniden adlandıran `lang/*.ts`'i elle düzeltir.
 ayarlarının `locale`'iyle Türkçeye sabitli. Sözlük bittiğinde süitin tamamı
 yeşildi ve İngilizce ekranda on dört yerde Türkçe duruyordu. Bulan iki şey oldu: İngilizce sayfanın gövdesinde
 Türkçe harf arayan bir tarama, ve en uzun dilde (Almanca) ekran görüntülerine
-bakmak.
+bakmak. Kaynakta görülebilen yarısını artık `i18n.test.ts` tutar: sözlükte eksik bir
+`t()` cümlesi ve JSX'e `t()` dışında yazılmış Türkçe harfli bir metin.
 
 ### 90 · Bir sayı yuvaya girerse çoğullanamaz
 Listelerin sayacı `'{toplam} {ne}'` idi ve Almancada `8 Raum` yazıyordu. Sayı
