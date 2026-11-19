@@ -231,7 +231,16 @@ export function DayDialog({
                     data-away={a.id}
                     required
                     onChange={(e) => {
-                      if (e.target.value !== '') change((d) => setAwayEnd(d, a.i, e.target.value));
+                      const end = e.target.value;
+                      if (end === '') return;
+                      // Not written at all: `setAwayEnd` clamps an earlier day
+                      // to the first one, and Chrome fires once per typed digit
+                      // of the year ("0002-…"), so typing a year cut the
+                      // absence to one day and dropped the later days' covers
+                      // (audit 4, finding 16). The picker's `min` keeps the
+                      // earlier days out of reach.
+                      if (end < a.from) return;
+                      change((d) => setAwayEnd(d, a.i, end));
                     }}
                   />
                 </label>
@@ -255,7 +264,10 @@ export function DayDialog({
             value=""
             onChange={(e) => {
               const id = e.target.value;
-              if (id !== '') change((d) => addAway(d, id, iso));
+              if (id === '') return;
+              change((d) => addAway(d, id, iso));
+              // The new row's "Son gün", as the button that adds one lands.
+              setFocusRow(id);
             }}
           >
             <option value="">{t('Yok olan ekle…')}</option>
@@ -273,7 +285,13 @@ export function DayDialog({
               {person !== undefined &&
               away.some((a) => a.id === person) &&
               !taught.some((x) => x.teacherId === person)
-                ? t('{ad} için bu gün ders yok, değişecek ders yok.', { ad: nameOf(person) ?? '' })
+                ? state.classes.some((c) => c.id === person)
+                  ? t('{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.', {
+                      ad: nameOf(person) ?? '',
+                    })
+                  : t('{ad} için bu gün ders yok, değişecek ders yok.', {
+                      ad: nameOf(person) ?? '',
+                    })
                 : t('Bu gün değişen ders yok.')}
             </p>
           ) : (

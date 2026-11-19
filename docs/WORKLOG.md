@@ -19,16 +19,15 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `soru-cozum/inceleme` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `denetim/tur4-bitir` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **4. denetim turunun bitirilmesi (`denetim/tur4-bitir`, `soru-cozum/inceleme` üstünde):** yarım iki daldan alınanlar on dört commit'te; ham pay 239 B, brotli pay 356 B (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
 **2026-11-17 gece denetim döngüsü.** 4 denetim turu (simetri, metin, Program/ızgara, kişi/liste/
 yazdır, erişilebilirlik); 1-3. turların düzeltmeleri ve 4. turun plan kitaplığı düzeltmesi
-(`usePlans` ref'ten okuyor, aynı tick'te iki yazma birbirini silmiyor) `main`'de. Yarım kalan:
-`denetim/tur4-css` ve `denetim/tur4-tsx` dallarında haftalık kullanım sınırında kesilmiş,
-doğrulanmamış "YARIM" commit'ler (dar ekranda "? Yardım" düğmesinin kesilmesi, sol hizada 4 px
-kayma dahil); bitirmeden önce gözden geçir. Ham boyut 1,2 MB sınırına ~1 kB uzakta.
+(`usePlans` ref'ten okuyor, aynı tick'te iki yazma birbirini silmiyor) `main`'de. Yarım kalan
+`denetim/tur4-css` ve `denetim/tur4-tsx` 2026-11-19'da `denetim/tur4-bitir`'de bitirildi
+(aşağıda; alınanlar ve bırakılanlar DECISIONS'ta); iki eski dal artık yalnız arşiv. Ham boyut 1,2 MB sınırına ~1 kB uzakta.
 Alp'e açık sorular: sabit (elle konmuş) ders sürüklenebilsin mi (öneri: evet); şeritlerin ilk
 etiketi ortalı mı sağa yaslı mı.
 
@@ -72,6 +71,25 @@ bulgu yok; soru çözüm satırının React anahtarı sıraya bağlıydı ve bo�
 cümlesi eklendi. Reddedilen: ekran okuyucu ikinci hücreyi "Sınıf: Soru çözüm saati" okur (anlaşılır, gizli yazı bayt ister).
 **Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check (dokunulan dosyalar), vitest 2019 geçti 5 atlandı, hizli 1900
 geçti, boyut yeşil, Playwright `ikame` + `soru-cozum` 8 geçti (`lockf`, iki işçi). Tıklama testi 1920×1080, `scratch/tik/`.
+
+## 2026-11-19 · 4. denetim turunun bitirilmesi (`denetim/tur4-bitir`)
+
+`soru-cozum/inceleme` (cdf951e) üstünden. 2026-11-17 gecesi kesilen `denetim/tur4-css` (63af984) ve `denetim/tur4-tsx` (3b10c18) okunup
+konu konu taşındı. Alınan: sol hizada 4 px (logo, şerit, sebep çubuğu, havuz başı 1920'de hepsi 29,5 px); plan seçici kendi adı kadar
+(en çok 16rem), önce okul adı daralır (yarım hâli 1280'de Kaydet'i ikinci satıra itiyordu, seçici en az 6rem'e kadar daralır; çubuk
+yüksekliği 1280/768/375'te eskisiyle aynı); ekleme paneli, Başlarken satırı, bildirim genişliği, Hepsi yerleşti, `.pick-acts`; koyu temada
+yer tutucu eğik (renk soluklaştırılmadı); aktarmada havuza dönen saat ve yalnız açık programda; Esc odaktaki bildirimi kapatır, fareyle
+basılan bildirim düğmesinden sonra odak `#icerik`; tarih sayfasında ilk günden önceki `Son gün` yazılmıyor (yıl rakam rakam yazılırken
+yokluk tek güne iniyor ve sonraki günlerin ikameleri siliniyordu, Geri al ile dönüyordu), eklenen satırın `Son gün`ü odak alır, yok olan
+sınıfın cümlesi; Kurallar'ın ipucu ve en az rozeti; Başlarken kapalıyken odak geri açma satırına; Planlar'da yeni planın adı seçili dilde;
+`Neden bekliyor?`, `Örnek okul`, Reduziert/Reducido, `{ders}`; hiçbir dilde düz tırnak kalmadı (i18n.test sıkılaştı). Gerileme testleri:
+entities, Toasts (2), DayDialog (3), bos-ekran (1); her biri eski kodla kırmızı görüldü. Bırakılan: ret cümlesinde "öbür kart eski yere
+geçemiyor" (yanıltıcı), derslik çakışmasında ad ve öğretmen ile `Son gün` bildirimi (boyut: üçü ile ham eşik 1 222 B aşılıyordu),
+paletin `Kalanı diz` odağı (süreli modül bayrağı ilgisiz koşuda odak çalabilir), `? Yardım` (site denetiminde çözülmüştü). Kapsam dışı,
+not: sınıf değiştirmede (`moveLesson`) havuza dönen hâlâ blok sayılıyor; İngilizcede `{ad} kopyası` "copy of …" küçük harfle başlıyor;
+Kurallar'da "Altında kalan yok" rozeti 1920'de iki satıra kırılıyor. Koşulanlar: tsc + tools, lint, prettier (CI kalıbı), vitest 2024,
+hizli 1905, Playwright 14 spec 347 (planlar'daki bir seçici "örnek okul satırı" etiketine de uyuyordu, düzeltildi), boyut ham 1 209 761 B,
+brotli 311 644 B. İnceleme: taze alt ajan; LAYOUT'un Esc cümlesi, CHANGELOG'un Son gün cümlesi ve Safari yolunun yorumu düzeltildi.
 
 ## 2026-11-19 · İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`)
 
