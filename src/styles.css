@@ -968,12 +968,22 @@ textarea {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* First to give way, and never to nothing: the plan's name beside it shrinks
+     far slower and keeps its floor. */
+  flex: 0 10 auto;
+  min-width: 3ch;
 }
 
 /* Which plan is open. Capped, because a plan is named by hand and a long name
    would push the destinations off the row. */
 .plan-picker {
-  max-width: 9rem;
+  /* Sized to the chosen plan's own name, so it is read whole where there is
+     room ("Örnek Kurs (örr" was cut at 9rem even at Normal). It still shrinks,
+     after the school's name beside it: a picker that never gave way pushed
+     Kaydet onto a second row at 1280 (4th audit, finished 2026-11-19). */
+  field-sizing: content;
+  max-width: 16rem;
+  min-width: 6rem;
   font-size: var(--fs-xs);
   flex: 0 1 auto;
 }
