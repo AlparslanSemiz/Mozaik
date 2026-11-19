@@ -707,11 +707,17 @@ test.describe('29. Hata yolları', () => {
       const blow = () => {
         throw new Error('kapalı');
       };
+      // Counted, so the check below waits for a write that really failed.
+      const w = window as unknown as { yazim: number };
+      w.yazim = 0;
       Object.defineProperty(window, 'localStorage', {
         configurable: true,
         value: {
           getItem: blow,
-          setItem: blow,
+          setItem: () => {
+            w.yazim++;
+            blow();
+          },
           removeItem: blow,
           clear: blow,
           key: blow,
@@ -739,10 +745,16 @@ test.describe('29. Hata yolları', () => {
     // ONE strip, not two (TODO B7.31). A change makes the autosave try, every
     // write throws, and the store reports "full"; the "storage full" strip
     // (VK2) used to appear beside this one with the wrong reason. The store
-    // debounces by 400 ms, so the wait lets that write happen and fail.
+    // debounces, so the check waits until the sample's own write has failed.
+    const yazim = () => page.evaluate(() => (window as unknown as { yazim: number }).yazim);
+    const once = await yazim();
     await page.getByRole('button', { name: /Örnek okulu yükle/ }).click();
     await answerDialog(page);
-    await page.waitForTimeout(1500);
+    await expect.poll(yazim).toBeGreaterThan(once);
+    // Two frames: the failed write's state change has been drawn.
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+    );
     await expect(page.locator('.save-warning')).toHaveCount(1);
     await expect(page.getByText('depolama alanı dolu')).toHaveCount(0);
   });
