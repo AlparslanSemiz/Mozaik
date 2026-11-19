@@ -4017,6 +4017,14 @@ input[type='checkbox'] {
   opacity: 1;
 }
 
+/* Dark: --muted is #b6bec9 and the typed value is #e8edf5, close enough that an
+   empty box read as a filled one (4th audit: rgb 182 against 232). Italic
+   tells them apart; the colour stays --muted, because a fainter hint is one
+   the reader with weak eyes no longer reads (the 2026-11-15 measurement above). */
+:root[data-theme='dark'] ::placeholder {
+  font-style: italic;
+}
+
 /* The print list's two selectors sit together at the far end of its row. */
 .pick-acts {
   display: flex;
