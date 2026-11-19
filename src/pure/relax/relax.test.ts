@@ -25,7 +25,14 @@ import type { State } from '../../leaf/model/types';
 // reached). "Aynı girdi aynı öneriyi veriyor" runs it twice: 1.2 s on a quiet
 // run, over Vitest's 5 s on 2026-11-16 with other sessions on the same cores.
 // The limit only measured the machine (pitfall 171).
-vi.setConfig({ testTimeout: 30_000 });
+//
+// Under Stryker the ceiling is ten times that (RF3): instrumented code is
+// slow, and a file-level `setConfig` outranks the runner's `testTimeout`, so
+// raising that one does nothing here (TESTFINDINGS 2026-10-24). Stryker's
+// vitest setup file creates `globalThis.__stryker__` before any test, so its
+// presence is "this is a mutation run".
+const UNDER_STRYKER = '__stryker__' in globalThis;
+vi.setConfig({ testTimeout: UNDER_STRYKER ? 300_000 : 30_000 });
 
 // TODO B5.9: when a week cannot be built, what would have to change. The rules
 // every suggestion keeps, whatever the data:
@@ -93,24 +100,32 @@ describe('öneri — küçük dünyalar', () => {
     for (const s of found.values()) expectHonest(d, s);
   });
 
-  it('derslik darboğazı: derslik hiçbir yolda açılmıyor, saat azaltmak kalıyor', () => {
-    const d = world('derslik-darbogazi');
-    const found = byFamily(stuckAndSuggest(d));
-    expect(found.has('teacherHours')).toBe(false);
-    expect(found.has('rules')).toBe(false);
-    const fewer = found.get('weeklyHours');
-    // A room of 8 hours for 12 hours of lessons: 4 have to go, no fewer. That
-    // "no fewer" is a pigeonhole argument, the one kind a SAT solver proves in
-    // exponential time, so the size is asserted and the proof is not.
-    expect(fewer?.size).toBe(4);
-    for (const s of found.values()) expectHonest(d, s);
-    // 2.6 s alone since the hand-over ways came (2.2 s before), twice that
-    // with the whole suite on the same cores: over Vitest's 5 s once (2026-09-25).
-    // It is a SAT search through every family with no clock in it (the budget
-    // is 600 s and never reached), so the limit only measures the machine:
-    // 14-24 s on 2026-11-16 with other sessions on the same cores, and over
-    // 30 s at worse moments. 120 s, the relax suite's own limit (pitfall 171).
-  }, 120_000);
+  // Not under Stryker (RF3): instrumented, this one search ran past its own
+  // 120 s in the first run of `stryker.relax.config.mjs` (2026-11-19), more
+  // than thirty times its time here, and every mutant it reaches would re-run
+  // it. What only it would kill shows up as a survivor, to be read by hand.
+  it.skipIf(UNDER_STRYKER)(
+    'derslik darboğazı: derslik hiçbir yolda açılmıyor, saat azaltmak kalıyor',
+    () => {
+      const d = world('derslik-darbogazi');
+      const found = byFamily(stuckAndSuggest(d));
+      expect(found.has('teacherHours')).toBe(false);
+      expect(found.has('rules')).toBe(false);
+      const fewer = found.get('weeklyHours');
+      // A room of 8 hours for 12 hours of lessons: 4 have to go, no fewer. That
+      // "no fewer" is a pigeonhole argument, the one kind a SAT solver proves in
+      // exponential time, so the size is asserted and the proof is not.
+      expect(fewer?.size).toBe(4);
+      for (const s of found.values()) expectHonest(d, s);
+      // 2.6 s alone since the hand-over ways came (2.2 s before), twice that
+      // with the whole suite on the same cores: over Vitest's 5 s once (2026-09-25).
+      // It is a SAT search through every family with no clock in it (the budget
+      // is 600 s and never reached), so the limit only measures the machine:
+      // 14-24 s on 2026-11-16 with other sessions on the same cores, and over
+      // 30 s at worse moments. 120 s, the relax suite's own limit (pitfall 171).
+    },
+    120_000,
+  );
 
   it('haftaya sığmayan ders: sınırı bir yükseltmek ya da üç saat azaltmak', () => {
     const d = world('imkansiz-ders-yaninda');

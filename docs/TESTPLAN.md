@@ -346,6 +346,17 @@ ilk koşunun tavanı yükseltildi, ikisi de varsayılanı aşmıştı (ölçüml
 Kum havuzu `scratch/mutasyon-tmp`'de, çünkü bir Playwright koşusu `test-results/`'u
 boşaltır (tuzak 131).
 
+Öneri araması (`pure/relax/` ve `sat.ts`) haftalık listede değil, kendi koşusu var:
+`scripts/agir.sh npx stryker run stryker.relax.config.mjs` (RF3, 2026-11-19). Ayrı, çünkü
+enstrümante relax kodu çok yavaş: "derslik darboğazı" (`relax.test.ts`, burada 3,5 s) kendi
+120 s'lik tavanını aştı, ve bütün süitle her mutant tam dolu kursun ve dizili haftanın dakikalık
+aramalarını da yeniden koşturur, haftalık işin altı saatine sığmaz (tahmin, koşulmadı). Koşu
+yalnız bu klasörün hızlı test dosyalarını koşturur (`vite.mutasyon-relax.config.ts`'te liste ve
+gerekçe): `sat.test.ts`, `starts.test.ts`, `relax.test.ts`, `cpModel.test.ts`,
+`cpsat.test.ts`; "derslik darboğazı" Stryker altında atlanır. Kuru koşu yeşil: 12 dosya,
+5092 mutant, ilk koşu 47 test 37 s. Taban skoru henüz yok; yalnız onun öldürebileceği bir
+mutant hayatta kalan diye görünür ve yavaş dosyalara karşı elle okunur.
+
 **Skorun kapsamı her seferinde yazılır.** Kapsamı belirsiz bir mutasyon skoru yüksek
 bir sayıyla güven verir ve neyi ölçtüğünü söylemez, ki bu tuzak 23'ün başka bir
 kılığıdır. Bir skor yazıldığı yerde hangi dosyaları kapsadığı, hangi süitin

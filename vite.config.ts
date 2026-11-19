@@ -108,7 +108,8 @@ export default defineConfig({
     // coverage says "this line never ran", mutation says "it ran and nothing
     // measured it", and they are only comparable over the same set of files —
     // hence the list below is the pure core, the same one `stryker.config.json`
-    // mutates.
+    // mutates, and after it the suggestion search, the one
+    // `stryker.relax.config.mjs` mutates (RF3).
     coverage: {
       provider: 'v8',
       reportsDirectory: 'test-results/kapsam',
@@ -148,6 +149,18 @@ export default defineConfig({
         'src/pure/entities/answers.ts',
         'src/pure/entities/relations.ts',
         'src/pure/solver/solver.ts',
+        'src/pure/relax/sat.ts',
+        'src/pure/relax/model.ts',
+        'src/pure/relax/search.ts',
+        'src/pure/relax/verify.ts',
+        'src/pure/relax/reading.ts',
+        'src/pure/relax/options.ts',
+        'src/pure/relax/questions.ts',
+        'src/pure/relax/sentences.ts',
+        'src/pure/relax/diff.ts',
+        'src/pure/relax/cpModel.ts',
+        'src/pure/relax/cpsat.ts',
+        'src/pure/relax/protoReader.ts',
       ],
     },
   },
