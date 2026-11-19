@@ -354,7 +354,7 @@ hiçbirinin doğrudan alıntısı ya da `roboders.com` kaynağı yoktu.
 
 **Sonuç: üçü de Roboders envanterinden düşer.** `roboders.com`'un tek gerçek
 sayfasında (`R5`'te ölçüldü, `/ozellikler` 404) bu üç özellik hiç
-geçmiyor; bu, aracın kendisinde olmadığı anlamına gelmez, yalnızca **tanıtım
+geçmiyor. Bu, aracın kendisinde olmadığı anlamına gelmez, yalnızca **tanıtım
 sayfasından çıkarılamayacağı** anlamına gelir. `R6` (canlı hesap turu)
 bunları yine de görebilir, ama tahmin edilerek buraya yazılmayacaklar
 (tuzak 65 · 101).

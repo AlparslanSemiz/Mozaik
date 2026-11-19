@@ -903,8 +903,8 @@ describe('A12 · oturumun okuduğu bölümler yerinde', () => {
  * `B7.13` on 2026-09-12, then `SD9`, `B7.37`, `B7.38` and `B7.39` by
  * 2026-11-19 (TODO §8f said the third time turns it into a gate).
  *
- * Read: every checkbox item above the archive line (`## §10`), open, half done
- * or done, whose bold title starts with a number. A number is `B<n>.<m>` or two
+ * Read: every checkbox item above the archive line (`## §10`), open, half done,
+ * done or moved (`[→]`, its number still points somewhere), whose bold title starts with a number. A number is `B<n>.<m>` or two
  * to four capitals and digits (`SD9`, `RK17`, `TB6`), a letter after it a
  * separate item (`B4.3b`). The one-letter series of §1 (`R6`) is left out:
  * §8a has a question that starts with its subject, `**R6 ne zaman koşsun?**`.
@@ -915,7 +915,7 @@ function todoNumbers(): Map<string, number[]> {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? '';
     if (/^## §10/.test(line)) break;
-    const m = /^\s*- \[[ x~]\] \*\*(B\d+\.\d+[a-z]?|[A-Z]{2,4}\d+[a-z]?)(?![\w.])/.exec(line);
+    const m = /^\s*- \[[ x~→]\] \*\*(B\d+\.\d+[a-z]?|[A-Z]{2,4}\d+[a-z]?)(?![\w.])/.exec(line);
     if (m === null) continue;
     const id = m[1] ?? '';
     out.set(id, [...(out.get(id) ?? []), i + 1]);

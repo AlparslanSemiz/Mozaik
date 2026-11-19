@@ -84,7 +84,7 @@ kurulu olan uluslararası derlemeyi değil.
 Açılan demolar: `demos/Demo1..4.roz` ve `demos/Tutorial/Training_01..10.roz`.
 Ekran görüntüleri onlardan geliyor.
 
-**TÜRKİYE SÜRÜMÜ, BOŞ VERİLDİ (2026-08-30, kullanıcı kararı).**
+**TÜRKİYE SÜRÜMÜ: BOŞ VERİLDİ (2026-08-30, kullanıcı kararı).**
 `ascturkiye.com`'da indirme bağlantısı yok; deneme bir **forma** bağlı
 (`Call_DemoForm()`) ve form **ad-soyad, telefon ve e-posta** istiyor, yani bir
 indirme değil bir satış temasının başlatılması. Bedeli karşılığına değmedi:
@@ -345,7 +345,7 @@ Baskı tasarımları buradan **kova 1'e taşındı**.
 | **Ders başına derslik** (önceliklendirme, paylaşılan derslik, kapasite) | Bizde derslik **sınıfın sabit alanı**, ders seçmiyor. Değiştirmek `Lesson`'a alan ekler ve kısıt 6–7'yi yeniden yazar. R3 (u55): aSc'de dört kademeli önceliklendirme (`Optimal/Normal/Bad/Emergency`) VE bir derste birden fazla derslik aynı anda, bedel bu iki eksenle büyüyor | **evet** (kova 4'ün ardından) |
 | **Nöbet** | Yeni varlık, ve kâğıda da çıkması gerekir. R3 (u62) spesifikasyonu hazır, bkz. §5a | **babaya sorulacak** |
 | **Öğrenci bazlı program** | Yasak listede **öğrenci kaydı** var; seçmeli ders yönetimi öğrenci listesi ister. R3 (u63) **doğrulandı**: 18 konunun 18'i de öğrenci kaydına bağlı, hesapsız/kayıtsız bir alt-yol yok, aSc'nin kendi metni de basit vakayı (`Boys`/`Girls`) gruplarla çözmeyi öneriyor, yani o zaten kova 2'nin "Gruplar" maddesiyle karşılanıyor | **hayır**: seçmeli ders zaten yok, basit vaka kova 2'de |
-| ~~Binalar~~ | yok | **HAYIR.** Kullanıcı: *"tek bina"* |
+| ~~Binalar~~ | gerekmiyor | **HAYIR.** Kullanıcı: *"tek bina"* |
 | **Üç durumlu müsaitlik / "şartlı" pozisyon** (yeşil/kırmızı yanında "gerekirse olabilir, en fazla N kez", sözlükte `Question marked`/`Şartlı`, ~15 kayıt) | `unavailable` ikili sözlük (`types.ts`, grep doğrulandı). Üçüncü durumun `blocker()`, `sanitize()`, ekran ve kâğıtta karşılığı gerekir | R3, iki ajan (data-input `u55` + constraints `u57`) bağımsız buldu. Önerilir, orta bedel |
 | **"Geçici ders"** (dizim bittikten SONRA eklenen, her yeniden dizimde otomatik silinen ekstra kayıt, öğretmen toplantısı vb.) | Pin/solver mimarimizde karşılığı yok, ayrı bir kavram | R3 (u55). **Babaya sorulacak adayı** |
 | **Öğretmen "sözleşme" hedefi** (haftalık hedef saat, ders girerken canlı karşılaştırma) | `Teacher`'da yok, tek sayı alanı yeter | R3 (u55). Düşük öncelik, kova 4'e yakın |

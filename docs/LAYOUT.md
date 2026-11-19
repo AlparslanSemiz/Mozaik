@@ -127,7 +127,7 @@ olarak kullanır, yani çubukların içeriği altındaki panellerle aynı çizgi
 Eskiden içerik soldan 20, sağdan 30, çubuklar iki yandan 10 pikseldi. Program sekmesi yine
 oluktan muaf.
 
-Ana düzen kuralı `.cols` (`wide-left` ve `narrow-right` ile): solda asıl iş, sağda
+Ana düzen kuralı `.cols`: solda asıl iş, sağda
 o ekranın anlamı. İki sütun arasındaki oluk iki panel arasındakiyle aynı (`--space-5`) ve sağ
 ray her ekranda aynı genişlikte: `max(23,5 rem, min(37 rem, %32 cqw))`. Yazdır'ın payı eskiden
 ayrıydı, ray o ekrana geçerken sağ kenar kayıyordu. Listelerde özet, Zil ve günler'de zil önizlemesi, Kurallar'da canlı

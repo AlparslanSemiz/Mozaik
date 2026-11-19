@@ -427,7 +427,6 @@
   --press: 1px;
   --pop: .97;
 
-
   /* Table column ladder. The unit is the HEADING's ch (table.list th =
      --fs-xs); a BOX's width lives on the box and is in the body's ch. The
      same ~70px is 10ch in one place and 8ch in the other, and that is
@@ -1728,13 +1727,13 @@ textarea {
   container-type: size;
 }
 
-/* THE TAB TRANSITION — CSS, not `document.startViewTransition`.
+/* THE OPENING FADE of `.main`, CSS, not `document.startViewTransition`.
    The API was taken and MEASURED and given back: it swaps the captured element
    for a snapshot, a snapshot is not hit-testable, and for 553 ms after every
    tab change `elementFromPoint` over the grid answered `<html>`. `drag.ts`
    finds its drop target with that call, so a card grabbed in that window went
    nowhere silently. A shared-element morph is the one thing the API uniquely
-   buys and there was never one here — this is a cross-fade.
+   buys and there was never one here. This is a plain fade.
 
    `<main>` does NOT carry `key={tab}` any more: the Program grid lives in a
    React `<Activity>` inside it, and a key would remount that boundary too

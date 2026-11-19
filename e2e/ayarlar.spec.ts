@@ -665,7 +665,7 @@ test.describe('33. Ayarlar — kurallar', () => {
   test('sağ sütun ihlalleri canlı sayıyor', async ({ page }) => {
     await openWithSample(page);
     await openSettings(page, 'Kurallar');
-    // This screen is a flowing `.panel-grid`, not two fixed columns, so the
+    // This screen is a flow of panels, not two fixed columns, so the
     // live count is no longer "the aside" — it is the panel that says so.
     const live = page.locator('.panel', { hasText: 'Aşımlar' });
     await expect(live).toContainText('Aşımlar');
