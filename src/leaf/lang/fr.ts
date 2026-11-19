@@ -1839,6 +1839,7 @@ const FR: Sozluk = {
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours de {ne} est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "{n} saat havuza döner.": "{n} {n:heure retourne|heures retournent} au bac.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
+  "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "La classe {ad} est absente ce jour ; les cours de ce jour n’auront pas lieu.",
 };
 
 registerSozluk("fr", FR);

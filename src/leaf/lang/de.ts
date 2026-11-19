@@ -1833,6 +1833,7 @@ const DE: Sozluk = {
   "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Der Unterricht {ne} ging an {kim}. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "{n} saat havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçti. {n} saat havuza döndü.": "Die Stunde ist an {kim} gegangen. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
+  "{ad} sınıfı bu gün yok; o günün dersleri yapılmayacak.": "Klasse {ad} fehlt an diesem Tag; der Unterricht dieses Tages findet nicht statt.",
 };
 
 registerSozluk("de", DE);
