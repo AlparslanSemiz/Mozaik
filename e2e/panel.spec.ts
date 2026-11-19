@@ -226,9 +226,10 @@ test.describe('83. Panelden ders aktarma', () => {
 
     const items = await openTransfer(page);
     await choose(page, items.filter({ hasText: /^AV ·/ }));
-    // Precondition: both blocks are on the grid, and AV's week is shut.
+    // Precondition: both blocks are on the grid, and AV's week is shut. The
+    // question counts from the same preview as the notice (RK4).
     await expect(page.getByRole('alertdialog').or(page.getByRole('dialog')).last()).toContainText(
-      '2 saat yeni',
+      '2 saat havuza döner.',
     );
     await page.getByRole('button', { name: 'Aktar' }).click();
 
