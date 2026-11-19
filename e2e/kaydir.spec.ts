@@ -2,6 +2,7 @@
 // class offers "Kaydır ve koy"; one press moves that lesson and puts this one
 // down, both pinned, and one "Geri al" takes both back.
 
+import type { Page } from '@playwright/test';
 import { expect, test } from './kapan';
 import { loadWorld, savedState, settledText, startDrag } from './helpers';
 import { makeWorld } from '../src/pure/worlds';
@@ -24,6 +25,15 @@ const world = makeWorld({
 });
 
 const grid = (d: State) => d.programs[0]!;
+
+/** The grid cell the focus is in, as row|day|hour, or the focused tag. */
+const focusedCell = (page: Page) =>
+  page.evaluate(() => {
+    const td = document.activeElement?.closest<HTMLElement>('td');
+    return td
+      ? `${td.dataset.row}|${td.dataset.day}|${td.dataset.hour}`
+      : document.activeElement?.id || document.activeElement?.tagName;
+  });
 
 test('reddedilen bırakma Kaydır ve koy önerir, tek Geri al ikisini de geri alır (A3)', async ({
   page,
@@ -48,6 +58,9 @@ test('reddedilen bırakma Kaydır ve koy önerir, tek Geri al ikisini de geri al
   await expect(page.locator('.toast').last()).toContainText(
     'yerleşti ve sabitlendi; 511 Matematik Salı 2. saate kaydı.',
   );
+  // Review 3, finding 3: pressed with the mouse, the focus went to #icerik,
+  // the page's top; it goes where the lesson landed, as from the keyboard.
+  await expect.poll(() => focusedCell(page)).toBe('tMC|0|0');
   // The refusal is answered: its red reason leaves at once, not after REFUSAL_STAYS (5,5 s).
   await expect(page.locator('.reason-bar')).not.toHaveClass(/bad/, { timeout: 1000 });
   const after = await savedState(page, before);
@@ -111,14 +124,5 @@ test('klavyeyle Kaydır ve koy: odak yerleşen dersin hücresine gidiyor, sayfan
   await page.keyboard.press('Enter');
   await expect(page.locator('.toast').last()).toContainText('yerleşti ve sabitlendi');
   // Before the fix: the pool card it came from was placed, so focus fell to the page's top.
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        const td = document.activeElement?.closest<HTMLElement>('td');
-        return td
-          ? `${td.dataset.row}|${td.dataset.day}|${td.dataset.hour}`
-          : document.activeElement?.tagName;
-      }),
-    )
-    .toBe('tMC|0|0');
+  await expect.poll(() => focusedCell(page)).toBe('tMC|0|0');
 });

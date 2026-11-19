@@ -255,17 +255,10 @@ function Program({
         run,
         expected: state,
         apart: true,
-        // The card it was picked up from is placed now, so gone once React has
-        // drawn the move (a frame or several): then the lesson's new cell, not
-        // the page's top. Focus that stayed somewhere real is left there.
-        land: () => {
-          let frames = 30;
-          const look = () => {
-            if (document.activeElement === document.body) focusCellSoon(data.rowId, day, hour);
-            else if (--frames > 0) requestAnimationFrame(look);
-          };
-          requestAnimationFrame(look);
-        },
+        // The card it was picked up from is placed now: the keyboard goes to
+        // the lesson's new cell, from the mouse too (review 3, finding 3),
+        // not to the page's top. `focusCellSoon` waits for React to draw it.
+        land: () => focusCellSoon(data.rowId, day, hour),
       });
     },
     [change, ix, notify, state, undoIf, t],

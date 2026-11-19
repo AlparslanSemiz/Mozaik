@@ -57,7 +57,7 @@ export interface ToastAction {
   expected?: unknown;
   /** Ctrl+Z does not reverse this one (a plan switch is no history step): no hidden "Ctrl+Z" line. */
   apart?: boolean;
-  /** Called after the press, once focus went back where it came from: that place may be about to go (a placed pool card). */
+  /** Called after the press INSTEAD of the focus going back where it came from: the action's result is where the keyboard goes (a placed pool card's new cell). */
   land?: () => void;
 }
 
@@ -359,7 +359,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     onClick={() => {
                       const done = toast.action?.run();
                       drop(toast.id);
-                      if (cameFrom.current?.isConnected === true) cameFrom.current.focus();
+                      // An action that knows where its result is takes the
+                      // focus there itself, mouse or keyboard (review 3,
+                      // finding 3: "Kaydır ve koy" left it on #icerik).
+                      if (toast.action?.land !== undefined) toast.action.land();
+                      else if (cameFrom.current?.isConnected === true) cameFrom.current.focus();
                       else {
                         // Pressed with the pointer there is no place to go
                         // back to. `drop()` covers a focused button; Safari
@@ -369,7 +373,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                         if (at === null || at === document.body || region.current?.contains(at))
                           document.getElementById('icerik')?.focus();
                       }
-                      toast.action?.land?.();
                       if (done === false) {
                         notify(
                           t('Arada başka bir değişiklik oldu. Ctrl+Z ile adım adım geri alın.'),
