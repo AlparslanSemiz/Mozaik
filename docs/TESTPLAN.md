@@ -219,9 +219,12 @@ kesik dosya açılmıyor; yapıştırmada alınan her satırın adı dolu, her d
 tam sayı ve blokları ikilik ya da üçlük ve saate sığıyor. Açılan dosya sayısı da soruluyor,
 yoksa "açılmadı" bedava yeşil olurdu. Dört mutasyonla sınandı (DK11 kapısı, `sanitize`'in
 süzgeci, boş ad, blok kırpması). `readPlanFile` hiçbir bozulmada istisna atmıyor (TODO TB1,
-2026-10-24'e kadar bozuk bir ders satırında atıyordu). İki cevap "BİLİNEN KUSUR" diye çivili:
-eksi saatli dersin açılması (TB6) ve yapıştırılan saatin üst sınırının olmaması (TB9);
-değişmezler tam bu ikisinin etrafından geçer.
+2026-10-24'e kadar bozuk bir ders satırında atıyordu). Açılan her dersin haftalık saati 1 ile
+`WEEK_CEILING` (ya da haftanın kendi saati, büyükse) arasında bir tam sayı (TODO TB6), ve
+yapıştırmada alınan her dersin saati `WEEK_CEILING`'i geçmiyor (TB9). Yapıştırmanın ikinci
+üreteci panonun bozuk hâlini verir (her kod birimi, yalnız vekiller, yarım UTF-8, tırnak ve
+ayırıcı hücrede, başlık kelimeleri, verilen sütun seçimi), ve 200 000 satırlık bir yapıştırma
+düşmüyor (TODO §8f; `teacherColumns` orada `RangeError` atıyordu, 2026-11-19).
 
 "Bütün planları dosyadan aç"ın yolu (`readBundlePlans`) TB8'in düzeltmesiyle geldi (2026-10-23):
 bozuk bir planın yanındaki tam plan hep açılıyor, bozuk olan ya reddediliyor ya bütün, dört

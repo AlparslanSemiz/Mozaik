@@ -15,6 +15,7 @@
 import {
   MAX_BLOCK,
   clampBlocks,
+  clampWeeklyHours,
   firstFreeColor,
   PALETTE_SIZE,
   type ClassGroup,
@@ -384,10 +385,13 @@ function migrateV2toV3(raw: LegacyV2): State {
  * Nothing validated the old fields on the way in, so the list is clamped here
  * as well as in `sanitize()`: a hand-edited file can say anything.
  */
-function readLessons(raw: unknown[], version: number): Lesson[] {
+function readLessons(raw: unknown[], version: number, slots = 0): Lesson[] {
   return raw.map((item) => {
     const x = item as Partial<Lesson> & { blockSize?: unknown; pairs?: unknown };
-    const weeklyHours = asCount(x.weeklyHours, 1);
+    // Clamped BEFORE the old block fields are read: v1..v8 build a list from
+    // the hours, and 10⁹ hours is a list that long (TODO TB6). `sanitize()`
+    // clamps again against the week the file ends up with.
+    const weeklyHours = clampWeeklyHours(asCount(x.weeklyHours, 1), slots);
 
     let blocks: number[];
     if (version >= 9) {
@@ -504,12 +508,14 @@ export function parseState(text: string): State | null {
     };
     const limits = g.settings?.limits;
     const rules = g.settings?.rules;
+    const days = readDays(g.settings?.days, blank.settings.days);
+    const hourList = asArray<string>(g.settings?.hours, blank.settings.hours);
     candidate = {
       schemaVersion: SCHEMA_VERSION,
       settings: {
         schoolName: asText(g.settings?.schoolName, ''),
-        days: readDays(g.settings?.days, blank.settings.days),
-        hours: asArray<string>(g.settings?.hours, blank.settings.hours),
+        days,
+        hours: hourList,
         bell: {
           start: asText(g.settings?.bell?.start, blank.settings.bell.start),
           lessonMinutes: asCount(
@@ -575,7 +581,11 @@ export function parseState(text: string): State | null {
           maxSameLessonPerDay: asBox(c.maxSameLessonPerDay),
         })),
       ),
-      lessons: readLessons(asArray<unknown>(g.lessons, blank.lessons), Number(version)),
+      lessons: readLessons(
+        asArray<unknown>(g.lessons, blank.lessons),
+        Number(version),
+        days.length * hourList.length,
+      ),
       unavailable: asMap<1>(g.unavailable),
       programs:
         Number(version) >= 12

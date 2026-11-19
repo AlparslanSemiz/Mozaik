@@ -32,12 +32,28 @@ export interface SearchRecord {
 
 const KEEP = 20;
 
+const isCount = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+
+/**
+ * A line Hakkında can read: the three numbers it prints are numbers. The key
+ * came back as `[null]` and the panel threw on `last.doneMs` (TODO RK14);
+ * every field has been written since the first record (B5.11), so a line
+ * without them is not a real one.
+ */
+function isRecord(x: unknown): x is SearchRecord {
+  if (typeof x !== 'object' || x === null) return false;
+  const r = x as Partial<Record<keyof SearchRecord, unknown>>;
+  return isCount(r.doneMs) && isCount(r.workers) && (r.firstMs === null || isCount(r.firstMs));
+}
+
+function normalizeLog(raw: unknown): SearchRecord[] {
+  const value = typeof raw === 'string' ? safely(() => JSON.parse(raw) as unknown) : raw;
+  return Array.isArray(value) ? value.filter(isRecord).slice(-KEEP) : [];
+}
+
 const log = preference<SearchRecord[]>({
   key: RELAX_LOG_KEY,
-  normalize: (raw) => {
-    const value = typeof raw === 'string' ? safely(() => JSON.parse(raw) as unknown) : raw;
-    return Array.isArray(value) ? (value as SearchRecord[]).slice(-KEEP) : [];
-  },
+  normalize: normalizeLog,
   fallback: () => [],
   encode: (value) => JSON.stringify(value),
 });

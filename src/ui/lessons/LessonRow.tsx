@@ -96,6 +96,9 @@ export function LessonRow({ state, change, lesson: x, rowName, grip }: Props) {
           max={40}
           className="num"
           aria-label={`${rowName} · ${t('Haftalık saat')}`}
+          // Keyed by the hours, as in LessonEdit and InspectorSheet: a typed
+          // 500 is kept as WEEK_CEILING, and the box shows what was kept.
+          key={`h-${x.id}-${x.weeklyHours}`}
           defaultValue={x.weeklyHours}
           onBlur={(e) =>
             change((d) =>

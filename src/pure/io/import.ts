@@ -9,7 +9,7 @@
 // makeShort lives in entities.ts (one home); re-exported so callers and the
 // existing tests do not have to care where it moved.
 export { makeShort } from '../entities';
-import { MAX_BLOCK, type Gender, cleanEmail, looksLikeEmail } from '../../leaf/model';
+import { MAX_BLOCK, WEEK_CEILING, type Gender, cleanEmail, looksLikeEmail } from '../../leaf/model';
 import { t } from '../../leaf/i18n';
 import { defaultSubjects, makeShort, parseGender } from '../entities';
 
@@ -117,7 +117,9 @@ export function teacherColumns(
   grid: string[][],
   known: string[],
 ): { cols: TeacherColumn[]; header: boolean } {
-  const width = Math.max(0, ...grid.map((r) => r.length));
+  // Not `Math.max(...widths)`: past ~125 000 rows that is more arguments than
+  // V8 takes, a RangeError out of the paste dialog (TODO §8f's fuzz).
+  const width = grid.reduce((w, r) => Math.max(w, r.length), 0);
   const first = grid[0] ?? [];
   const named = first.map(headColumn);
   const filled = first.filter((c) => c !== '').length;
@@ -242,7 +244,8 @@ export interface LessonRow {
  * column somebody copies out of a spreadsheet, and a spreadsheet says how long
  * a block is, not how the week is shaped. It is read as "make the blocks this
  * long and let the remainder be singles" — 9 hours at 4 is 4+4+1. 1 means no
- * blocks at all, and anything above 3 is clamped to 3.
+ * blocks at all, and anything above 3 is clamped to 3. Hours above
+ * `WEEK_CEILING` are not read: the row lands in `errors`.
  */
 export function parseLessons(text: string): ParseResult<LessonRow> {
   const accepted: LessonRow[] = [];
@@ -258,7 +261,10 @@ export function parseLessons(text: string): ParseResult<LessonRow> {
       errors.push(t('{n}. satır: sınıf veya öğretmen boş, atlandı.', { n: i + 1 }));
       continue;
     }
-    const weeklyHours = toNumber(cells[2], 0);
+    // Above WEEK_CEILING no week holds it: a typo, and the block list below
+    // would be built from it (TODO TB9). The row is refused and said so.
+    const read = toNumber(cells[2], 0);
+    const weeklyHours = read > WEEK_CEILING ? 0 : read;
     if (weeklyHours === 0) {
       errors.push(
         t('{n}. satır: “{sinif} / {kim}” için saat okunamadı, atlandı.', {

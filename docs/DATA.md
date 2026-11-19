@@ -61,6 +61,7 @@ Alanların anlamı:
 - `Teacher.color` ve `ClassGroup.color` paletin indeksi, bir hex değer değil.
 - `ClassGroup.roomId` sınıfın sabit dersliği. `null` ise derslik çakışması denetlenmez.
 - `ClassGroup.maxSameLessonPerDay` ve `Lesson.maxPerDay` günlük sınırın katmanları, `null` bir üstteki katmanı kullan demek.
+- `Lesson.weeklyHours` 1'den küçük olamayan bir tam sayı. Üst sınırı `WEEK_CEILING` (7 gün × 16 saat, ayarların kurabileceği en büyük hafta) ya da haftanın kendi gün × saati, hangisi büyükse; okuyucu, `sanitize()` ve ders düzenleme bu aralığa kırpar, ders hiç düşmez (`clampWeeklyHours`, TODO TB6). Excel'den yapıştırmada `WEEK_CEILING`'in üstündeki saat okunmaz, satır uyarıyla atlanır (TB9). Sınır bilerek haftanın kendi boyu değil: hafta küçülüp program yeniden açılınca sığmayan her dersin saati düşer, hafta büyüyünce geri gelmezdi (tuzak 5).
 - `Lesson.blocks` birden uzun blokların listesi, büyükten küçüğe. Her eleman 2 ya da 3, toplamı `weeklyHours`'u geçmez, kalanı tek saat: 9 saat ve `[3, 2]` 3+2+1+1+1+1 demek. Karar veren tek yer `blocks.ts`'teki `clampBlocks`.
 - `answers`, babanın öneri paneline verdiği cevaplar (TODO B5.11):
   - `accepted`: "Olur" dediği değişiklikler. Sonraki arama onları yapılmış sayar ve bedel saymaz.
@@ -224,7 +225,7 @@ dosya adının `Mozaik-*` olup olmayacağı TODO §8'de açık bir soru.
 | `ders-programi-ilk-adimlar` | Okul'daki Başlarken listesi açık mı, daraltılmış mı, kapatılmış mı, ve Yazdır'a basıldı mı; tek bir JSON kaydı |
 | `ders-programi-baski` | kâğıt seçenekleri, tek bir JSON kaydı |
 | `ders-programi-yenilik-gorulen` | görülen sürüm notu |
-| `ders-programi-oneri-olcum` | bu makinedeki son 20 öneri aramasının ölçümü (`relaxLog.ts`) |
+| `ders-programi-oneri-olcum` | bu makinedeki son 20 öneri aramasının ölçümü (`relaxLog.ts`); okurken sayıları sayı olmayan satır düşer (TODO RK14) |
 | `ders-programi-son-dosya` | son plan dosyasının zamanı ve ondan sonraki ilk değişikliğin zamanı, tek bir JSON kaydı (`fileSaved.ts`) |
 
 Bu listenin tamamı Ayarlar → Hakkında'daki "Veriler nerede" tablosunda görünür, ve
