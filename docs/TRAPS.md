@@ -817,10 +817,23 @@ ve satır sayfadan gitti (inceleme 3, bulgu 1). Değeri yazmamak da çare değil
 kontrollü kutu kayıttaki değere geri döner, yazılan rakam unutulur. Firefox
 değer tamamlanınca bir kez atar, WebKit yazarken hiç atmaz; yani Firefox'ta
 geçen test bunu göstermez. Çare: `ui/dated/DateBox.tsx`, bir tuş basılıyken gelen
-değer taslaktır, Enter'da ya da kutudan çıkınca yazılır, tuşsuz gelen (takvim
-seçici) hemen; ikame kaldıran yazış bunu sayıp `Geri al`'la söyler (tuzak 5'in
+değer taslaktır, Enter'da ya da kutudan çıkınca yazılır, tuşsuz gelen hemen (takvim
+seçici için aşağıya bak); ikame kaldıran yazış bunu sayıp `Geri al`'la söyler (tuzak 5'in
 "önce say" ilkesi). Test: `e2e/ikame.spec.ts` "Son gün rakam rakam" (Chromium'da
 `keyboard.type`; `fill` tuşsuz geldiği için hatayı göstermez), `DayDialog.test.tsx`.
+**Takvim seçicisi de (inceleme 4, bulgu 1):** Alt+↓ ya da fareyle açılan takvimde
+her ok tuşu sayfaya tuşsuz bir `input` atar (keydown seçiciye gider, sayfaya gelmez),
+yani "tuşsuz = takvimden seçildi" yanlıştı: 18'den ←← ile 17 ve 16 ayrı ayrı yazıldı,
+satır açık takvimin altından gitti. Seçicinin açık olduğu güvenle okunuyor: kutu
+`:open`'a uyar (Chromium 133+, WebView2 güncel; bilmeyen tarayıcı seçicide hata atar,
+`try` ile "kapalı" sayılır). Kapanınca hiçbir olay gelmez: Enter'ın keydown'u da
+seçicinin; Esc eski değeri yine `:open` iken bir `input` ile geri koyar. Çare: `:open`
+iken gelen değer taslak, kutu her karede bakar, `:open` bitince kutunun değeri bir kez
+yazılır (Esc'te değişmemiş değer, yazılmaz). Bu bir sessizlik süresi değil, seçicinin
+kapandığı an. Playwright fareyle takvimin içine tıklayamaz (tıklama sayfaya düşer),
+fareyle açtığı takvim de klavyeyi almadı; test klavyeyle açar (`ikame.spec.ts` "takvimde
+oklarla"), tek tıklık seçimin yolu `fill` (açık takvim yok, hemen yazılır). Gerçek
+farenin günü `:open` iken mi sonra mı bildirdiği ölçülmedi; iki sırada da tek yazış.
 
 ## Düzen ölçümü ve hangi kutuya bakıldığı
 

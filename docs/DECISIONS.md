@@ -831,7 +831,7 @@ aynı modelde "bir eksiği olur mu" (hedefsiz karar) 4 işçide 4 saat için 9�
 cevapsız), az öğretmenin ikinci sayısında 3/3 cevapsız; en aza indirme 1,1–4,1 s. Hedef `core`
 alt çözücüsüne alt sınır veriyor, karar sorusunda o yok. **Çıkan hata:** `verifySuggestion`
 iki saatlik bloğun tek saatini ya da iki güne bölünmüş saatlerini tam sayıyordu
-(`pendingBlocks` tekliyi bloğun yerine sayıyor); `cpModel.test.ts`'in bozulmuş haftaları buldu,
+(`pendingBlocks` tekliyi bloğun yerine sayıyordu; 2026-11-19 inceleme 4'ten beri yalnız kendi saatini düşer); `cpModel.test.ts`'in bozulmuş haftaları buldu,
 denetçi artık dersin ızgaradaki koşularının planına bölünmesini istiyor (2026-11-19, B5.13: tutulan
 hücresi olan derste de, tutulanların dışındaki koşular onların bıraktığı borca).
 
