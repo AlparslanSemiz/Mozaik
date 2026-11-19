@@ -3889,6 +3889,15 @@ main:focus {
   padding-block: var(--h2-pad);
 }
 
+/* The same row inside a `.panel-head`, as margin: on one line it changes
+   nothing (the head's min-height already is the row), but when a narrow rail
+   wraps the "?" under the word the first flex line was only as tall as the
+   text, and the heading rose 2.1 px above the one beside it (3.2 px at %150;
+   P7, B2.2). Margin and not padding, so the rule (::before) keeps its length. */
+.panel > .panel-head > h2:first-child {
+  margin-block: calc((var(--row-ctl-h) - var(--fs-xl) * var(--lh-head)) / 2);
+}
+
 .panel > h2::before,
 .panel > .panel-head > h2::before,
 .panel > .checklist-head > h2::before {
@@ -4536,6 +4545,10 @@ table.list td input[aria-invalid='true']:hover:not(:disabled) {
      the 3rem floor this had put the heading's baseline 7-8px off the list
      panel's beside it. */
   min-height: 0;
+  /* Not stretched to the grid's 3rem row: that floor and the head's 10px
+     margin only agree at %100, and at %150 the row was 4.6px taller than the
+     head, so the centred heading sat 2.3px below the rail's (P7, B2.2). */
+  align-self: start;
 }
 
 .panel-head .btn {
@@ -5457,6 +5470,15 @@ table.sheet-lessons td:last-child {
   margin-block: calc(var(--space-6) * -1) 0;
 }
 
+/* ...and a `.panel-head`'s row height rides on top of that padding. Its
+   `min-height` is border-box, so the band's padding ate the row: the heading
+   was centred in its bare text height and sat 2.1 px above the one in the
+   column beside it (3.2 px at %150; P7, B2.2, measured with getBoundingClientRect
+   after the fade). */
+.cols > aside > .panel:only-child > .panel-head:first-child {
+  min-height: calc(var(--row-ctl-h) + var(--space-6) + var(--space-2));
+}
+
 /* The sticky band of a bare heading keeps the same extra the plain one has, so
    its text lands where a `.panel-head`'s does in the panel beside it. */
 .cols > aside > .panel:only-child > h2:first-child {
@@ -5512,6 +5534,10 @@ table.sheet-lessons td:last-child {
     position: static;
     padding-block: 0;
     margin-block: 0;
+  }
+
+  .cols > aside > .panel:only-child > .panel-head:first-child {
+    min-height: var(--row-ctl-h);
   }
 }
 
