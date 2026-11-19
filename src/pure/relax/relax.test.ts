@@ -404,7 +404,7 @@ describe('öneri — veri ve denetçi', () => {
 
   it('denetçi iki saatlik bloğun tek saatini ve iki güne bölünmesini eksik sayıyor', () => {
     // A 2-hour block with one hour on the grid, or its two hours on two days,
-    // reads as singles, and pendingBlocks takes a single for the block: the
+    // reads as singles, and pendingBlocks took a single for the block: the
     // week looked whole (found by cpModel.test.ts, 2026-11-15).
     const d = makeWorld({
       days: 2,

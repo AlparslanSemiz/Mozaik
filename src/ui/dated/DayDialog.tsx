@@ -93,6 +93,11 @@ export function DayDialog({
   const undoIf = useUndoIf();
   const keepBefore = useKeepBefore();
   const returnFocus = useReturnFocus(date !== null);
+  /** The date the page shows now: a notice's Geri al outlives it. */
+  const shown = useRef(date);
+  useEffect(() => {
+    shown.current = date;
+  });
   const askButton = useRef<HTMLButtonElement>(null);
   /** Whose row takes the focus once the absence is written and the button is gone. */
   const [focusRow, setFocusRow] = useState<Id | null>(null);
@@ -277,7 +282,11 @@ export function DayDialog({
                           gun: dayName(next),
                           n,
                         }),
-                      () => setDate(iso),
+                      // Only while the page still shows the new date: closed, or
+                      // on another one, it is not opened again.
+                      () => {
+                        if (shown.current === next) setDate(iso);
+                      },
                     );
                   setDate(next);
                 }}

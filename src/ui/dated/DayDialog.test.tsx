@@ -216,7 +216,7 @@ describe('DayDialog Son gün yazılırken', () => {
 // absence there; its notice's "Geri al" took the record back to the 17th, but
 // the page stayed on the 18th, showing a date where nobody was away any more.
 describe('DayDialog Tarih', () => {
-  it('Geri al kaydı geri alınca sayfa da eski güne dönüyor', () => {
+  function moved(): State {
     const d = makeWorld({
       days: 5,
       hours: 4,
@@ -231,33 +231,39 @@ describe('DayDialog Tarih', () => {
         's510|4|0': 'l1',
       },
     });
-    const state: State = {
+    return {
       ...d,
       dated: {
         absent: [{ id: 'oMC', from: '2026-11-17', to: '2026-11-17' }],
         covers: [{ date: '2026-11-17', classId: 's510', hour: 0, teacherId: null }],
       },
     };
+  }
+
+  it('Geri al kaydı geri alınca sayfa da eski güne dönüyor', () => {
+    const state = moved();
     const writes: State[] = [];
     const dates: string[] = [];
-    act(() =>
-      root.render(
-        <LangProvider>
-          <UndoIfProvider value={() => true}>
-            <ToastProvider>
-              <DayDialog
-                state={state}
-                change={(apply) => void writes.push(apply(state))}
-                date="2026-11-17"
-                setDate={(iso) => void dates.push(iso)}
-                person="oMC"
-                onClose={() => undefined}
-              />
-            </ToastProvider>
-          </UndoIfProvider>
-        </LangProvider>,
-      ),
-    );
+    const show = (date: string | null) =>
+      act(() =>
+        root.render(
+          <LangProvider>
+            <UndoIfProvider value={() => true}>
+              <ToastProvider>
+                <DayDialog
+                  state={state}
+                  change={(apply) => void writes.push(apply(state))}
+                  date={date}
+                  setDate={(iso) => void dates.push(iso)}
+                  person="oMC"
+                  onClose={() => undefined}
+                />
+              </ToastProvider>
+            </UndoIfProvider>
+          </LangProvider>,
+        ),
+      );
+    show('2026-11-17');
     const box = document.querySelector<HTMLInputElement>('input[type="date"]:not([data-away])')!;
     const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
     act(() => {
@@ -266,8 +272,46 @@ describe('DayDialog Tarih', () => {
     });
     expect(writes.map((x) => x.dated.covers.length)).toEqual([0]);
     expect(dates).toEqual(['2026-11-18']);
-    const back = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Geri al')!;
-    act(() => back.click());
+    show('2026-11-18');
+    const back = () =>
+      [...document.querySelectorAll('button')].find((b) => b.textContent === 'Geri al')!;
+    act(() => back().click());
     expect(dates).toEqual(['2026-11-18', '2026-11-17']);
+  });
+
+  it('sayfa kapandıysa ya da başka güne geçtiyse Geri al sayfayı açmıyor', () => {
+    const state = moved();
+    const dates: string[] = [];
+    const show = (date: string | null) =>
+      act(() =>
+        root.render(
+          <LangProvider>
+            <UndoIfProvider value={() => true}>
+              <ToastProvider>
+                <DayDialog
+                  state={state}
+                  change={() => undefined}
+                  date={date}
+                  setDate={(iso) => void dates.push(iso)}
+                  person="oMC"
+                  onClose={() => undefined}
+                />
+              </ToastProvider>
+            </UndoIfProvider>
+          </LangProvider>,
+        ),
+      );
+    show('2026-11-17');
+    const box = document.querySelector<HTMLInputElement>('input[type="date"]:not([data-away])')!;
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+    act(() => {
+      setValue.call(box, '2026-11-18');
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    show(null);
+    const back = [...document.querySelectorAll('button')].find((b) => b.textContent === 'Geri al');
+    expect(back).toBeDefined();
+    act(() => back!.click());
+    expect(dates).toEqual(['2026-11-18']);
   });
 });
