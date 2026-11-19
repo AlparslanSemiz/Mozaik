@@ -778,8 +778,8 @@ const DE: Sozluk = {
     "Sind beide **angeheftet**, kann **Rest einplanen** keine Vorschläge suchen; lösen Sie eines oder verschieben Sie es auf einen anderen Tag.",
   "{kim} {gun} günü en fazla {sinir} saat girmeli, burada {olan} saat olur":
     "{kim} darf am {gun} höchstens {sinir} Stunden unterrichten; hier wären es {olan}",
-  "{sinif} sınıfı {gun} günü {kim} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur":
-    "Klasse {sinif} darf am {gun} höchstens {sinir} Stunden bei {kim} haben; hier wären es {olan}",
+  "{sinif} sınıfı {gun} günü {ders} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur":
+    "Klasse {sinif} darf am {gun} höchstens {sinir} Stunden {ders} haben; hier wären es {olan}",
   "{ders} dersi havuza dönecek": "der Unterricht {ders} geht zurück ins Ablagefach",
   "{dersler} dersleri havuza dönecek":
     "die Unterrichte {dersler} gehen zurück ins Ablagefach",
@@ -883,15 +883,15 @@ const DE: Sozluk = {
     "{kim_gun} unterrichtet nur {olan} Stunden; mindestens {sinir} waren gewünscht.",
   "{kim_gun} art arda {olan} saat ders veriyor, en fazla {sinir} saat isteniyor.":
     "{kim_gun} unterrichtet {olan} Stunden am Stück; höchstens {sinir} waren gewünscht.",
-  "{sinif} sınıfı {gun} günü {kim} dersinden {olan} saat görüyor, en fazla {sinir} saat isteniyor.":
-    "Klasse {sinif} hat am {gun} {olan} Stunden bei {kim}; höchstens {sinir} waren gewünscht.",
+  "{sinif} sınıfı {gun} günü {ders} dersinden {olan} saat görüyor, en fazla {sinir} saat isteniyor.":
+    "Klasse {sinif} hat am {gun} {olan} Stunden {ders}; höchstens {sinir} waren gewünscht.",
   "{kim} {gun} günü dersleri arasında {olan} saat boşlukta, en fazla {sinir} saat isteniyor.":
     "{kim} hat am {gun} {olan} Stunden Lücke zwischen den Stunden; höchstens {sinir} waren gewünscht.",
   "{sinif} sınıfı {gun} günü dersleri arasında {olan} saat boşlukta, en fazla {sinir} saat isteniyor.":
     "Klasse {sinif} hat am {gun} {olan} Stunden Lücke zwischen den Stunden; höchstens {sinir} waren gewünscht.",
 
   // src/solver.ts
-  "haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor":
+  "Haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor":
     "{istenen} Wochenstunden sind gewünscht; offene Stunden und Regeln lassen höchstens {olabilen} zu",
   "Program yeniden yapılınca değişiklik gerekmeden kuruluyor":
     "Neu erstellt lässt sich der Stundenplan ohne Änderung aufbauen",
@@ -1159,7 +1159,7 @@ const DE: Sozluk = {
   Diz: "Legen",
   Bölüm: "Bereich",
   "Koyu renk": "Dunkel",
-  Az: "Wenig",
+  Az: "Reduziert",
   Belirtilmemiş: "Nicht angegeben",
   Kadın: "Weiblich",
   Erkek: "Männlich",
@@ -1300,7 +1300,7 @@ const DE: Sozluk = {
   // by source file: the pass touched fifteen screens, and a key here is found
   // by its Turkish sentence anyway.
   "**Az.** Süreler yarıya iner ve **yer değiştiren** hareketler kapanır.":
-    "**Wenig.** Die Dauern halbieren sich, und alles, was sich BEWEGT, entfällt.",
+    "**Reduziert.** Die Dauern halbieren sich, und alles, was sich BEWEGT, entfällt.",
   "**Mozaik burada kendini güncellemez** ve hiçbir yere bağlanmaz. En son sürüm şuradadır:":
     "**Hier aktualisiert sich Mozaik nie** und verbindet sich nirgends. Neueste Version:",
   "**Bütün planlar** kendiliğinden Belgelerim’e yazılıyor; son {gun} günün yedeği durur.":
@@ -1670,8 +1670,6 @@ const DE: Sozluk = {
     "Schulangaben",
   "Yazdır ve gönder":
     "Drucken und senden",
-  "Neden yerleşmedi?":
-    "Warum nicht eingeplant?",
   "Kopya açıldı. Eski plana üst çubuktaki plan seçiciyle dönülür.":
     "Kopie geöffnet. Die Planauswahl oben führt zum alten Plan zurück.",
   "Önce **Öğretmenler** ve **Sınıflar** sekmelerinde öğretmenleri ve sınıfları, sonra her sınıfın derslerini girin.":
@@ -1803,8 +1801,7 @@ const DE: Sozluk = {
   "Bu örnek okul.": "Das ist die Beispielschule.",
   "Kendi okulumla başla": "Mit meiner eigenen Schule beginnen",
   "? Yardım": "? Hilfe",
-  "Örnek Kurs (örnek)": "Beispielkurs (Beispiel)",
-  "Bu ders sabitlenmiş. Taşımak için sağ tıklayıp Sabitlemeyi kaldır’ı seçin.": "Diese Stunde ist angeheftet. Zum Verschieben mit Rechtsklick „Lösen“ wählen.",
+  "Bu ders sabitlenmiş. Taşımak için sağ tıklayıp Sabitlemeyi kaldır’ı seçin.": "Diese Stunde ist angeheftet. Zum Verschieben mit Rechtsklick „Anheftung lösen“ wählen.",
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Angeheftet. Mit Rechtsklick lösen",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} hat an diesem Tag keinen Unterricht, es ändert sich nichts.",
   "{kim} {gun} {saat}. saatte {sinif} sınıfında": "{kim} ist am {gun} in der {saat}. Stunde bei Klasse {sinif}",
@@ -1837,6 +1834,8 @@ const DE: Sozluk = {
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "Die Stunden, die dieselbe Klasse an einem Tag im selben Fach hat.",
   "Altında kalan yok": "Keine Unterschreitung",
   "{n} altında": "{n} darunter",
+  "Örnek okul": "Beispielschule",
+  "Neden bekliyor?": "Warum wartet sie?",
 };
 
 registerSozluk("de", DE);

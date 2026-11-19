@@ -319,11 +319,11 @@ function limitBreaches(
       out.push({
         name: 'maxSameLessonPerDay',
         message: t(
-          '{sinif} sınıfı {gun} günü {kim} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur',
+          '{sinif} sınıfı {gun} günü {ders} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur',
           {
             sinif: group.name,
             gun: dayName(),
-            kim: subjectLabel(lessonSubject(d, lesson)),
+            ders: subjectLabel(lessonSubject(d, lesson)),
             sinir: maxSame,
             olan: count,
           },

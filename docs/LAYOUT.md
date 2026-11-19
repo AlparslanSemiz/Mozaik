@@ -353,7 +353,7 @@ dersler bağlayan sebebe göre tek satır, dersler altında düğme olarak, her 
 işaretler; sebep bir kişinin ya da yerin açık saati yetmiyorsa `Sayfasını aç` da var. Gizli bir
 satırdaki kart bulunamazsa bunu bir bildirim söyler.
 
-Havuzdaki bir dersin sağ tık menüsünün başı `Neden yerleşmedi?`: liste o dersin düğmesinde açılır,
+Havuzdaki bir dersin sağ tık menüsünün başı `Neden bekliyor?`: liste o dersin düğmesinde açılır,
 yanında sebebi ve kimin sayfası. Dersin bir satırı yoksa (yalnız henüz dizilmemişse) haftanın
 sayıları altındaki cümle `Kalanı diz`'i söyler. Izgaranın üstündeki satırda koşu takılınca
 `Ayrıntı` listeyi açar. Ctrl+K'de "kontrol", "sorun" ve "neden" listeyi bulur.

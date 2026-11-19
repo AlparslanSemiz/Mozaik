@@ -38,7 +38,7 @@ import { revealCell, revealPoolCard } from './reveal';
 interface Props {
   state: State;
   status: ReturnType<typeof health>;
-  /** Open, and on which lesson if a pool card's "Neden yerleşmedi?" asked. */
+  /** Open, and on which lesson if a pool card's "Neden bekliyor?" asked. */
   open: { lesson: Id | null } | null;
   onClose: () => void;
   /** Where "Göster" goes, and which part of the list is on screen. */

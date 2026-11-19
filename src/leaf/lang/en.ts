@@ -767,8 +767,8 @@ const EN: Sozluk = {
     "If both are **pinned**, **Place the rest** cannot look for suggestions; unpin one or move it to another day.",
   "{kim} {gun} günü en fazla {sinir} saat girmeli, burada {olan} saat olur":
     "{kim} may teach at most {sinir} hours on {gun}; this would make {olan}",
-  "{sinif} sınıfı {gun} günü {kim} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur":
-    "class {sinif} may have at most {sinir} hours of {kim} on {gun}; this would make {olan}",
+  "{sinif} sınıfı {gun} günü {ders} dersinden en fazla {sinir} saat görmeli, burada {olan} saat olur":
+    "class {sinif} may have at most {sinir} hours of {ders} on {gun}; this would make {olan}",
   "{ders} dersi havuza dönecek": "the {ders} lesson will go back to the tray",
   "{dersler} dersleri havuza dönecek":
     "the {dersler} lessons will go back to the tray",
@@ -870,15 +870,15 @@ const EN: Sozluk = {
     "{kim_gun} teaches only {olan} hours; at least {sinir} were asked for.",
   "{kim_gun} art arda {olan} saat ders veriyor, en fazla {sinir} saat isteniyor.":
     "{kim_gun} teaches {olan} hours in a row; at most {sinir} were asked for.",
-  "{sinif} sınıfı {gun} günü {kim} dersinden {olan} saat görüyor, en fazla {sinir} saat isteniyor.":
-    "Class {sinif} has {olan} hours of {kim} on {gun}; at most {sinir} were asked for.",
+  "{sinif} sınıfı {gun} günü {ders} dersinden {olan} saat görüyor, en fazla {sinir} saat isteniyor.":
+    "Class {sinif} has {olan} hours of {ders} on {gun}; at most {sinir} were asked for.",
   "{kim} {gun} günü dersleri arasında {olan} saat boşlukta, en fazla {sinir} saat isteniyor.":
     "{kim} has {olan} hour(s) of gap between lessons on {gun}; at most {sinir} were asked for.",
   "{sinif} sınıfı {gun} günü dersleri arasında {olan} saat boşlukta, en fazla {sinir} saat isteniyor.":
     "Class {sinif} has {olan} hour(s) of gap between lessons on {gun}; at most {sinir} were asked for.",
 
   // src/solver.ts
-  "haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor":
+  "Haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor":
     "{istenen} hours a week are asked for; the open hours and the rules allow at most {olabilen}",
   "Program yeniden yapılınca değişiklik gerekmeden kuruluyor":
     "Made again, the timetable can be built without any change",
@@ -1656,8 +1656,6 @@ const EN: Sozluk = {
     "School details",
   "Yazdır ve gönder":
     "Print and send",
-  "Neden yerleşmedi?":
-    "Why is it not placed?",
   "Kopya açıldı. Eski plana üst çubuktaki plan seçiciyle dönülür.":
     "Copy opened. The plan picker in the top bar goes back to the old plan.",
   "Önce **Öğretmenler** ve **Sınıflar** sekmelerinde öğretmenleri ve sınıfları, sonra her sınıfın derslerini girin.":
@@ -1789,7 +1787,6 @@ const EN: Sozluk = {
   "Bu örnek okul.": "This is the sample school.",
   "Kendi okulumla başla": "Start with my own school",
   "? Yardım": "? Help",
-  "Örnek Kurs (örnek)": "Sample School (sample)",
   "Bu ders sabitlenmiş. Taşımak için sağ tıklayıp Sabitlemeyi kaldır’ı seçin.": "This lesson is pinned. To move it, right-click it and choose Unpin.",
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Pinned. Right-click to unpin",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} has no lessons this day, so nothing needs to change.",
@@ -1823,6 +1820,8 @@ const EN: Sozluk = {
   "Aynı sınıfın aynı dersten bir günde göreceği saat.": "The hours the same class has of the same lesson in one day.",
   "Altında kalan yok": "None under",
   "{n} altında": "{n} under",
+  "Örnek okul": "Sample school",
+  "Neden bekliyor?": "Why is it waiting?",
 };
 
 registerSozluk("en", EN);
