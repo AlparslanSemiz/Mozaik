@@ -19,6 +19,7 @@ release is incomplete, the entry says so.
 
 ### Fixed
 
+- "Bugün kim yok?": "Sil" on an absence that had covers says how many went ("… için yokluk silindi; 2 ikame kalktı.") with "Geri al", as a shorter "Son gün" does; it removed them silently, with Ctrl+Z the only way back.
 - A copied plan's name starts with a capital in English, French and Spanish ("Copy of …", "Copie de …", "Copia de …"); German already did.
 - Moving a lesson to another class counts the hours that go back to the tray, in every program (it counted blocks, so a 2-hour block said "1 lesson"), and like handing it to another teacher it keeps the week before and offers "Geri al" when hours or pins go.
 - Review round 3: typing a date into "Son gün" or "Tarih" digit by digit no longer writes the half-typed dates Chromium (and so WebView2) reports on every digit; typing "25" into the day first ended the absence on the 2nd and silently removed the covers after it. A typed date is written on Enter or when the box is left, a date picked from the calendar at once, and a date that removes covers says how many, with Geri al. Handing a lesson to another teacher now also counts the hours another program sends back to the tray: the notice says them, the lesson window's question warns, and the week before is kept. "Kaydır ve koy" pressed with the mouse puts the keyboard on the lesson's new cell. The suggestion check no longer refuses a week where a laid hour next to a kept one makes the 2-hour block.

@@ -1795,6 +1795,7 @@ const DE: Sozluk = {
   "Renkler neye göre": "Farben nach",
   "{ad} bugün yok olarak işaretlendi.": "{ad} wurde für heute als abwesend markiert.",
   "{ad} için son gün {gun}; {n} ikame kalktı.": "{ad} fehlt bis {gun}; {n} {n:Vertretung|Vertretungen} entfernt.",
+  "{ad} için yokluk silindi; {n} ikame kalktı.": "{ad} fehlt nicht mehr; {n} {n:Vertretung|Vertretungen} entfernt.",
   "{ad} artık {gun} günü yok; {n} ikame kalktı.": "{ad} fehlt jetzt am {gun}; {n} {n:Vertretung|Vertretungen} entfernt.",
   "{ad} İndirilenler klasörüne kaydedildi.": "{ad} wurde im Ordner Downloads gespeichert.",
   "Dikkat: ders {eski} idi, {kim} {yeni} öğretmeni; ders {yeni} olarak görünecek.": "Achtung: Die Stunde war {eski}, {kim} unterrichtet {yeni}; die Stunde erscheint als {yeni}.",
