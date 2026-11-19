@@ -207,7 +207,10 @@ export function Inspector({
           })) +
       (elsewhere === 0
         ? ''
-        : ' ' + t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n: elsewhere }));
+        : ' ' +
+          (returned > 0
+            ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n: elsewhere })
+            : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n: elsewhere })));
     // The blocks that went back to the pool are the cost, and the way back:
     // Geri al names exactly this state, so after any other edit it is gone
     // rather than reversing the wrong thing (SD1). Any program's.

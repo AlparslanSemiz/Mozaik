@@ -136,12 +136,18 @@ function LessonSheet({
       !(await confirm({
         title: t('Ders {ad} sınıfına taşınsın mı?', { ad: to.name }),
         body:
-          (preview.returned === 0 && preview.unpinned === 0
-            ? t('Yerleşmiş saatler olduğu gibi taşınır.')
-            : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
-                n: preview.returned,
-                s: preview.unpinned,
-              })) + others(preview.elsewhere, false),
+          preview.returned + preview.unpinned === 0
+            ? preview.elsewhere === 0
+              ? t('Yerleşmiş saatler olduğu gibi taşınır.')
+              : others(preview.elsewhere, false, false).trim()
+            : (preview.unpinned === 0
+                ? t('{n} saat havuza döner.', { n: preview.returned })
+                : preview.returned === 0
+                  ? t('{s} sabitleme kalkar.', { s: preview.unpinned })
+                  : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
+                      n: preview.returned,
+                      s: preview.unpinned,
+                    })) + others(preview.elsewhere, false, true),
         confirmLabel: t('Taşı'),
         danger: preview.returned + preview.elsewhere + preview.unpinned > 0,
       }))
@@ -154,7 +160,7 @@ function LessonSheet({
         : t('Ders {ad} sınıfına taşındı. {n} saat havuza döndü.', {
             ad: to.name,
             n: preview.returned,
-          })) + others(preview.elsewhere, true);
+          })) + others(preview.elsewhere, true, preview.returned > 0);
     settle(
       said,
       preview.state,
@@ -174,10 +180,12 @@ function LessonSheet({
       !(await confirm({
         title: t('Ders {kim} öğretmenine geçsin mi?', { kim: to.short }),
         body:
-          (preview.returned === 0
-            ? t('Yerleşmiş saatler olduğu gibi kalır.')
-            : t('{n} saat havuza döner.', { n: preview.returned })) +
-          others(preview.elsewhere, false),
+          preview.returned === 0
+            ? preview.elsewhere === 0
+              ? t('Yerleşmiş saatler olduğu gibi kalır.')
+              : others(preview.elsewhere, false, false).trim()
+            : t('{n} saat havuza döner.', { n: preview.returned }) +
+              others(preview.elsewhere, false, true),
         confirmLabel: t('Aktar'),
         danger: preview.returned + preview.elsewhere > 0,
       }))
@@ -190,7 +198,7 @@ function LessonSheet({
         : t('Ders {kim} öğretmenine geçti. {n} saat havuza döndü.', {
             kim: to.short,
             n: preview.returned,
-          })) + others(preview.elsewhere, true);
+          })) + others(preview.elsewhere, true, preview.returned > 0);
     settle(
       said,
       preview.state,
@@ -199,15 +207,26 @@ function LessonSheet({
     );
   }
 
-  /** The plan's other programs, said apart from the open one's tray (review 4). */
-  function others(n: number, done: boolean): string {
+  /**
+   * The plan's other programs, said apart from the open one's tray (review 4).
+   * "da" (also) only when the open program loses hours too: alone, it would
+   * say the open program did.
+   */
+  function others(n: number, done: boolean, also: boolean): string {
     if (n === 0) return '';
-    return (
-      ' ' +
-      (done
+    const said = done
+      ? also
         ? t('Bu plandaki öteki programlarda da {n} saat havuza döndü.', { n })
-        : t('Bu plandaki öteki programlarda da {n} saat kalkacak.', { n }))
-    );
+        : t('Bu plandaki öteki programlarda {n} saat havuza döndü.', { n })
+      : also
+        ? t('Bu plandaki öteki programlarda da {n} saat havuza dönecek.', { n })
+        : t(
+            'Bu programda bir şey değişmez; bu plandaki öteki programlarda {n} saat havuza dönecek.',
+            {
+              n,
+            },
+          );
+    return ' ' + said;
   }
 
   /**
