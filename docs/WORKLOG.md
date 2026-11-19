@@ -65,7 +65,7 @@ olabilir (doğrulanmadı), WhatsApp yolu gerçek Windows'ta denenmedi. Tuzaklard
 çözümü listede ayrı satır" yok, yazılmadı. (2) `.menu` z-index 42 → 51 (`.toasts` 50): 1280×720'de sağ alttaki boş saatin menüsü
 bildirimin altında kalıyordu. (3) Sayfa başına dört programda kâğıdın soru çözüm hücresi ızgaranın kısaltmasını basıyor (`SheetCell.study`
 artık kısaltma, `.p-short`); sütun ~26 px, hiçbir dilin sözcüğü sığmıyordu. (4) Tek terim + kısaltma: tr kâğıtta "Soru çözümü"/SÇ,
-de Übungsstunde/Übung/Üb, en Q&A hour/Q&A/QA, es Hora de práctica/Práctica/PR, fr değişmedi (Heure d’exercices/Exercices/EX); 1 ve 2
+de Übungsstunde/Übung/Üb, en Help hour/Help/HH, es Hora de dudas/Dudas/DU (inceleme turu 2'nin dil önerisiyle; ilk seçim Q&A ve Práctica idi), fr değişmedi (Heure d’exercices/Exercices/EX); 1 ve 2
 programlık kâğıtta beş dilde sözcük sütuna sığıyor (ölçüldü). (5) Klavyeyle `Kaydır ve koy`: taşımanın başladığı havuz kartı yerleşince
 odak sayfanın başına düşüyordu; `ToastAction.land` odağı yerleşen dersin hücresine götürüyor (`e2e/kaydir.spec.ts`, önce kırmızı).
 (6) Başarıda ret şeridi `onRefuse`'un yeni `settle`'ıyla hemen kalkıyor; bildirim kayan dersi de söylüyor ("… yerleşti ve sabitlendi;
