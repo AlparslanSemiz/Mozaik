@@ -423,6 +423,50 @@ describe('CP-SAT modeli (cpModel.ts)', () => {
     }
   });
 
+  it('tutulan tek saatin yanına konan tek saatle 2+1 olan hafta denetimden geçiyor (tohum 377)', () => {
+    // Review 3, finding 4: the solver ("Kalanı diz", seed 377) laid l2 (2+1)
+    // as its kept single at day 0 hour 1 with hour 2 beside it, and day 1
+    // hour 2 alone: the plan's 2 and 1. The check refused it as "eksik
+    // kaldı". The CP model and model.ts cannot lay it (no block starts on a
+    // kept cell), so they never offer it; it is judged when the solver's own
+    // week is checked.
+    const c = world(377);
+    expect(c.opts.keepPlaced).toBe(true);
+    expect(activePlacements(c.d)).toEqual({ 'c0|0|1': 'l2', 'c1|1|3': 'l3' });
+    const week = {
+      'c0|0|1': 'l2',
+      'c1|1|3': 'l3',
+      'c0|0|2': 'l2',
+      'c1|0|0': 'l1',
+      'c0|1|2': 'l2',
+      'c0|0|3': 'l0',
+    };
+    const frame = frameOf(c.d, c.opts);
+    for (const which of FAMILIES) {
+      expect(legal(c, which, week), which).toBe(true);
+      // Not a week of the model's: no values for it, so nothing it offers.
+      const cw = buildCpWeek(c.d, frame, which, c.opts, {});
+      expect(cpValuesOf(c.d, frame, cw, week), which).toBeNull();
+    }
+    // B5.13's weeks of the same lesson still fail: an hour short, the 2 apart.
+    const { 'c0|1|2': _gone, ...short } = week;
+    const { 'c0|0|2': _moved, ...rest } = week;
+    const sug = (placements: Record<string, Id>): Suggestion => ({
+      family: 'teacherHours',
+      changes: [],
+      placements,
+      size: 0,
+      proven: false,
+      relaid: false,
+      accepted: [],
+    });
+    expect(verifySuggestion(c.d, sug(short), c.opts)).toContain('eksik kaldı: l2');
+    // The 2 as two singles a free hour apart, neither beside the kept one.
+    expect(verifySuggestion(c.d, sug({ ...rest, 'c0|1|0': 'l2' }), c.opts)).toContain(
+      'eksik kaldı: l2',
+    );
+  });
+
   it('yazılan baytlar, reddedilen haftada da kaydın kendisiyle aynı cevabı veriyor', () => {
     let seen = 0;
     for (let seed = 1; seed <= 40; seed++) {

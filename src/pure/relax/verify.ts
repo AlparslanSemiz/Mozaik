@@ -7,6 +7,7 @@ import {
   type Id,
   type Relaxation,
   type State,
+  blockPlan,
   closedKey,
   lessonSubject,
   parseKey,
@@ -203,6 +204,11 @@ export function verifySuggestion(
   // does not (an old backup), and the run did not make them. Until 2026-11-19
   // a lesson with a kept cell was not cut at all, and two singles of a 2+1
   // lesson, one hour short, passed (TODO B5.13).
+  // A kept single with a laid single beside it is the plan's 2-hour block all
+  // the same (the solver's "Kalanı diz" lays that; review 3, finding 4, seed
+  // 377): so the week also passes when its runs, kept cells included, cut into
+  // the whole plan. model.ts and cpModel.ts never lay that shape (a block
+  // starts on no kept cell), so it never comes from them to be judged.
   const fixed = fixedCells(base, opts.keepPlaced);
   const fixedState = replaceActiveGrid(applied, { placements: fixed });
   const grid = activePlacements(applied);
@@ -213,19 +219,27 @@ export function verifySuggestion(
       problems.push(`eksik kaldı: ${lesson.id}`);
       continue;
     }
-    const runs: number[] = [];
-    for (let g = 0; g < days; g++) {
-      let run = 0;
-      for (let h = 0; h <= hourCount; h++) {
-        const key = placementKey(lesson.classId, g, h);
-        if (h < hourCount && grid[key] === lesson.id && fixed[key] === undefined) run++;
-        else if (run > 0) {
-          runs.push(run);
-          run = 0;
+    /** The lesson's runs of hours, without the kept cells or with them. */
+    const runsOf = (keptToo: boolean) => {
+      const runs: number[] = [];
+      for (let g = 0; g < days; g++) {
+        let run = 0;
+        for (let h = 0; h <= hourCount; h++) {
+          const key = placementKey(lesson.classId, g, h);
+          if (h < hourCount && grid[key] === lesson.id && (keptToo || fixed[key] === undefined))
+            run++;
+          else if (run > 0) {
+            runs.push(run);
+            run = 0;
+          }
         }
       }
-    }
-    if (!cutsInto(runs, pendingBlocks(fixedState, lesson)))
+      return runs;
+    };
+    if (
+      !cutsInto(runsOf(false), pendingBlocks(fixedState, lesson)) &&
+      !cutsInto(runsOf(true), blockPlan(lesson))
+    )
       problems.push(`eksik kaldı: ${lesson.id}`);
   }
 

@@ -461,6 +461,9 @@ describe('öneri — veri ve denetçi', () => {
     expect(check({ ...kept, 's510|1|0': 'l', 's510|1|1': 'l' })).toEqual([]);
     // Next to the kept hour: the run the search laid is still the 2.
     expect(check({ ...kept, 's510|0|1': 'l', 's510|0|2': 'l' })).toEqual([]);
+    // One laid hour beside the kept one makes the 2 with it, the other is the
+    // 1 (review 3, finding 4: the solver lays that, seed 377).
+    expect(check({ ...kept, 's510|0|1': 'l', 's510|1|2': 'l' })).toEqual([]);
   });
 
   it('saatler öğretmen ve gün başına birleşiyor', () => {
