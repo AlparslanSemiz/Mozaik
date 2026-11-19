@@ -718,30 +718,34 @@ describe('teneffüste blok kesme: ekran ile kâğıt', () => {
   });
 
   /**
-   * The one place they part (TODO §8k, RK15). The screen walks the teacher's
+   * The place they used to part (TODO RK15). The screen walks the teacher's
    * ROW: MÇ's 510 block covers Salı 1–2 and the 511 hour under it is not drawn.
-   * The sheet asks each hour's own class: the 511 hour is a block head there,
-   * so it is drawn as well, and a four-hour day prints five columns. Written
-   * down, not fixed: the refactor changes neither drawing.
+   * The sheet asked each hour's own class, drew the 511 hour as well, and a
+   * four-hour day printed five columns. It now walks the row too.
    */
-  it('aynı saatte iki sınıfa yazılmış öğretmende kâğıt bir hücre fazla çiziyor (RK15)', () => {
+  it('aynı saatte iki sınıfa yazılmış öğretmende kâğıt ızgaranın hücrelerini çiziyor (RK15)', () => {
     const { screen, paper } = compare(doubleBooked());
-    expect({ screen: screen[screen.length - 1], paper: paper[paper.length - 1] })
-      .toMatchInlineSnapshot(`
-      {
-        "paper": [
-          "0.0×2",
-          "0.2×1",
-          "0.3×1",
-          "0.4×1",
-        ],
-        "screen": [
-          "0.0×2",
-          "0.2×1",
-          "0.3×1",
-        ],
-      }
-    `);
+    expect(paper).toEqual(screen);
+    expect(paper[paper.length - 1]).toEqual(['0.0×2', '0.2×1', '0.3×1']);
+  });
+
+  /**
+   * The same, with the 511 lesson a two-hour block under the second hour of
+   * 510's: the screen's walk carries on into it and draws one three-hour cell.
+   * Skipping only what the 510 block covers would have left Salı 3 undrawn.
+   */
+  it('alttaki ders de blok olunca kâğıt sütun kaybetmiyor (RK15)', () => {
+    const base = doubleBooked();
+    const state: State = {
+      ...base,
+      lessons: base.lessons.map((x) => (x.id === 'L4' ? { ...x, weeklyHours: 2, blocks: [2] } : x)),
+    };
+    const placed = replaceActiveGrid(state, {
+      placements: { ...activePlacements(state), [placementKey('s511', 0, 2)]: 'L4' },
+    });
+    const { screen, paper } = compare(placed);
+    expect(paper).toEqual(screen);
+    expect(paper[paper.length - 1]).toEqual(['0.0×3', '0.3×1']);
   });
 });
 

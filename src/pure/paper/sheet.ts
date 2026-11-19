@@ -17,7 +17,7 @@ import {
 } from '../entities';
 import { closedKey, placementKey, type Index } from '../constraints';
 import { activePlacements, activeStudy } from '../grid';
-import { cellSpan } from './cut';
+import { cellSpan, teacherDayCut } from './cut';
 import { dayStamp } from '../../leaf/app';
 import type { Vars } from '../../leaf/i18n';
 import type { ClassGroup, State, Teacher } from '../../leaf/model';
@@ -237,14 +237,30 @@ export function teacherSheet(
     ),
     days: state.settings.days.map((day, g) => {
       const cells: SheetCell[] = [];
-      state.settings.hours.forEach((_, s) => {
+      const lessonAt = (s: number) => {
         const lessonId = ix.teacherBusy.get(closedKey(teacher.id, g, s));
-        const lesson = lessonId === undefined ? undefined : ix.lessonById.get(lessonId);
+        return lessonId === undefined ? undefined : ix.lessonById.get(lessonId);
+      };
+      // The boundary belongs to the CLASS's grid, exactly as it does in the
+      // screen grid's teacher view: the block was placed into a class's week,
+      // and this sheet is only another way of reading it. Walked along the
+      // teacher's row the way the screen walks it (RK15).
+      const cut = teacherDayCut(
+        spans,
+        state,
+        (s) => {
+          const lesson = lessonAt(s);
+          return lesson === undefined || !ix.classById.has(lesson.classId)
+            ? undefined
+            : { classId: lesson.classId, lessonId: lesson.id };
+        },
+        g,
+        day.longBreakAfter,
+      );
+      state.settings.hours.forEach((_, s) => {
+        const lesson = lessonAt(s);
         const group = lesson === undefined ? undefined : ix.classById.get(lesson.classId);
-        // The boundary belongs to the CLASS's grid, exactly as it does in the
-        // screen grid's teacher view: the block was placed into a class's week,
-        // and this sheet is only another way of reading it.
-        const span = cellSpan(spans, state, group?.id ?? '', g, s, day.longBreakAfter);
+        const span = cut[s] ?? 1;
         if (span === 0) return;
         if (group === undefined && study[closedKey(teacher.id, g, s)] !== undefined) {
           cells.push({
