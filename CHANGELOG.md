@@ -19,12 +19,14 @@ release is incomplete, the entry says so.
 
 ### Fixed
 
+- Audit round 4, finished: a "Son gün" before the absence's first day (as while typing its year digit by digit) is no longer written, which cut the absence to one day and dropped the later days' covers; handing a lesson to another teacher counts the hours that went back to the tray, in the open program only, as the question did; Esc closes the notice the keyboard is in; a notice's button pressed with the mouse leaves the keyboard in the page; "Kendi okulumla başla" with the Başlarken list closed leaves the focus on its one-line way back; the two plan buttons in Planlar ve yedek name the new plan in the chosen language.
 - "Bugün kim yok?" no longer suggests a teacher who is in a question-solving hour as the substitute, nor moves a lesson onto its teacher's question-solving hour.
 - At 1280×720 the menu of an empty hour near the bottom right opened under a notice, and the click went to the notice.
 - German low quotation marks (‚ „) are in the built-in font.
 
 ### Changed
 
+- Audit round 4, finished: the logo, the strip, the reason bar and the tray's head stand on one left line (4 px off before); the plan picker shows the plan's whole name where there is room and the school's name gives way first; the add panels have even space above and below, long notices are wider, Yazdır's two select buttons sit together; in the dark theme an empty box's hint is italic; the pool card's menu says "Neden bekliyor?", the sample plan is "Örnek okul", the Rules hint for the same-lesson limit and the badge of the minimum rule say what they mean, an absent class's day says its lessons are not held; German and Spanish "Az" motion read "Reduziert" and "Reducido"; no straight quotes or apostrophes are left on screen in any language.
 - Licence: from this commit on Mozaik is under the PolyForm Noncommercial License 1.0.0 (free for personal use, teachers, public and non-profit schools; commercial use needs a licence). Releases up to v2.2.0 remain under the MIT License.
 
 ### Added

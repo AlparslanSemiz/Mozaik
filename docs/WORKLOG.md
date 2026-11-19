@@ -19,16 +19,15 @@ Eski girdilerde geçen "ilke N" numaralarının karşılığı
 
 ## Şu an
 
-Son güncelleme: 2026-11-19. **B5.13 (`cozucu/b5-13`, `soru-cozum/ikame` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `soru-cozum/inceleme` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
+Son güncelleme: 2026-11-19. **B5.13 (`cozucu/b5-13`, `soru-cozum/boyut2` üstünde):** öneri denetçisi tutulan hücresi olan derste eksik ya da bölünmüş bloğu geçiriyordu; CP modeli haklıydı, iyileştirme geçişi kural çiğnemiyor (aşağıda). **Boyut 2 (`soru-cozum/boyut2`, `soru-cozum/ikame` üstünde):** çağrı yerindeki Türkçe cümleler derlemede anahtar dizisinden okunuyor; ham 1 165 051 B (pay 44,9 kB), brotli 308 666 B (pay 3,3 kB); tarayıcı tabanı (es2022, cssTarget) Alp'in kararı (aşağıda). **Gelmeyenin soru çözüm saati (`soru-cozum/ikame`, `denetim/tur4-bitir` üstünde):** "Bugün kim yok?" tablosunda ve İkame listesi kâğıdında ayrı satır, `İkame gerekmez`, sayılmaz (aşağıda). **4. denetim turunun bitirilmesi (`denetim/tur4-bitir`, `soru-cozum/inceleme` üstünde):** yarım iki daldan alınanlar on dört commit'te; ham pay 239 B, brotli pay 356 B (aşağıda). **İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`, `elle/degisiklik` üstünde):** dokuz bulgu dokuz commit'te (aşağıda). **A4 ve klavye menü yolu (`elle/degisiklik`, `elle/oneri` üstünde):** şeritte `N sabit ders`, boş saatin soru çözüm menüsü klavyeyle, A3'ün `keyPlace` açığı kapandı (aşağıda). **A3 (`elle/oneri`, `soru-cozum/boyut` üstünde):** reddedilen taşımada `Kaydır ve koy` önerisi (aşağıda). **Soru çözüm saatleri, çekirdek (`soru-cozum/cekirdek`, PR bekliyor):** şema v20, B1/B4/B5/B7/B9, ham boyut eşiği 1 210 000 (aşağıda). Üstünde `soru-cozum/ciktilar`: B8 + B10 (öğretmen kâğıdı, PDF, e-posta); onun üstünde `soru-cozum/toplu`: B6'nın `Her gün bu saat` maddesi; üstünde `soru-cozum/boyut`: ölçüm artık hash'ten bağımsız, brotli −2,0 kB (aşağıda). Önceki: 2026-11-18. **Site denetimi (PR #94):** dar ekran taşması, site meta etiketleri, Hakkında'da künye/gizlilik bağlantıları; ham boyut payı 18 B.
 Önceki: 2026-11-17 sabah. Bu blok yeni bir oturumun başlangıç noktası; ayrıntı aşağıdaki
 tarihli girdilerde, kararlar DECISIONS'ta.
 
 **2026-11-17 gece denetim döngüsü.** 4 denetim turu (simetri, metin, Program/ızgara, kişi/liste/
 yazdır, erişilebilirlik); 1-3. turların düzeltmeleri ve 4. turun plan kitaplığı düzeltmesi
-(`usePlans` ref'ten okuyor, aynı tick'te iki yazma birbirini silmiyor) `main`'de. Yarım kalan:
-`denetim/tur4-css` ve `denetim/tur4-tsx` dallarında haftalık kullanım sınırında kesilmiş,
-doğrulanmamış "YARIM" commit'ler (dar ekranda "? Yardım" düğmesinin kesilmesi, sol hizada 4 px
-kayma dahil); bitirmeden önce gözden geçir. Ham boyut 1,2 MB sınırına ~1 kB uzakta.
+(`usePlans` ref'ten okuyor, aynı tick'te iki yazma birbirini silmiyor) `main`'de. Yarım kalan
+`denetim/tur4-css` ve `denetim/tur4-tsx` 2026-11-19'da `denetim/tur4-bitir`'de bitirildi
+(aşağıda; alınanlar ve bırakılanlar DECISIONS'ta); iki eski dal artık yalnız arşiv. Ham boyut 1,2 MB sınırına ~1 kB uzakta.
 Alp'e açık sorular: sabit (elle konmuş) ders sürüklenebilsin mi (öneri: evet); şeritlerin ilk
 etiketi ortalı mı sağa yaslı mı.
 
@@ -78,6 +77,23 @@ aile, CP ve `legal()` aynı cevap); ikisi de eski `verify.ts` ile kırmızı. Ha
 **Tarama** (testin yapısı, kopya dosyada): 400 tohum × 9 çözücü tohumu `improve` açık, 8'i kapalı, ~34 200 hafta-aile
 her koşuda, ayrışma 0 (düzeltmeden önce her koşuda 10–30). Boyut (`npm run boyut`): brotli payı 665 → 568 B (+97 B), ham pay 1,36 kB; eşik yükseltilmedi.
 
+## 2026-11-19 · Boyut 2: çağrı yerindeki Türkçe cümleler bir kez (`soru-cozum/boyut2`)
+
+`soru-cozum/ikame` (9006732) üstünden. Başlarken `npm run boyut` ham 1 210 447 B (eşik 1 210 000, 447 B aşıyor), brotli
+311 782 B (eşik 312 000, pay 218 B). **Ölçülen kalemler:** sözlük anahtarı olan 1 221 Türkçe cümle dosyada iki kez duruyordu,
+anahtar dizgesinde ve kodda kullanıldığı yerde (52,7 kB); font tek kopya base64 woff2 (32,5 kB ham, tek dosyada başka gömme yolu
+yok); CSS'te yinelenen bildirim blokları ~6,2 kB ve custom property adları 13,5 kB (görsel risk, yapılmadı); react-dom 175 kB,
+radix ve floating-ui ~60 kB (bağımlılık kararı); `console.error` 8, React hata adresleri 2 (değmez); knip temiz. **Uygulanan**
+(1769870): `scripts/sozluk-paket.mjs`'e ikinci bir derleme eklentisi (`post`), kodun anahtar olan her dizgesi paylaşılan anahtar
+dizisinin `K[i]`'si olur; değer aynı dizge, nesne ve sınıf üyesi adları ve modül adları yerinde kalır, `paket.test.ts` dönüşümü
+ölçer. **İnceleme** (taze alt ajan): `export * as "…"` adı ve import özniteliğinin değeri anahtar olsaydı sözdizimi hatası verirdi (bugün ikisi de yok; düzeldi, testli), üç bayat yorum düzeldi; reddedilen: dönüştürülen modüllerin kaynak haritası `null` (yalnız elle yapılan sourcemap sayımını etkiler, dağıtılan dosyada harita yok). Ham 1 210 447 → 1 165 051 B (−45 396), brotli 311 782 → 308 666 B (−3 116); eşikler değişmedi, paylar ham 44 949 B,
+brotli 3 334 B. Örnek okul yüklü ekran tr/en/de 1920×1080 önce/sonra aynı (tr ve en bayt bayt; de'de yalnız bildirimin zamanlaması).
+**Alp'e karar:** `target: es2022` (−393 B brotli) ve `cssTarget` chrome111/safari16.2 (−220 B) yapılmadı; belgelerde (BUILD,
+PRINCIPLES, INSTALL, DECISIONS) yazılı bir tarayıcı tabanı yok, yani taban kararı açık.
+**Koşulanlar** (Mac): tsc (iki yapılandırma) 0, lint 0, prettier --check (dokunulan dosyalar) 0, vitest 2026 geçti 5 atlandı,
+hizli 1907 geçti, boyut yeşil, build:site 0 ve site süiti 31 geçti, Playwright `temel` + `soru-cozum` + `yazdir` + `ikame` + `dil`
++ `metin` + `otomatik` 120 geçti (`lockf`, iki işçi).
+
 ## 2026-11-19 · Gelmeyenin soru çözüm saati İkame listesinde (`soru-cozum/ikame`)
 
 `soru-cozum/inceleme` (6998970) üstünden; planın "İkame ile ilişkisi" maddesi. `studyRows` (`pure/dated/dated.ts`) o gün yok olan
@@ -93,6 +109,25 @@ bulgu yok; soru çözüm satırının React anahtarı sıraya bağlıydı ve bo�
 cümlesi eklendi. Reddedilen: ekran okuyucu ikinci hücreyi "Sınıf: Soru çözüm saati" okur (anlaşılır, gizli yazı bayt ister).
 **Koşulanlar** (Mac): tsc (iki yapılandırma), lint, prettier --check (dokunulan dosyalar), vitest 2019 geçti 5 atlandı, hizli 1900
 geçti, boyut yeşil, Playwright `ikame` + `soru-cozum` 8 geçti (`lockf`, iki işçi). Tıklama testi 1920×1080, `scratch/tik/`.
+
+## 2026-11-19 · 4. denetim turunun bitirilmesi (`denetim/tur4-bitir`)
+
+`soru-cozum/inceleme` (cdf951e) üstünden. 2026-11-17 gecesi kesilen `denetim/tur4-css` (63af984) ve `denetim/tur4-tsx` (3b10c18) okunup
+konu konu taşındı. Alınan: sol hizada 4 px (logo, şerit, sebep çubuğu, havuz başı 1920'de hepsi 29,5 px); plan seçici kendi adı kadar
+(en çok 16rem), önce okul adı daralır (yarım hâli 1280'de Kaydet'i ikinci satıra itiyordu, seçici en az 6rem'e kadar daralır; çubuk
+yüksekliği 1280/768/375'te eskisiyle aynı); ekleme paneli, Başlarken satırı, bildirim genişliği, Hepsi yerleşti, `.pick-acts`; koyu temada
+yer tutucu eğik (renk soluklaştırılmadı); aktarmada havuza dönen saat ve yalnız açık programda; Esc odaktaki bildirimi kapatır, fareyle
+basılan bildirim düğmesinden sonra odak `#icerik`; tarih sayfasında ilk günden önceki `Son gün` yazılmıyor (yıl rakam rakam yazılırken
+yokluk tek güne iniyor ve sonraki günlerin ikameleri siliniyordu, Geri al ile dönüyordu), eklenen satırın `Son gün`ü odak alır, yok olan
+sınıfın cümlesi; Kurallar'ın ipucu ve en az rozeti; Başlarken kapalıyken odak geri açma satırına; Planlar'da yeni planın adı seçili dilde;
+`Neden bekliyor?`, `Örnek okul`, Reduziert/Reducido, `{ders}`; hiçbir dilde düz tırnak kalmadı (i18n.test sıkılaştı). Gerileme testleri:
+entities, Toasts (2), DayDialog (3), bos-ekran (1); her biri eski kodla kırmızı görüldü. Bırakılan: ret cümlesinde "öbür kart eski yere
+geçemiyor" (yanıltıcı), derslik çakışmasında ad ve öğretmen ile `Son gün` bildirimi (boyut: üçü ile ham eşik 1 222 B aşılıyordu),
+paletin `Kalanı diz` odağı (süreli modül bayrağı ilgisiz koşuda odak çalabilir), `? Yardım` (site denetiminde çözülmüştü). Kapsam dışı,
+not: sınıf değiştirmede (`moveLesson`) havuza dönen hâlâ blok sayılıyor; İngilizcede `{ad} kopyası` "copy of …" küçük harfle başlıyor;
+Kurallar'da "Altında kalan yok" rozeti 1920'de iki satıra kırılıyor. Koşulanlar: tsc + tools, lint, prettier (CI kalıbı), vitest 2024,
+hizli 1905, Playwright 14 spec 347 (planlar'daki bir seçici "örnek okul satırı" etiketine de uyuyordu, düzeltildi), boyut ham 1 209 761 B,
+brotli 311 644 B. İnceleme: taze alt ajan; LAYOUT'un Esc cümlesi, CHANGELOG'un Son gün cümlesi ve Safari yolunun yorumu düzeltildi.
 
 ## 2026-11-19 · İnceleme turu 1 düzeltmeleri (`soru-cozum/inceleme`)
 

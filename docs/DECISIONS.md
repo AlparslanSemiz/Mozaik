@@ -36,6 +36,12 @@ varsayım değil" cümlesi hedef makineyi kastediyor.
 
 ---
 
+### 2026-11-19 · Dördüncü denetim turunun bitirilmesi (`denetim/tur4-bitir`)
+
+2026-11-17 gecesi kesilen iki yarım commit'ten (`denetim/tur4-css` 63af984, `denetim/tur4-tsx` 3b10c18) alınanlar ve bırakılanlar. Alınmayan: reddedilen bırakmada sebebin "öbür kart eski yere geçemiyor" olması (sınıfın kendi dersi de oradaysa bu bir takas değil, hücre zaten reddedilir; cümle var olmayan bir çıkış ima ediyordu, öğretmenin o saatte başka sınıfta olduğu doğru sebep), derslik çakışmasında dersin ve öğretmenin adı ve `Son gün, tarihten önce olamaz` bildirimi (ham boyut payı: üçü birlikte ~1,5 kB, eşik yükseltilmedi), paletten `Kalanı diz`in odağı `Hepsi yerleşti`ye götürmesi (modül düzeyinde süreli bir bayrak; koşu `Hepsi yerleşti`yle bitmezse iki dakika içindeki ilgisiz bir koşu odağı çalabilirdi), koyu temada yer tutucunun soluklaştırılması (yalnız eğiklik alındı: 2026-11-15'te az gören okur için `--muted`'a yükseltilmişti) ve `? Yardım`ın dar çubuktaki hâli (site denetiminde `font-size: 0` ile çözülmüştü; yarım dalın `display: none`'ı adı erişilebilirlik ağacından da silerdi). Plan seçici yarım daldaki gibi hiç daralmayan değil: 1280'de Kaydet'i ikinci satıra itiyordu; önce okul adı, sonra seçici (en az 6rem) daralır.
+
+---
+
 ### 2026-11-17 · Üçüncü denetim turu: davranış ve erişilebilirlik (`denetim/tur3-dav`)
 
 Kararlar: Esc ızgaradayken ya da bildirimdeyken en yeni bildirimi kapatır; pencere, menü, tutulan sürükleme ve öneri önizlemesi Esc'i önce alır. Bildirim kapanınca (düğme, süre, Esc) odak geldiği yere döner. `Geri al`ı bir geçmiş adımı olmayan bildirim (plan değişimi) gizli "Ctrl+Z" cümlesi taşımaz. Örnek okul yüklenince adı `Plan N` olan plan `Örnek Kurs (örnek)` olur, kullanıcının verdiği ad kalır; `Geri al` adı geri verir. Sabit kartı fareyle çekmek yalnız uyarır, sürükleme kuralı değişmedi (sabit dersin sürüklenebilmesi Alp'e sorulacak). Sebep cümleleri öğretmeni tam adıyla, dersi branş adıyla söyler; takasta iki taraf gün ve saatle ayrılır. Kendi okulumla başla'da örnek planın adı o yolda değiştirilmedi: aynı turda iki plan yazması bayat kütüphaneyle plan düşürür.

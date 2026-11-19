@@ -42,7 +42,8 @@ export default defineConfig({
   // build is ONE file and the claim has to stay checkable with ls.
   publicDir: false,
   plugins: [
-    // Build only: the four dictionaries' Turkish keys written once (scripts/sozluk-paket.mjs).
+    // Build only: the four dictionaries' Turkish keys written once, and the call sites
+    // read them from there (scripts/sozluk-paket.mjs).
     sozlukPaketi(),
     // Build only: index.html's comments and the source-template guard (scripts/kaynak-ayikla.mjs).
     kaynakAyiklaEklentisi(),

@@ -10,4 +10,5 @@ export function packSozlukler(sozlukler: Record<string, Record<string, string>>)
   keys: string;
   values: Record<string, string>;
 };
-export function sozlukPaketi(): Plugin;
+export function kimlikle(code: string, index: Map<string, number>): string | null;
+export function sozlukPaketi(): Plugin[];

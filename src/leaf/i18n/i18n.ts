@@ -143,7 +143,8 @@ const PAKETLER: Partial<Record<Dil, readonly [string, string]>> = {};
  * What the BUILT file registers instead of `registerSozluk` (the build's
  * `sozlukPaketi` plugin writes the call; the source never does): the Turkish
  * sentences once, shared by all four, and this language's translations in the
- * same order. Nothing is split until the language is first used.
+ * same order. Its translations are not split until the language is first used
+ * (the key string itself is split at startup: the built call sites read it).
  *
  * @public
  */
