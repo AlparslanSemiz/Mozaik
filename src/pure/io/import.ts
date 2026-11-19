@@ -117,7 +117,9 @@ export function teacherColumns(
   grid: string[][],
   known: string[],
 ): { cols: TeacherColumn[]; header: boolean } {
-  const width = Math.max(0, ...grid.map((r) => r.length));
+  // Not `Math.max(...widths)`: past ~125 000 rows that is more arguments than
+  // V8 takes, a RangeError out of the paste dialog (TODO §8f's fuzz).
+  const width = grid.reduce((w, r) => Math.max(w, r.length), 0);
   const first = grid[0] ?? [];
   const named = first.map(headColumn);
   const filled = first.filter((c) => c !== '').length;

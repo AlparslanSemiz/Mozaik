@@ -392,6 +392,20 @@ describe('fuzz · bozuk yapıştırma (import.ts, TODO §8f)', () => {
       { numRuns: RUNS, seed: 20261119 },
     );
   });
+
+  // A whole spreadsheet column, far past any school: the readers finish and
+  // take every row. `teacherColumns` spread the row widths into `Math.max`,
+  // and past ~125 000 rows that is more arguments than V8 takes: a
+  // RangeError out of the paste dialog (found here, 2026-11-19).
+  it('200 000 satırlık yapıştırma düşmüyor', { timeout: TIMEOUT }, () => {
+    const n = 200_000;
+    const rows = Array.from({ length: n }, (_, i) => `Öğretmen ${i}\tÖ${i}\tMatematik`);
+    const text = rows.join('\n');
+    expect(parseTeachers(text).accepted).toHaveLength(n);
+    expect(parseRooms(text).accepted).toHaveLength(n);
+    const lessons = Array.from({ length: n }, (_, i) => `S${i}\tMÇ\t4\t2`).join('\r\n');
+    expect(parseLessons(lessons).accepted).toHaveLength(n);
+  });
 });
 
 describe('fuzz · "Bütün planları dosyadan aç" (readBundlePlans, TB8)', () => {
