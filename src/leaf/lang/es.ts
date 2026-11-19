@@ -1231,8 +1231,6 @@ const ES: Sozluk = {
   "Aldığı dersler": "Clases que recibe",
   "Başka öğretmene aktar…": "Pasar a otro profesor…",
   "{ne} dersi {kim} öğretmenine geçecek": "La clase de {ne} pasará a {kim}",
-  "Bu ders henüz programa yerleşmemiş, yani kaybolacak bir şey yok.":
-    "Esta clase aún no está en el horario, así que no hay nada que perder.",
   Aktar: "Pasar",
   "{ne} dersi {kim} öğretmenine geçti.": "La clase de {ne} pasó a {kim}.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
@@ -1806,7 +1804,6 @@ const ES: Sozluk = {
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Fijada. Clic derecho para soltarla",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} no tiene clases este día, no hay nada que cambiar.",
   "{kim} {gun} {saat}. saatte {sinif} sınıfında": "{kim} está con el grupo {sinif} el {gun} a la hora {saat}",
-  "Programdaki {n} saat yeni öğretmenin açık saatlerine göre yeniden denenecek; sığmayanlar havuza döner.": "Sus {n} horas colocadas se volverán a probar con las horas abiertas del nuevo profesor; las que no quepan vuelven a la bandeja.",
   "Açık renk": "Claro",
   "Tam": "Completo",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Que nadie venga al centro para nada el día que viene. Solo cuenta en el Estado del horario.",
@@ -1828,7 +1825,6 @@ const ES: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "¿Mover la clase de {ders} del grupo {sinif} al {gun}, hora {saat}?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} colocada y fijada; {sinif} {ders} movida al {gun}, hora {saat}.",
   "Kaydır ve koy": "Mover y colocar",
-  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "La clase de {ne} pasó a {kim}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "{n} saat havuza döner.": "{n} {n:hora vuelve|horas vuelven} a la bandeja.",
   "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "También {n:volvió|volvieron} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",
   "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n:Volvió|Volvieron} {n} {n:hora|horas} a la bandeja en los otros horarios de este plan.",

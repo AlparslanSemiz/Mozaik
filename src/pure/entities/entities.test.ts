@@ -882,6 +882,38 @@ describe('transferLesson', () => {
     expect(Object.values(p2).filter((x) => x === moving)).toEqual([]);
   });
 
+  // RK4: the person page asked from the open program's `placedBlocks` alone,
+  // so a lesson not placed here was "kaybolacak bir şey yok" and the notice
+  // then said hours went back in the other programs. Both places now ask
+  // from this preview.
+  it('açık programda yerleşmemiş ders: soru öteki programın kaybını söylüyor', () => {
+    let d = twoClasses();
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    d = addLesson(d, {
+      classId: d.classes[1]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    const moving = d.lessons[0]!.id;
+    const other = activeProgram(place(place(d, moving, 0, 0, 2), d.lessons[1]!.id, 0, 0, 2));
+    d = { ...d, programs: [...d.programs, { ...other, id: 'p2', name: 'Seçenek 2' }] };
+
+    const loss = transferLesson(d, moving, d.teachers[1]!.id);
+    expect([loss.returned, loss.elsewhere]).toEqual([0, 2]);
+    expect(handQuestion(loss)).toBe(
+      'Bu programda bir şey değişmez; bu plandaki öteki programlarda 2 saat havuza dönecek.',
+    );
+    expect(handNotice('Fizik dersi AV öğretmenine geçti.', loss)).toBe(
+      'Fizik dersi AV öğretmenine geçti. Bu plandaki öteki programlarda 2 saat havuza döndü.',
+    );
+  });
+
   it('çakışmayan blok YERİNDE kalıyor', () => {
     let d = twoClasses();
     d = addLesson(d, {

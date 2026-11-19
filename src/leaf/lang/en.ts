@@ -1219,8 +1219,6 @@ const EN: Sozluk = {
   "Aldığı dersler": "Lessons taken",
   "Başka öğretmene aktar…": "Hand to another teacher…",
   "{ne} dersi {kim} öğretmenine geçecek": "The {ne} lesson will go to {kim}",
-  "Bu ders henüz programa yerleşmemiş, yani kaybolacak bir şey yok.":
-    "This lesson is not on the timetable yet, so nothing can be lost.",
   Aktar: "Hand over",
   "{ne} dersi {kim} öğretmenine geçti.": "The {ne} lesson went to {kim}.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
@@ -1793,7 +1791,6 @@ const EN: Sozluk = {
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Pinned. Right-click to unpin",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} has no lessons this day, so nothing needs to change.",
   "{kim} {gun} {saat}. saatte {sinif} sınıfında": "{kim} is with class {sinif} on {gun} at period {saat}",
-  "Programdaki {n} saat yeni öğretmenin açık saatlerine göre yeniden denenecek; sığmayanlar havuza döner.": "Its {n} placed hours will be retried against the new teacher’s open hours; the ones that do not fit go back to the tray.",
   "Açık renk": "Light",
   "Tam": "Full",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "So that nobody comes in for nothing on a day they are at school. Counted only in Timetable status.",
@@ -1815,7 +1812,6 @@ const EN: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Move the {ders} lesson of class {sinif} to {gun} hour {saat}?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} placed and pinned; {sinif} {ders} moved to {gun} hour {saat}.",
   "Kaydır ve koy": "Move and place",
-  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "The {ne} lesson went to {kim}. {n} {n:hour|hours} went back to the tray.",
   "{n} saat havuza döner.": "{n} {n:hour goes|hours go} back to the tray.",
   "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "{n} {n:hour|hours} also went back to the tray in the other timetables in this plan.",
   "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n} {n:hour|hours} went back to the tray in the other timetables in this plan.",

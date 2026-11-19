@@ -1803,11 +1803,12 @@ bırakılmaz: derin import kuralı yeni klasörü doğduğu anda kapsar, yalnız
       varlığın kendi saatini (`pure/entities/availability.ts` 32). Sınıflar listesinin "Ders saati" sütunu
       yükü gün ile saatin çarpımına bölüyor (`Classes.tsx` 270), Müsaitlik ise açık saati
       gösteriyor. Hangisi doğru tanım, karar kullanıcıda. Okundu, ölçülmedi.
-- [ ] **RK4 Öğretmen değiştirme onayı iki yerde iki ayrı sayı söylüyor.** Varlık paneli
+- [x] **RK4 Öğretmen değiştirme onayı iki yerde iki ayrı sayı söylüyor.** Varlık paneli
       `placedBlocks`'tan sayıyor (`InspectorSheet.tsx`, `hand()`), ders sayfası
       `transferLesson()`'ın `returned` ve `elsewhere`'inden (`LessonEdit.tsx`, `handTeacher()`), cümleleri de
       ayrı. Okundu, ölçülmedi. 2026-11-19 (`cila/gece`): iki yerin bildirimi artık aynı sayıyı söylüyor, soruları
-      hâlâ ayrı.
+      hâlâ ayrı. Kapandı (2026-11-19, `cila/gece-2`): kişi sayfası da `transferLesson`'ın önizlemesinden soruyor,
+      soru ve bildirim cümleleri tek yerde (`handQuestion`, `handNotice`).
 - [ ] **RK5 Müsaitlik boyamasında her yeni hücre tabloyu yeniden çiziyor olabilir.**
       `common/AvailGrid.tsx` (eskiden Müsaitlik sekmesinde) sürükleme sırasında her `pointerenter`'da `setPending`
       çağırıyor, tuzak 1'in kuralına aykırı görünüyor. Önce babanın verisinde ve iki

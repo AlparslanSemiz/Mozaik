@@ -1238,8 +1238,6 @@ const FR: Sozluk = {
   "Aldığı dersler": "Cours suivis",
   "Başka öğretmene aktar…": "Confier à un autre enseignant…",
   "{ne} dersi {kim} öğretmenine geçecek": "Le cours de {ne} passera à {kim}",
-  "Bu ders henüz programa yerleşmemiş, yani kaybolacak bir şey yok.":
-    "Ce cours n’est pas encore placé, il n’y a donc rien à perdre.",
   Aktar: "Confier",
   "{ne} dersi {kim} öğretmenine geçti.": "Le cours de {ne} est passé à {kim}.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
@@ -1813,7 +1811,6 @@ const FR: Sozluk = {
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Épinglé. Clic droit pour le détacher",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} n’a aucun cours ce jour, rien à changer.",
   "{kim} {gun} {saat}. saatte {sinif} sınıfında": "{kim} est avec la classe {sinif} le {gun} à l’heure {saat}",
-  "Programdaki {n} saat yeni öğretmenin açık saatlerine göre yeniden denenecek; sığmayanlar havuza döner.": "Ses {n} heures placées seront réessayées sur les heures ouvertes du nouvel enseignant ; celles qui ne rentrent pas retournent au bac.",
   "Açık renk": "Clair",
   "Tam": "Complet",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Qu’on ne vienne pas à l’école pour rien. Ne compte que dans l’État de l’emploi du temps.",
@@ -1835,7 +1832,6 @@ const FR: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Déplacer le cours de {ders} de la classe {sinif} au {gun}, {saat}e heure ?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} placé et épinglé ; {sinif} {ders} déplacé au {gun}, {saat}e heure.",
   "Kaydır ve koy": "Déplacer et placer",
-  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Le cours de {ne} est passé à {kim}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "{n} saat havuza döner.": "{n} {n:heure retourne|heures retournent} au bac.",
   "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "{n} {n:heure est aussi retournée|heures sont aussi retournées} au bac dans les autres emplois du temps de ce plan.",
   "Bu plandaki öteki programlarda {n} saat havuza döndü.": "{n} {n:heure est retournée|heures sont retournées} au bac dans les autres emplois du temps de ce plan.",

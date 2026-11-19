@@ -1232,8 +1232,6 @@ const DE: Sozluk = {
   "Aldığı dersler": "Besuchter Unterricht",
   "Başka öğretmene aktar…": "An andere Lehrkraft übergeben…",
   "{ne} dersi {kim} öğretmenine geçecek": "Der Unterricht {ne} geht an {kim}",
-  "Bu ders henüz programa yerleşmemiş, yani kaybolacak bir şey yok.":
-    "Dieser Unterricht steht noch nicht im Stundenplan, es kann also nichts verloren gehen.",
   Aktar: "Übergeben",
   "{ne} dersi {kim} öğretmenine geçti.": "Der Unterricht {ne} ging an {kim}.",
   "Azalan sıralı. Artana çevirmek için tıklayın":
@@ -1807,7 +1805,6 @@ const DE: Sozluk = {
   "Sabitlenmiş. Sağ tıklayarak sabitlemeyi kaldırabilirsiniz": "Angeheftet. Mit Rechtsklick lösen",
   "{ad} için bu gün ders yok, değişecek ders yok.": "{ad} hat an diesem Tag keinen Unterricht, es ändert sich nichts.",
   "{kim} {gun} {saat}. saatte {sinif} sınıfında": "{kim} ist am {gun} in der {saat}. Stunde bei Klasse {sinif}",
-  "Programdaki {n} saat yeni öğretmenin açık saatlerine göre yeniden denenecek; sığmayanlar havuza döner.": "Seine {n} eingeplanten Stunden werden gegen die offenen Stunden der neuen Lehrkraft erneut geprüft; was nicht passt, geht zurück ins Ablagefach.",
   "Açık renk": "Hell",
   "Tam": "Voll",
   "Okula geldiği gün boşuna gelmesin. Yalnız Programın durumu’nda sayılır.": "Wer an die Schule kommt, soll nicht für wenig kommen. Zählt nur im Status des Stundenplans.",
@@ -1829,7 +1826,6 @@ const DE: Sozluk = {
   "{sinif} sınıfındaki {ders} dersi {gun} {saat}. saate kaydırılsın mı?": "Die Stunde {ders} der Klasse {sinif} auf {gun}, {saat}. Stunde verschieben?",
   "{konan} yerleşti ve sabitlendi; {sinif} {ders} {gun} {saat}. saate kaydı.": "{konan} eingeplant und angeheftet; {sinif} {ders} auf {gun}, {saat}. Stunde verschoben.",
   "Kaydır ve koy": "Verschieben und einsetzen",
-  "{ne} dersi {kim} öğretmenine geçti. {n} saat havuza döndü.": "Der Unterricht {ne} ging an {kim}. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "{n} saat havuza döner.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach.",
   "Bu plandaki öteki programlarda da {n} saat havuza döndü.": "Auch in den anderen Stundenplänen dieses Plans {n:ging|gingen} {n} {n:Stunde|Stunden} zurück ins Ablagefach.",
   "Bu plandaki öteki programlarda {n} saat havuza döndü.": "In den anderen Stundenplänen dieses Plans {n:ging|gingen} {n} {n:Stunde|Stunden} zurück ins Ablagefach.",
