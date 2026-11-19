@@ -32,6 +32,7 @@ import {
   genderCell,
   handNotice,
   handQuestion,
+  moveClassToRoom,
   hourLabels,
   lessonSubject,
   setTeacherLimit,
@@ -218,6 +219,42 @@ export function Inspector({
           : document.querySelector<HTMLElement>(`[data-lesson-menu="${focusRow}"] button`);
       (next ?? document.getElementById('sheet-lessons-h'))?.focus();
     }, 150);
+  }
+
+  /**
+   * Gives the class another room. The hours that meet another class of the
+   * new room go back to the tray, so the question names them first, the way
+   * a lesson's hand-over does; with nothing to lose, no question.
+   */
+  async function rehome(roomId: Id | null) {
+    if (classOf === undefined) return;
+    const preview = moveClassToRoom(state, classOf.id, roomId);
+    const costly =
+      preview.returned + preview.elsewhere + preview.unpinned + preview.unpinnedElsewhere > 0;
+    const room = state.rooms.find((r) => r.id === roomId)?.name ?? '';
+    if (
+      costly &&
+      !(await confirm({
+        title: t('{ad} sınıfı {oda} dersliğine geçecek', { ad: classOf.name, oda: room }),
+        body: handQuestion(preview),
+        confirmLabel: t('Dersliği değiştir'),
+        danger: true,
+      }))
+    ) {
+      return;
+    }
+    const next = preview.state;
+    if (!costly) {
+      change((d) => (d === state ? next : moveClassToRoom(d, classOf.id, roomId).state));
+      return;
+    }
+    const said = handNotice(
+      t('{ad} sınıfı {oda} dersliğine geçti.', { ad: classOf.name, oda: room }),
+      preview,
+    );
+    keepBefore(state, said);
+    change((d) => (d === state ? next : moveClassToRoom(d, classOf.id, roomId).state), said);
+    toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
   }
 
   /** No question since SD1: the deletion happens, its notice says what went
@@ -442,13 +479,7 @@ export function Inspector({
                 <select
                   aria-label={t('Derslik')}
                   value={classOf.roomId ?? ''}
-                  onChange={(e) =>
-                    change((d) =>
-                      updateClass(d, classOf.id, {
-                        roomId: e.target.value === '' ? null : e.target.value,
-                      }),
-                    )
-                  }
+                  onChange={(e) => void rehome(e.target.value === '' ? null : e.target.value)}
                 >
                   <option value="">{t('Derslik yok')}</option>
                   {state.rooms.map((r) => (

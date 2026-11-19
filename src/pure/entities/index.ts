@@ -79,6 +79,7 @@ export {
   updateLesson,
   transferLesson,
   moveLessonToClass,
+  moveClassToRoom,
   handQuestion,
   handNotice,
   deleteLesson,

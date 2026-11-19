@@ -1857,6 +1857,9 @@ const EN: Sozluk = {
   "Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.": "Choose the folder again. Until then your work is only in the browser.",
   "Renkli": "In colour",
   "Siyah-beyaz": "Black and white",
+  "{ad} sınıfı {oda} dersliğine geçecek": "Class {ad} will move to room {oda}",
+  "{ad} sınıfı {oda} dersliğine geçti.": "Class {ad} moved to room {oda}.",
+  "Dersliği değiştir": "Change room",
 };
 
 registerSozluk("en", EN);

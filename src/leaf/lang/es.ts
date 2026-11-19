@@ -1870,6 +1870,9 @@ const ES: Sozluk = {
   "Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.": "Vuelva a elegir la carpeta. Hasta entonces su trabajo solo está en el navegador.",
   "Renkli": "En color",
   "Siyah-beyaz": "Blanco y negro",
+  "{ad} sınıfı {oda} dersliğine geçecek": "El grupo {ad} pasará al aula {oda}",
+  "{ad} sınıfı {oda} dersliğine geçti.": "El grupo {ad} pasó al aula {oda}.",
+  "Dersliği değiştir": "Cambiar de aula",
 };
 
 registerSozluk("es", ES);
