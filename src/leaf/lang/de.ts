@@ -1270,9 +1270,9 @@ const DE: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "Die Stunde zu {ad} verschieben?",
   Taşı: "Verschieben",
   "Yerleşmiş saatler olduğu gibi taşınır.": "Die belegten Stunden ziehen mit.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach, {s} {s:Anheftung wird|Anheftungen werden} gelöst.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:Stunde geht|Stunden gehen} zurück ins Ablagefach, {s} {s:Anheftung wird|Anheftungen werden} gelöst.",
   "Ders {ad} sınıfına taşındı.": "Die Stunde ist zu {ad} gewechselt.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
     "Die Stunde ist zu {ad} gewechselt. {n} {n:Stunde ging|Stunden gingen} zurück ins Ablagefach.",
   "Ders {kim} öğretmenine geçsin mi?": "Die Stunde an {kim} übergeben?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Die belegten Stunden bleiben, wo sie sind.",

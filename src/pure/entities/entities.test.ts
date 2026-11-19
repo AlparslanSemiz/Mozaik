@@ -1036,6 +1036,49 @@ describe('moveLessonToClass', () => {
     );
   });
 
+  // Night polish, item 1: the rule `transferLesson` has kept since review 3. A
+  // 2-hour block counted as "1 ders", and an alternative program's blocks were
+  // counted the same way; now HOURS, of every program.
+  it('havuza dönen SAAT olarak ve bütün programlarda sayılıyor', () => {
+    let d = school();
+    d = addTeacher(d, {
+      name: 'Ayşe Var',
+      short: 'AV',
+      subject: 'Fizik',
+      subject2: '',
+      gender: '',
+    });
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    d = addLesson(d, {
+      classId: d.classes[1]!.id,
+      teacherId: d.teachers[1]!.id,
+      weeklyHours: 2,
+      blocks: [2],
+    });
+    const moving = d.lessons[0]!.id;
+    d = place(d, moving, 0, 0, 2);
+    d = place(d, d.lessons[1]!.id, 0, 1, 2);
+    // A second program with the same two blocks: its hours go back too.
+    d = {
+      ...d,
+      programs: [
+        ...d.programs,
+        { ...blankProgram('p2', 'Seçenek 2'), placements: { ...activeProgram(d).placements } },
+      ],
+    };
+
+    const { state, returned } = moveLessonToClass(d, moving, d.classes[1]!.id);
+    expect(returned).toBe(4);
+    for (const program of state.programs) {
+      expect(Object.values(program.placements).filter((x) => x === moving)).toEqual([]);
+    }
+  });
+
   // A pin is `classId|day|hour`. Left behind it would point at a square that
   // now belongs to another class and lock a stranger's hour — and nothing on
   // screen would say why that hour cannot be used.

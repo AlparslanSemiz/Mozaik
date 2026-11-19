@@ -1257,10 +1257,10 @@ const EN: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "Move the lesson to {ad}?",
   Taşı: "Move",
   "Yerleşmiş saatler olduğu gibi taşınır.": "The placed hours move with it.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:lesson goes|lessons go} back to the tray and {s} {s:pin is|pins are} lifted.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:hour goes|hours go} back to the tray and {s} {s:pin is|pins are} lifted.",
   "Ders {ad} sınıfına taşındı.": "The lesson moved to {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "The lesson moved to {ad}. {n} {n:lesson|lessons} went back to the tray.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "The lesson moved to {ad}. {n} {n:hour|hours} went back to the tray.",
   "Ders {kim} öğretmenine geçsin mi?": "Hand the lesson to {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "The placed hours stay where they are.",
   "Ders {kim} öğretmenine geçti.": "The lesson went to {kim}.",

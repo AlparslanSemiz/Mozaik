@@ -164,6 +164,9 @@ export function transferLesson(
  * `blocks` and `second` are carried untouched: the shape of the week and which
  * of the teacher's branches this is are facts about the lesson, and neither
  * end of it moved.
+ *
+ * Returns the HOURS, of every program, that could NOT be re-placed, and the
+ * pins lifted — the same count `transferLesson` gives.
  */
 export function moveLessonToClass(
   d: State,
@@ -211,7 +214,10 @@ export function moveLessonToClass(
       if (blocker(grid, ix, id, block.day, block.hour, block.size) === null) {
         grid = place(grid, id, block.day, block.hour, block.size);
       } else {
-        returned++;
+        // Hours, of every program: the rule `transferLesson` keeps. A block
+        // counted as one said "1 ders" for two hours, and the question and
+        // the notice have to name the same thing the tray gains.
+        returned += block.size;
       }
     }
     work = grid;

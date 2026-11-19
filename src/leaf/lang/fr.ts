@@ -1276,10 +1276,10 @@ const FR: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "Déplacer le cours vers {ad} ?",
   Taşı: "Déplacer",
   "Yerleşmiş saatler olduğu gibi taşınır.": "Les heures placées suivent.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:leçon retourne|leçons retournent} au bac et {s} {s:épinglage est levé|épinglages sont levés}.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:heure retourne|heures retournent} au bac et {s} {s:épinglage est levé|épinglages sont levés}.",
   "Ders {ad} sınıfına taşındı.": "Le cours a été déplacé vers {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "Le cours a été déplacé vers {ad}. {n} {n:leçon est retournée|leçons sont retournées} au bac.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "Le cours a été déplacé vers {ad}. {n} {n:heure est retournée|heures sont retournées} au bac.",
   "Ders {kim} öğretmenine geçsin mi?": "Confier le cours à {kim} ?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Les heures placées restent en place.",
   "Ders {kim} öğretmenine geçti.": "Le cours est passé à {kim}.",

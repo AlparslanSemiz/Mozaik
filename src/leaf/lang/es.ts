@@ -1269,10 +1269,10 @@ const ES: Sozluk = {
   "Ders {ad} sınıfına taşınsın mı?": "¿Mover la clase al grupo {ad}?",
   Taşı: "Mover",
   "Yerleşmiş saatler olduğu gibi taşınır.": "Las horas colocadas se mueven con ella.",
-  "{n} ders havuza döner, {s} sabitleme kalkar.": "{n} {n:clase vuelve|clases vuelven} a la bandeja y se {s:suelta|sueltan} {s} {s:fijación|fijaciones}.",
+  "{n} saat havuza döner, {s} sabitleme kalkar.": "{n} {n:hora vuelve|horas vuelven} a la bandeja y se {s:suelta|sueltan} {s} {s:fijación|fijaciones}.",
   "Ders {ad} sınıfına taşındı.": "La clase se movió al grupo {ad}.",
-  "Ders {ad} sınıfına taşındı. {n} ders havuza döndü.":
-    "La clase se movió al grupo {ad}. {n} {n:clase volvió|clases volvieron} a la bandeja.",
+  "Ders {ad} sınıfına taşındı. {n} saat havuza döndü.":
+    "La clase se movió al grupo {ad}. {n} {n:hora volvió|horas volvieron} a la bandeja.",
   "Ders {kim} öğretmenine geçsin mi?": "¿Pasar la clase a {kim}?",
   "Yerleşmiş saatler olduğu gibi kalır.": "Las horas colocadas se quedan donde están.",
   "Ders {kim} öğretmenine geçti.": "La clase pasó a {kim}.",

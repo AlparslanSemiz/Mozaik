@@ -34,8 +34,10 @@ import {
   blockCeiling,
   LimitBox,
   useDialogs,
+  useKeepBefore,
   useReturnFocus,
   useToast,
+  useUndoIf,
   T,
   useT,
 } from '../common';
@@ -72,7 +74,7 @@ export function LessonEditProvider({
   children,
 }: {
   state: State;
-  change: (apply: (d: State) => State) => void;
+  change: (apply: (d: State) => State, label?: string) => void;
   children: ReactNode;
 }) {
   const [lessonId, setLessonId] = useState<Id | null>(null);
@@ -98,7 +100,7 @@ function LessonSheet({
   onClose,
 }: {
   state: State;
-  change: (apply: (d: State) => State) => void;
+  change: (apply: (d: State) => State, label?: string) => void;
   lessonId: Id | null;
   onClose: () => void;
 }) {
@@ -106,6 +108,8 @@ function LessonSheet({
   const returnFocus = useReturnFocus(lessonId !== null);
   const { confirm } = useDialogs();
   const toast = useToast();
+  const undoIf = useUndoIf();
+  const keepBefore = useKeepBefore();
   // Read out of the CURRENT state every render rather than captured when the
   // sheet opened: the boxes below write through `change`, and a copy taken at
   // open time would show the reader their own edit failing to happen.
@@ -134,7 +138,7 @@ function LessonSheet({
         body:
           preview.returned === 0 && preview.unpinned === 0
             ? t('Yerleşmiş saatler olduğu gibi taşınır.')
-            : t('{n} ders havuza döner, {s} sabitleme kalkar.', {
+            : t('{n} saat havuza döner, {s} sabitleme kalkar.', {
                 n: preview.returned,
                 s: preview.unpinned,
               }),
@@ -144,15 +148,23 @@ function LessonSheet({
     ) {
       return;
     }
-    change((d) => moveLessonToClass(d, lesson.id, classId).state);
-    toast(
+    // Hours, of every program, as `transferLesson` counts them; and the same
+    // way back when something went to the tray or a pin went: the week before
+    // is kept and the notice's Geri al names exactly this state (SD1).
+    const said =
       preview.returned === 0
         ? t('Ders {ad} sınıfına taşındı.', { ad: to.name })
-        : t('Ders {ad} sınıfına taşındı. {n} ders havuza döndü.', {
+        : t('Ders {ad} sınıfına taşındı. {n} saat havuza döndü.', {
             ad: to.name,
             n: preview.returned,
-          }),
-    );
+          });
+    const next = preview.state;
+    const costly = preview.returned > 0 || preview.unpinned > 0;
+    if (costly) keepBefore(state, said);
+    change((d) => (d === state ? next : moveLessonToClass(d, lesson.id, classId).state), said);
+    if (costly) {
+      toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
+    } else toast(said);
   }
 
   /** The same question for the other end. `Inspector` asks it from the entity
@@ -175,15 +187,19 @@ function LessonSheet({
     ) {
       return;
     }
-    change((d) => transferLesson(d, lesson.id, teacherId).state);
-    toast(
+    const said =
       preview.returned === 0
         ? t('Ders {kim} öğretmenine geçti.', { kim: to.short })
         : t('Ders {kim} öğretmenine geçti. {n} saat havuza döndü.', {
             kim: to.short,
             n: preview.returned,
-          }),
-    );
+          });
+    const next = preview.state;
+    if (preview.returned > 0) keepBefore(state, said);
+    change((d) => (d === state ? next : transferLesson(d, lesson.id, teacherId).state), said);
+    if (preview.returned > 0) {
+      toast(said, 'info', { label: t('Geri al'), run: () => undoIf(next), expected: next });
+    } else toast(said);
   }
 
   return (
