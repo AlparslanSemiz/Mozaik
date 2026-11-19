@@ -26,6 +26,18 @@ Kalıcı kural: <yok | TRAPS.md, tuzak N>
 
 ## Kayıtlar
 
+### 2026-11-19 · Playwright Chromium (Mac, `--repeat-each=3`) · `ikame.spec.ts` "takvimde oklarla gezinmek yazmıyor"
+Bulgu: her koşuda kırmızı (`29ce6b7`'den beri, `df418fc`'de yeşil; aradaki birleşmeler `DateBox`'a dokunmuyor,
+yalnız zamanlama değişti). Esc'ten sonra `fill('2026-11-16')` kutuda görünüyor, kayıt yazılmıyor. Ölçüm (geçici
+`console.log`): Alt+↓'ın keydown'unun `typing`'i söndüren görevi takvim açıkken bekliyor (`setTimeout` de
+`MessageChannel` de takvim kapanana dek gelmedi), yani ikinci gezintide oklar "yazılıyor" sayıldı, ardından
+`fill`'in değeri de taslak kaldı.
+Tür: ürün kusuru (gerçek Chromium'da da: klavyeyle açılan takvimde Enter'la seçilen gün, yarışa göre, kutudan
+çıkılana dek yazılmayabilir; gecikmeli yazma, veri kaybı yok, `data-draft` diyaloğun Esc'ini bekletiyor).
+Ne yapıldı: `DateBox` önce `:open`'a bakıyor (takvim açıkken bayrak önemsiz), blur `typing`'i indiriyor;
+gerileme testi bu test, 5/5 yeşil.
+Kalıcı kural: TRAPS.md, tuzak 223 (takvim seçicisi).
+
 ### 2026-11-19 · `npm run kapsam` (`todo/p3-test-agi`, `0e2c208`'in üstü) · `pure/io/library.ts`
 Bulgu: TB3'ün %50'si yeniden üretilemedi. Bütün süitle `library.ts` satırda %100, fonksiyonda
 %100, deyimde %98,75; tek açık satır 114 (`plans` dizisinde nesne olmayan girdi). Yalnız

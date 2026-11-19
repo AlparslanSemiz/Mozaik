@@ -37,6 +37,8 @@ başlangıç noktası; ayrıntı aşağıdaki tarihli girdilerde, kararlar DECIS
 alınmaz. Ne getirdikleri: şema v20 ve soru çözüm saatleri (B1–B10), elle düzeltmenin A3 ve A4'ü, beş inceleme ve
 düzeltme turu, B5.13, parça borcunun ölçümü (B5.15) ve TODO paketleri P1–P7 (aşağıda).
 
+**Takvim testi (`todo/p9-belgeler`'de düzeldi).** `ikame.spec.ts` "takvimde oklarla" `29ce6b7`'den beri Chromium'da kırmızıydı: Alt+↓'ın "tuşa basıldı" bayrağı takvim açıkken sönmüyordu, sonraki tek tıklık tarih taslak kalıp kutudan çıkılana dek yazılmıyordu (gecikmeli yazma, veri kaybı yok); `DateBox` artık önce `:open`'a bakıyor ve bayrağı blur'da indiriyor, brotli payı 663 B.
+
 **Boyut, zincirin ucunda (141fc4c).** Ham 1,18 MB, eşik 1 210 000 B, pay 27,17 kB. Brotli 311,31 kB, eşik 312 000 B,
 **pay 695 B**: bir sonraki görünür özellik eşiği ya da bir küçültmeyi ister.
 

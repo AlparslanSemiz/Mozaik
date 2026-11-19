@@ -40,6 +40,8 @@ export function DateBox({ value, onCommit, onKeyDown, onBlur, ...rest }: Props) 
    * A key went down in this task: the value its `input` brings is being typed.
    * Not "held until keyup": a keyup can go elsewhere (Cmd on a Mac, a
    * calendar opened from the keyboard), and the picked date stayed a draft.
+   * Nor is the timer prompt: while Chromium's calendar is open the page's
+   * tasks wait, so the flag of the key that opened it outlives the key.
    */
   const typing = useRef(false);
   const commit = () => {
@@ -92,13 +94,19 @@ export function DateBox({ value, onCommit, onKeyDown, onBlur, ...rest }: Props) 
       }}
       onChange={(e) => {
         pending.current = e.target.value;
-        if (typing.current) setDraft(e.target.value);
-        else if (pickerOpen(e.target)) {
+        // The calendar first: the key that opened it (Alt+↓) can stay
+        // "typing" while it is open, its task waits, and its Enter then wrote
+        // nothing until the box was left.
+        if (pickerOpen(e.target)) {
           setDraft(e.target.value);
           awaitClose();
-        } else commit();
+        } else if (typing.current) setDraft(e.target.value);
+        else commit();
       }}
       onBlur={(e) => {
+        // A key from before leaving is not typing the next value (a stale
+        // flag kept a one-click date as a draft nobody wrote).
+        typing.current = false;
         commit();
         onBlur?.(e);
       }}
