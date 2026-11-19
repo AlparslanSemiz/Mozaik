@@ -336,7 +336,7 @@ taşımayan bir paket yalnız kaybedecek bir şey olmayan yere yazılır: olmaya
 bir dosyaya (`holdsWork()`). Açılıştaki ilk yazım, exe'de de tarayıcıda da, yalnız açık plan
 depodan okunduysa yapılır; yoksa ilk değişikliği bekler. Okunamayan bir plan pakete deposundaki
 hâliyle girer (daha yeni bir sürümünki JSON olduğu için olduğu gibi), JSON bile değilse klasöre
-hiç yazılmaz ve klasör satırı kırmızı olur, planın adıyla (TODO B7.37). 2026-10-24'e kadar exe
+hiç yazılmaz ve klasör satırı kırmızı olur, planın adıyla (TODO B7.44). 2026-10-24'e kadar exe
 boş bir depoyla açılınca boş paketi canlı dosyanın ve günün yedeğinin üstüne yazıyor, budama da
 boş günlüğü ona sayıyordu (denetimin A2'si, tuzak 153). Klasöre yazamamak sessiz kalmaz:
 klasör silinmiş ya da izin geri alınmışsa satır kırmızı olur ve ne yapılacağını
