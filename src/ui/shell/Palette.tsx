@@ -169,7 +169,7 @@ export default function Palette({ open, onOpenChange, commands }: Props) {
             })}
             {commands.length > shown.length && text.trim() === '' && (
               <p className="palette-empty">
-                …ve {commands.length - shown.length} tane daha. Aramak için yazın.
+                {t('…ve {n} tane daha. Aramak için yazın.', { n: commands.length - shown.length })}
               </p>
             )}
           </div>

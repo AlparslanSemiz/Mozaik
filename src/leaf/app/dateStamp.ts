@@ -18,6 +18,11 @@ export function minuteStamp(now: Date): string {
   return `${dayStamp(now)}-${pad2(now.getHours())}${pad2(now.getMinutes())}`;
 }
 
+/** `17:42`, in local time: the same in every language the screen speaks. */
+export function clockStamp(now: Date): string {
+  return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+}
+
 /**
  * `15.11.2026 17:42`, in local time: what the printed sheet says it was printed
  * at. Byte for byte `toLocaleString('tr-TR', { day, month: '2-digit', year:
@@ -26,5 +31,5 @@ export function minuteStamp(now: Date): string {
  * largest item in Çıktı's first open (UI performance review, 2026-11-15).
  */
 export function printStamp(now: Date): string {
-  return `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+  return `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()} ${clockStamp(now)}`;
 }

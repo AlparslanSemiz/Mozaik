@@ -347,7 +347,7 @@ export default function Subjects({ state, change }: PanelProps) {
                   change={change}
                   inList
                   showDefault={showDefault}
-                  grip={order.grip(i, subject)}
+                  grip={order.grip(i, subjectLabel(subject))}
                   onRemove={(button) => void remove(subject, button)}
                   onRename={(next) => void rename(subject, next)}
                 />

@@ -1250,7 +1250,7 @@ const ES: Sozluk = {
   // way every entry here is: `i18n.test.ts` can tell us a key is DEAD, never
   // that one is missing - an untranslated sentence falls back to correct
   // Turkish and says nothing (pitfall 87).
-  Seçenek: "Variante",
+  "Seçenek {n}": "Variante {n}",
   Kaydet: "Guardar",
   "Öğretmeni düzenle": "Editar el profesor",
   "Sınıfı düzenle": "Editar el grupo",
@@ -1851,6 +1851,25 @@ const ES: Sozluk = {
   "{n} altında": "{n} por debajo",
   "Örnek okul": "Escuela de ejemplo",
   "Neden bekliyor?": "¿Por qué está esperando?",
+  "Oklarla gezin. T taşır, P sabitler, Enter menüyü açar, Delete havuza kaldırır. Bütün kısayollar: ?": "Muévase con las flechas. T mueve, P fija, Intro abre el menú, Supr devuelve a la bandeja. Todos los atajos: ?",
+  "Bu bilgisayar": "Este ordenador",
+  "{ad} (taslak)": "{ad} (borrador)",
+  "{ad} taslağı": "Borrador de {ad}",
+  "{ad} → yeni plan": "{ad} → plan nuevo",
+  "{ad} (yeni dönem)": "{ad} (nuevo curso)",
+  "{ad} rengi: {n}": "Color de {ad}: {n}",
+  "Renk {n}": "Color {n}",
+  "{ad} rengi": "Color de {ad}",
+  "{n} satırı ekle": "Añadir {n} {n:fila|filas}",
+  "…ve {n} tane daha. Aramak için yazın.": "…y {n} más. Escriba para buscar.",
+  "{ad} ({kisa}) · Haftalık ders programı": "{ad} ({kisa}) · Horario semanal",
+  "**{n} sınıfın dersliği yok** ({adlar}). Derslik çakışması onlar için hiç kontrol edilmez.": "**{n} {n:grupo no tiene|grupos no tienen} aula** ({adlar}). Para {n:él|ellos} nunca se comprueban los choques de aula.",
+  "Bu öğretmen için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.": "Todavía no hay clases para este profesor. Añádalas en la fila de arriba.",
+  "Bu sınıf için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.": "Todavía no hay clases para este grupo. Añádalas en la fila de arriba.",
+  "**{klasor}** klasörüne yazıldı, saat {saat}.": "Guardado en la carpeta **{klasor}** a las {saat}.",
+  "Klasörü yeniden seçin. O zamana kadar işiniz yalnız tarayıcıda duruyor.": "Vuelva a elegir la carpeta. Hasta entonces su trabajo solo está en el navegador.",
+  "Renkli": "En color",
+  "Siyah-beyaz": "Blanco y negro",
 };
 
 registerSozluk("es", ES);

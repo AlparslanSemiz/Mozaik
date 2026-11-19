@@ -26,6 +26,7 @@ export {
   WEEK,
   builtInShort,
   dayLabel,
+  programLabel,
   shortDay,
   subjectLabel,
 } from '../../leaf/lang';

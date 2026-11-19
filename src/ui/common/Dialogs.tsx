@@ -202,7 +202,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                         className={`btn ${danger ? 'danger-solid' : 'primary'}`}
                         onClick={() => close(true)}
                       >
-                        {pending.options.confirmLabel ?? 'Devam et'}
+                        {pending.options.confirmLabel ?? t('Devam et')}
                       </button>
                     </>
                   ) : pending.kind === 'prompt' ? (
@@ -220,7 +220,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                     </>
                   ) : (
                     <button className="btn primary" onClick={() => close(true)}>
-                      {pending.options.closeLabel ?? 'Tamam'}
+                      {pending.options.closeLabel ?? t('Tamam')}
                     </button>
                   )}
                 </div>

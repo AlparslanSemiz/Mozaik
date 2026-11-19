@@ -195,8 +195,10 @@ export default function Summary({
             "problems" heading to leave behind. */}
         {homeless.length > 0 && (
           <div className="warn-box">
-            <b>{homeless.length} sınıfın dersliği yok</b> ({homeless.map((c) => c.name).join(', ')}
-            ). Derslik çakışması onlar için hiç kontrol edilmez.
+            <T
+              k="**{n} sınıfın dersliği yok** ({adlar}). Derslik çakışması onlar için hiç kontrol edilmez."
+              vars={{ n: homeless.length, adlar: homeless.map((c) => c.name).join(', ') }}
+            />
           </div>
         )}
         <h3>{t('Derslik yükü')}</h3>

@@ -184,7 +184,9 @@ export default function Lessons({ state, change, mode, focus, setFocus, side, se
 
         {scope.length === 0 && state.lessons.length > 0 && mode !== 'all' && (
           <p className="hint">
-            Bu {modeNoun} için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.
+            {mode === 'teacher'
+              ? t('Bu öğretmen için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.')
+              : t('Bu sınıf için henüz ders girilmemiş. Yukarıdaki satırdan ekleyin.')}
           </p>
         )}
 

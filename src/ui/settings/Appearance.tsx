@@ -34,6 +34,7 @@ import {
 import { DILLER, DIL_ADI } from '../../leaf/i18n';
 import { HelpHead, T, useLang } from '../common';
 import { type State, paletteColor } from '../../leaf/model';
+import { subjectLabel } from '../../pure/entities';
 
 interface Props {
   /** The real school, so the preview shows the reader's own names. */
@@ -275,7 +276,7 @@ export default function Appearance({
                         />
                         {x.name}
                       </td>
-                      <td>{x.subject}</td>
+                      <td>{subjectLabel(x.subject)}</td>
                       <td className="num">{hoursOf(x.id)}</td>
                     </tr>
                   ))}

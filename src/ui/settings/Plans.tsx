@@ -102,7 +102,9 @@ export default function Plans({ state, plans }: Props) {
         </button>
         <button
           className="btn"
-          onClick={() => plans.createPlan(t('{ad} kopyası', { ad: active?.name ?? 'Plan' }), state)}
+          onClick={() =>
+            plans.createPlan(t('{ad} kopyası', { ad: active?.name ?? t('Plan') }), state)
+          }
         >
           {t('Bu planın kopyası')}
         </button>
@@ -113,7 +115,7 @@ export default function Plans({ state, plans }: Props) {
             // The pins go with the placements they held: a pin over an empty
             // cell locks a square for a lesson that is not there.
             plans.createPlan(
-              `${active?.name ?? 'Plan'} taslağı`,
+              t('{ad} taslağı', { ad: active?.name ?? t('Plan') }),
               { ...state, programs: [blankProgram()], activeProgramId: DEFAULT_PROGRAM_ID },
               true,
             )
@@ -169,7 +171,7 @@ export default function Plans({ state, plans }: Props) {
               <td>
                 <input
                   type="checkbox"
-                  aria-label={`${plan.name} taslak`}
+                  aria-label={t('{ad} (taslak)', { ad: plan.name })}
                   checked={plan.draft}
                   onChange={(e) => plans.markDraft(plan.id, e.target.checked)}
                 />
@@ -219,7 +221,7 @@ export default function Plans({ state, plans }: Props) {
           <p className="hint">
             <T k="Taslağın kurulumu (derslikler, öğretmenler, sınıflar, dersler) kopyalanır; ** dizilmiş program boş gelir**. Taslağın kendisi değişmez." />
           </p>
-          <DraftStart plans={plans} label={(name) => `${name} → yeni plan`} />
+          <DraftStart plans={plans} label={(name) => t('{ad} → yeni plan', { ad: name })} />
         </>
       )}
     </div>

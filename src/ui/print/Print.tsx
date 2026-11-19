@@ -394,7 +394,7 @@ export default function Print({
                 key={x.value}
                 className="btn"
                 aria-pressed={options.perSheet === x.value}
-                title={x.hint}
+                title={t(x.hint)}
                 onClick={() => setOptions({ ...options, perSheet: x.value })}
               >
                 {x.label}
@@ -480,7 +480,7 @@ export default function Print({
               </tr>
               <tr>
                 <td>{t('Renk')}</td>
-                <td className="num">{colored ? 'Renkli' : 'Siyah-beyaz'}</td>
+                <td className="num">{colored ? t('Renkli') : t('Siyah-beyaz')}</td>
               </tr>
               <tr>
                 <td>{t('Yerleşmiş saat')}</td>
