@@ -4,8 +4,7 @@ import { useId, useMemo } from 'react';
 import { type RuleLevel, type RuleName, paletteColor } from '../../leaf/model';
 import { buildIndex, findViolations, type Violation } from '../../pure/constraints';
 import { updateLimits, updateRules } from '../../pure/entities';
-import { HelpHead, type PanelProps, T, useT } from '../common';
-import { MAX_LIMIT } from '../common/LimitBox';
+import { HelpHead, MAX_LIMIT, type PanelProps, T, useT } from '../common';
 import { useInspect } from '../program';
 
 /** The four limit boxes, in the order they are shown. */

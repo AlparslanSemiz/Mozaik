@@ -23,7 +23,7 @@ export { useReturnFocus } from './returnFocus';
 export { sheetHead } from './sheetHead';
 export * from './deleteFocus';
 export { default as Field } from './Field';
-export { default as LimitBox } from './LimitBox';
+export { default as LimitBox, MAX_LIMIT } from './LimitBox';
 export { default as ColorPick } from './ColorPick';
 export { AvailGrid } from './AvailGrid';
 export { default as BlockPatternPicker, blockCeiling } from './BlockCounts';
