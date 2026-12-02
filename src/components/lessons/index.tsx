@@ -21,6 +21,8 @@
 import { useEffect, useMemo, useState } from "react";
 import ListTools from "../common/ListTools";
 import { blockPlan, clampBlocks, patternLabel } from "../../schedule/blocks";
+import { loadAfter } from "../../schedule/feasibility";
+import type { LoadCheck } from "../../schedule/feasibility";
 import { useRowOrder } from "../common/useRowOrder";
 import {
   applyList,
@@ -41,6 +43,7 @@ import {
   deletionQuestion,
   hasTwoSubjects,
   lessonSubject,
+  openHours,
   subjectLabel,
   subjectKey,
   subjectOptions,
@@ -51,6 +54,7 @@ import {
   weeklyLoad,
 } from "../../entities";
 import { KIND_ICON } from "../common/steps";
+import LoadCount, { loadTitle } from "../common/LoadCount";
 import LimitBox from "../common/LimitBox";
 import BlockCounts, { blockCeiling } from "../common/BlockCounts";
 import Paste from "../setup/Paste";
@@ -326,6 +330,33 @@ export default function Lessons({
   const newClass = state.classes.find((c) => c.id === classId);
   const newDayLimit = blockCeiling(state, undefined, newClass);
   const canAdd = classId !== "" && teacherId !== "";
+  // What the hours in the box WOULD cost, asked before the button is pressed.
+  // Never a gate: availability is often painted after the lessons are entered,
+  // so refusing the number would refuse correct data. It only says so.
+  // The same question asked of a lesson that already exists, for its own row.
+  // `loadAfter` with the lesson's current hours is just "where does this stand",
+  // so one function serves the box being typed into and the rows below it.
+  function over(lesson: Lesson): LoadCheck | undefined {
+    return loadAfter(state, {
+      classId: lesson.classId,
+      teacherId: lesson.teacherId,
+      hours: lesson.weeklyHours,
+      lessonId: lesson.id,
+    }).find((r) => r.level === "impossible");
+  }
+
+  function overTitle(lesson: Lesson): string | undefined {
+    const row = over(lesson);
+    return row === undefined
+      ? undefined
+      : `${row.name}: ${loadTitle(t, row.load, row.capacity)}`;
+  }
+
+  const wouldStrain = canAdd
+    ? loadAfter(state, { classId, teacherId, hours: newHours }).filter(
+        (x) => x.level !== "ok",
+      )
+    : [];
 
   function add() {
     if (!canAdd) return;
@@ -559,6 +590,30 @@ export default function Lessons({
           </button>
         </div>
 
+        {wouldStrain.length > 0 && (
+          <p
+            className={
+              wouldStrain.some((x) => x.level === "impossible")
+                ? "error-box"
+                : "warn-box"
+            }
+            role="status"
+          >
+            {/* One sentence plus a tail, not two whole sentences: the tail is
+                already a key of its own and duplicating the long half would be
+                two dictionary entries that must never drift apart. */}
+            {wouldStrain
+              .map((x) => {
+                const said = t(
+                  "{kim}: {acik} saat açık, bu ders eklenince {yuk} saat olur.",
+                  { kim: x.name, acik: x.capacity, yuk: x.load },
+                );
+                return x.level === "tight" ? `${said} ${t("Zor olacak.")}` : said;
+              })
+              .join(" ")}
+          </p>
+        )}
+
         <Paste
           open={pasteOpen}
           close={() => setPasteOpen(false)}
@@ -714,7 +769,16 @@ export default function Lessons({
                           <>· {subjectLabel(lessonSubject(state, x))}</>
                         )}
                       </td>
-                      <td>
+                      {/* Marked when this lesson's TEACHER or CLASS is asked
+                          for more than its week holds. The cell says which one
+                          and by how much, because the thing over capacity is
+                          the entity and not this single lesson — a red box
+                          that read "this lesson is wrong" would send the
+                          reader to change the wrong number. */}
+                      <td
+                        data-level={over(x) === undefined ? undefined : "impossible"}
+                        title={overTitle(x)}
+                      >
                         <input
                           type="number"
                           min={1}
@@ -865,18 +929,23 @@ export default function Lessons({
                       style={{ background: paletteColor(x.color) }}
                     />
                     <span className="entity-name">{x.name}</span>
-                    {/* Lessons and hours, because both are asked: "kaç ders
-                        girdim" and "haftası doldu mu" are different questions
-                        and the second one is the one that bites. */}
+                    {/* Lessons, then the pair that says whether the week can
+                        hold them. "Kaç ders girdim" and "haftası doldu mu" are
+                        different questions and the second is the one that
+                        bites — and until now this screen, the only one where
+                        hours are TYPED, never asked it. Same component and
+                        therefore the same order as Müsaitlik's rail. */}
                     <span className="entity-count">
-                      {count} ders ·{" "}
-                      {weeklyLoad(
+                      {t("{n} ders", { n: count })}
+                    </span>
+                    <LoadCount
+                      load={weeklyLoad(
                         state,
                         mode === "teacher" ? "teacher" : "class",
                         x.id,
-                      )}{" "}
-                      saat
-                    </span>
+                      )}
+                      open={openHours(state, x.id)}
+                    />
                   </button>
                 );
               })}

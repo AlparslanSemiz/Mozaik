@@ -14,6 +14,7 @@ import { type Page } from '@playwright/test';
 import { expect, test } from '../kapan';
 import { hoursOf, illegalBlocks, SMALL_WORLDS } from '../../src/testing/worlds';
 import { activePlacements } from '../../src/state/programs';
+import { buildIndex, closedConflicts } from '../../src/constraints';
 import { loadWorld, savedState, settledText } from '../helpers';
 
 /** Runs it and waits for the verdict line. */
@@ -126,16 +127,39 @@ test.describe('38. Otomatik dizme — dünyalar arası davranış', () => {
     await expect(page.locator('table.grid .card')).toHaveCount(placed);
   });
 
-  test('elle konmuş bloklar yerinde kalıyor, kapalı saatteki bile (ilke 6)', async ({ page }) => {
+  /**
+   * MAHSUR blok kıpırdamaz — ve bu, "elle konmuş" olmasından daha güçlü bir söz.
+   *
+   * `elle-konmus` üç bloğun biri sonradan KAPATILMIŞ bir saatte duruyor.
+   * repair.ts sabitlenmemiş her şeyi oynatabiliyor, ama onu oynatamaz ve
+   * oynatmamalı: kaldırıldığı anda blocker() onu bir daha hiçbir yere koymaz,
+   * yani ızgarada duran bir ders sessizce havuza düşerdi. İlke 6 tam olarak bu.
+   * Öteki iki blok yasal, yani yerleri değişebilir — kaybolmamaları ölçülüyor.
+   */
+  test('kapalı saatte mahsur kalmış blok KIPIRDAMIYOR (ilke 6)', async ({ page }) => {
     const world = SMALL_WORLDS.find((w) => w.name === 'elle-konmus')!;
     await loadWorld(page, world.state);
+    const started = activePlacements(world.state);
     const before = await autoFill(page);
     const saved = await savedState(page, before);
+    const after = activePlacements(saved);
 
-    for (const [cell, lessonId] of Object.entries(activePlacements(world.state))) {
-      expect(activePlacements(saved)[cell]).toBe(lessonId);
+    // Which of the hand-placed cells is the stranded one: the audit knows.
+    const stranded = closedConflicts(world.state, buildIndex(world.state));
+    expect(stranded.length).toBeGreaterThan(0);
+    for (const conflict of stranded) {
+      const cell = `${conflict.classId}|${conflict.day}|${conflict.hour}`;
+      expect(after[cell]).toBe(started[cell]);
     }
-    // The one in the closed hour is still there and Kontrol counts it.
+
+    // The legal ones may have moved, but not one of them left the week.
+    for (const lessonId of new Set(Object.values(started))) {
+      const wasHours = Object.values(started).filter((x) => x === lessonId).length;
+      const nowHours = Object.values(after).filter((x) => x === lessonId).length;
+      expect(nowHours).toBeGreaterThanOrEqual(wasHours);
+    }
+
+    // And Kontrol still counts the stranded one.
     await page.getByRole('button', { name: 'Kontrol', exact: true }).click();
     await expect(page.locator('.panel', { hasText: 'Kapalı saatte' }).first()).toBeVisible();
   });

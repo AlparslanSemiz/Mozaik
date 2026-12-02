@@ -182,6 +182,24 @@ export interface Settings {
   limits: Limits;
   rules: Rules;
   /**
+   * Is a class's week FIXED?
+   *
+   * At my father's course it is: a class is booked into the building for
+   * exactly those hours and no more can be bought, so "open another hour for
+   * 510" is not advice, it is an impossibility. Measured on his file before
+   * this flag existed: 90% of the cells that produced a suggestion produced
+   * exactly that one.
+   *
+   * Only the ADVICE obeys it. The Müsaitlik screen still edits class hours,
+   * because somebody has to define that week once; what changes is what the
+   * program PROPOSES in "Niçin girmiyor?".
+   *
+   * Defaults to true, a pre-v15 backup with no field included: the one school
+   * this tool has says so, and a school that can buy hours turns it off in
+   * Ayarlar -> Kurallar.
+   */
+  fixedClassWeek: boolean;
+  /**
    * The school's subject list — what the Branş dropdown offers. Stored in FULL,
    * unlike subjectShorts below, because it is a list the user edits: a list
    * derived from the built-in table could never express "we do not teach
@@ -244,5 +262,8 @@ export interface ProgramVariant {
  *      Uyar" only. Like minPerDay it cannot block a drop while placing (every
  *      hour of a day is a gap violation until the day is full), so it only
  *      ever shows up in findViolations().
+ * v15: Settings.fixedClassWeek — may the advice propose opening a CLASS hour.
+ *      A missing field reads as TRUE, so an old backup behaves the way the
+ *      school it came from actually works.
  */
-export const SCHEMA_VERSION = 14;
+export const SCHEMA_VERSION = 15;

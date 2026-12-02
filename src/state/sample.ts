@@ -195,6 +195,7 @@ export function sampleState(): State {
       rules: { ...DEFAULT_RULES },
       subjects: defaultSubjects(),
       subjectShorts: {},
+      fixedClassWeek: true,
     },
     rooms,
     teachers,

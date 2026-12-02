@@ -675,6 +675,42 @@ describe('parseState — v8 → v9 göçü', () => {
   });
 });
 
+describe('parseState — v14 → v15: sınıfların haftası sabit mi', () => {
+  it('alanı olmayan bir dosya SABİT okunuyor, ötekiler dokunulmadan geçiyor', () => {
+    const raw = JSON.parse(JSON.stringify(sampleState()));
+    raw.schemaVersion = 14;
+    // A real v14 backup predates the field entirely.
+    delete raw.settings.fixedClassWeek;
+    raw.settings.schoolName = 'Baba Kursu'; // an existing field: must survive
+
+    const migrated = parseState(JSON.stringify(raw))!;
+    expect(migrated.schemaVersion).toBe(SCHEMA_VERSION);
+    // TRUE, not false: an old file comes from a school that works the way the
+    // flag describes, and reading it the other way would hand that school back
+    // the advice it cannot act on.
+    expect(migrated.settings.fixedClassWeek).toBe(true);
+    expect(migrated.settings.schoolName).toBe('Baba Kursu');
+  });
+
+  it('yazılmış bir değer olduğu gibi okunuyor, iki yönde de', () => {
+    for (const said of [true, false]) {
+      const raw = JSON.parse(JSON.stringify(sampleState()));
+      raw.settings.fixedClassWeek = said;
+      expect(parseState(JSON.stringify(raw))!.settings.fixedClassWeek).toBe(said);
+    }
+  });
+
+  it('boolean olmayan bir değer SABİTe düşüyor, throw etmiyor', () => {
+    // asFlag's whole contract: a hand-edited or half-written file answers with
+    // the fallback rather than with an exception (coerce.ts).
+    for (const junk of [null, 'evet', 0, 1, {}]) {
+      const raw = JSON.parse(JSON.stringify(sampleState()));
+      raw.settings.fixedClassWeek = junk;
+      expect(parseState(JSON.stringify(raw))!.settings.fixedClassWeek).toBe(true);
+    }
+  });
+});
+
 describe('parseState — v13 → v14: boşluk (pencere) kuralları', () => {
   it("eksik alanlar 0 ve 'off'a düşüyor, ötekiler dokunulmadan geçiyor", () => {
     const raw = JSON.parse(JSON.stringify(sampleState()));

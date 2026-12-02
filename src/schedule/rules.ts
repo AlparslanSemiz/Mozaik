@@ -145,9 +145,12 @@ export function lessonDayCount(
   day: number,
   hourCount: number,
 ): number {
+  // Hoisted: activePlacements() is a linear `programs.find()`, and this loop is
+  // in the solver's inner loop by way of limitBreaches().
+  const placements = activePlacements(d);
   let n = 0;
   for (let h = 0; h < hourCount; h++) {
-    if (activePlacements(d)[placementKey(lesson.classId, day, h)] === lesson.id) n++;
+    if (placements[placementKey(lesson.classId, day, h)] === lesson.id) n++;
   }
   return n;
 }

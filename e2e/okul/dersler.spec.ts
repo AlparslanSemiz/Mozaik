@@ -18,6 +18,8 @@ import {
   openWithSample,
   mainList,
   open,
+  loadWorld,
+  FIXTURE,
 } from "../helpers";
 
 test.describe("69. Dersler sekmesi", () => {
@@ -320,5 +322,77 @@ test.describe("69. Dersler sekmesi", () => {
       .last()
       .innerText();
     expect(heading.replace("Dersler · ", "")).toBe(strip.trim());
+  });
+});
+
+/**
+ * The screen where hours are TYPED was the only one that consulted no capacity
+ * at all: 40 weekly hours could be entered for a teacher who is open 15 and
+ * nothing on the page moved. Three places say it now, and none of them refuses
+ * the number — availability is often painted after the lessons are in, so a
+ * gate here would reject correct data.
+ */
+test.describe("70. Dersler — müsaitliğinden fazla ders", () => {
+  /** MÇ is open for 2 hours of the week and already carries 4. */
+  const OVER = {
+    ...FIXTURE,
+    unavailable: {
+      "oMC|0|2": 1,
+      "oMC|0|3": 1,
+      "oMC|1|0": 1,
+      "oMC|1|1": 1,
+      "oMC|1|2": 1,
+      "oMC|1|3": 1,
+    },
+  };
+
+  test("sağdaki ray satırı yükü açığa karşı sayıyor ve kırmızıya dönüyor", async ({
+    page,
+  }) => {
+    await loadWorld(page, OVER, "Dersler");
+    await openLessons(page, "teacher");
+    const count = page.locator('.entity[data-id="oMC"] .entity-count').last();
+    await expect(count).toHaveText(/^4\/2/);
+    await expect(count).toHaveAttribute("data-level", "impossible");
+    await expect(count).toContainText("⚠");
+  });
+
+  test("ekleme formu ders GİRİLİRKEN ne olacağını söylüyor, ama Ekle'yi engellemiyor", async ({
+    page,
+  }) => {
+    await loadWorld(page, OVER, "Dersler");
+    await openLessons(page, "all");
+
+    // Scoped to the form: the filter strip below carries a chip group called
+    // "Sınıf" too, and `getByLabel` would find both (pitfall 74).
+    const form = page.locator(".add-panel");
+    const notice = form.locator(".error-box, .warn-box");
+    await form.getByLabel("Sınıf", { exact: true }).selectOption("s510");
+    await form.getByLabel("Öğretmen", { exact: true }).selectOption("oMC");
+
+    // 4 already taught + 3 more against 2 open hours.
+    await form.getByLabel("Haftalık saat").fill("3");
+    await expect(notice).toContainText("MÇ");
+    await expect(notice).toContainText("2 saat açık");
+    await expect(notice).toContainText("7 saat olur");
+    // Said, not forbidden.
+    await expect(page.getByRole("button", { name: "Ekle", exact: true })).toBeEnabled();
+  });
+
+  test("kapasiteyi aşan dersin kendi satırı işaretli ve kimin aştığını söylüyor", async ({
+    page,
+  }) => {
+    await loadWorld(page, OVER, "Dersler");
+    await openLessons(page, "all");
+    const cell = mainList(page).locator('tbody td[data-level="impossible"]').first();
+    await expect(cell).toBeVisible();
+    await expect(cell).toHaveAttribute("title", /MÇ.*4 saat ders yüklenmiş.*2 saat açık/);
+  });
+
+  test("kapasitesi yeten bir okulda hiçbiri çıkmıyor", async ({ page }) => {
+    await loadWorld(page, FIXTURE, "Dersler");
+    await openLessons(page, "all");
+    await expect(mainList(page).locator('tbody td[data-level]')).toHaveCount(0);
+    await expect(page.locator(".add-panel .error-box")).toHaveCount(0);
   });
 });

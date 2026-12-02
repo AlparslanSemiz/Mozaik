@@ -8,8 +8,11 @@ import { useMemo } from 'react';
 import {
   Lightbulb,
   TriangleAlert,
+  Wrench,
 } from 'lucide-react';
 import { health } from '../../schedule/feasibility';
+import { buildIndex } from '../../constraints';
+import { pendingLessons } from '../../schedule/remedies';
 import type { CheckView } from '../../view/toolState';
 import { KIND_ICON } from '../common/steps';
 import { useT } from '../T';
@@ -23,6 +26,9 @@ import type { RibbonProps } from './props';
 export default function CheckRibbon({ ui, state }: Pick<RibbonProps, 'ui' | 'state'>) {
   const t = useT();
   const status = useMemo(() => health(state), [state]);
+  // Only the COUNT here. The suggestions themselves cost a blocker() sweep
+  // per lesson and the strip is redrawn on every keystroke in every tab.
+  const stuck = useMemo(() => pendingLessons(state, buildIndex(state)).length, [state]);
 
     // Kontrol used to have no strip at all, on the argument that it is a report
     // you read and there is nothing to do to it. That was true of its CONTENT
@@ -47,6 +53,19 @@ export default function CheckRibbon({ ui, state }: Pick<RibbonProps, 'ui' | 'sta
         label: t('Sorunlar ({n})', { n: sorunlar }),
         icon: <TriangleAlert {...ICON} />,
         title: sorunlar === 0 ? t('Sorun yok') : t('Çözülmesi gereken satırlar'),
+      },
+      {
+        // Beside the Advisor and deliberately not folded into it: the Advisor
+        // says "this looks odd in your data", this says "change this and the
+        // week closes". aSc keeps Doğrulama and Danışman as two buttons for
+        // the same reason (docs/ASC.md).
+        id: 'remedies',
+        label: t('Çözüm önerileri ({n})', { n: stuck }),
+        icon: <Wrench {...ICON} />,
+        title:
+          stuck === 0
+            ? t('Havuzda bekleyen ders yok')
+            : t('Havuzda kalan dersleri programa sokmak için ne değiştirilebilir'),
       },
       {
         id: 'advisor',

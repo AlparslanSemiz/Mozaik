@@ -25,7 +25,10 @@ import {
 } from '../constraints';
 import { t } from '../i18n';
 import type { Index, PlacedBlock } from '../constraints';
-import { commonestBlock, lessonName } from './feasibility';
+import { commonestBlock, lessonName, shortfalls } from './feasibility';
+import type { Shortfall } from './feasibility';
+import { createRepair, splitBlocks } from './repair';
+import type { Repair } from './repair';
 import { lessonLimit, limitFor, ruleActive, ruleLevel } from './rules';
 import { activePinned, activePlacements, replaceActiveGrid } from '../state/programs';
 import type { Id, Lesson, State } from '../types';
@@ -43,9 +46,26 @@ export interface SolverOptions {
 
 const DEFAULTS: SolverOptions = {
   keepPlaced: true,
-  budgetMs: 15_000,
+  budgetMs: 30_000,
   exclusions: { teacherIds: [], classIds: [], dayNames: [] },
 };
+
+/**
+ * How much of the budget the PLACING pass may have before the REPAIR pass takes
+ * over (repair.ts). Not a tuning knob picked by feel — measured on my father's
+ * school, which is the shape that needs it:
+ *
+ *   placing alone, 15 s      334 / 348
+ *   repair alone,   5 s      342 / 348
+ *
+ * Placing is what gets a sensible week up quickly and it is what spreads the
+ * days; repair is what closes a saturated one. Past its own stall the placing
+ * pass only re-proves the same wall, so it hands over early.
+ */
+const PLACING_SHARE = 0.4;
+
+/** Repair iterations between two glances at the clock. ~3 ms of work. */
+const REPAIR_CHUNK = 400;
 
 /**
  * How many nodes may pass without the grid getting any better before the search
@@ -88,6 +108,13 @@ export interface SolverResult extends SolverProgress {
    */
   state: State;
   stuck: StuckLesson[];
+  /**
+   * Hours that fit nowhere AT ALL, worst first, and empty when everything that
+   * is missing is merely missing. "I could not find it" and "it cannot exist"
+   * are different sentences, and only the second one tells the reader to go and
+   * change the school rather than press the button again.
+   */
+  impossible: Shortfall[];
 }
 
 export interface Solver {
@@ -675,6 +702,10 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
     // The stuck report is read off the BEST assignment, not off wherever the
     // search stopped — that is the grid the user is about to look at.
     const finalIx = buildIndex(state);
+    // Hours that fit NOWHERE, computed once. A lesson in an over-loaded class
+    // is not a lesson the search fumbled, and it must not be reported as one.
+    const impossible = shortfalls(base);
+    const shortById = new Map(impossible.map((row) => [row.id, row]));
     const stuck: StuckLesson[] = [];
     for (const lesson of base.lessons) {
       if (lessonExcluded(lesson, opts.exclusions)) continue;
@@ -694,17 +725,30 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
           ? 0
           : list.reduce((sum, x) => sum + x.need * x.block, 0) + list[0]!.placedAtStart;
       const capped = list.some((x) => x.askedBlocks > x.need) && fits > 0;
+      // The class itself is over-booked: no search anywhere can fix that, so
+      // the sentence names the arithmetic rather than whatever cell was busy.
+      const short = shortById.get(lesson.classId);
 
       stuck.push({
         lessonId: lesson.id,
         name: lessonName(finalIx, lesson.id),
         missing,
-        reason: capped
+        reason: short
           ? t(
-              'haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor',
-              { istenen: lesson.weeklyHours, olabilen: fits },
+              '{sinif} sınıfının haftada {acik} saati açık ama {yuk} saat dersi var: {fark} saat hiçbir dizilişe sığmaz',
+              {
+                sinif: short.name,
+                acik: short.capacity,
+                yuk: short.load,
+                fark: short.missing,
+              },
             )
-          : commonestBlock(state, finalIx, lesson.id).reason,
+          : capped
+            ? t(
+                'haftada {istenen} saat isteniyor, açık saatler ve kurallar en fazla {olabilen} saat veriyor',
+                { istenen: lesson.weeklyHours, olabilen: fits },
+              )
+            : commonestBlock(state, finalIx, lesson.id).reason,
       });
     }
     stuck.sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name, 'tr'));
@@ -725,7 +769,53 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
       elapsedMs,
       excludedBlocks,
       stuck,
+      impossible: stuck.length === 0 ? [] : impossible,
     };
+  }
+
+  // ---- phase two: repair ---------------------------------------------------
+  //
+  // The placing pass above gives a lesson up FOREVER when it stalls (`reseed`),
+  // which on a saturated week means it hands back a grid with holes it could
+  // have filled by moving something. This second pass is allowed to move: see
+  // repair.ts for the numbers that made it necessary.
+  let repair: Repair | null = null;
+  /** Homeless blocks when repair took over, so progress can show what it gained. */
+  let repairStartMissing = 0;
+
+  /** Freezes the best grid found so far and hands it to the repair pass. */
+  function beginRepair(): void {
+    for (const key of Object.keys(placements)) delete placements[key];
+    Object.assign(placements, bestPlacements);
+    ix = buildIndex(work);
+    repair = createRepair(work, placements, ix, splitBlocks(work, ix, opts.exclusions), {
+      seed: 1,
+      exclusions: opts.exclusions,
+    });
+    repairStartMissing = repair.stats().missingBlocks;
+  }
+
+  /**
+   * Takes the repair pass's best grid as the run's answer.
+   *
+   * `bestBlocks` is COUNTED off that grid rather than carried over: repair may
+   * move a block the placing pass had already put down, so the running counter
+   * above no longer describes what is on the week.
+   */
+  function harvest(): void {
+    const active = repair;
+    if (active === null) return;
+    const grid = active.best();
+    const settled: State = replaceActiveGrid(base, { placements: grid });
+    let owed = 0;
+    for (const lesson of base.lessons) {
+      if (lessonExcluded(lesson, opts.exclusions)) continue;
+      owed += pendingBlocks(settled, lesson).length;
+    }
+    const placed = Math.max(0, totalBlocks - owed);
+    if (placed < bestBlocks) return;
+    bestBlocks = placed;
+    bestPlacements = grid;
   }
 
   return {
@@ -735,18 +825,37 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
       const stop = (phase: SolverPhase | null): SolverResult | null => {
         elapsedMs += performance.now() - t0;
         if (phase === null) return null;
+        if (phase !== 'cancelled') harvest();
         finished = report(phase);
         return finished;
       };
 
       for (;;) {
+        if (repair !== null) {
+          if (performance.now() - t0 >= sliceMs) return stop(null);
+          if (elapsedMs + (performance.now() - t0) >= opts.budgetMs) return stop('stuck');
+          // `nodes` stays the PLACING pass's counter: a repair iteration is not
+          // a search node, and solver.test.ts reads that number to prove the
+          // ceiling keeps one impossible lesson from drowning the search.
+          if (repair.step(REPAIR_CHUNK)) return stop('stuck');
+          continue;
+        }
+
         if (placedBlocks === placeableBlocks) {
           remember();
-          return stop(placedBlocks === totalBlocks ? 'solved' : 'stuck');
+          if (placedBlocks === totalBlocks) return stop('solved');
+          beginRepair();
+          continue;
         }
 
         if (performance.now() - t0 >= sliceMs) return stop(null);
-        if (elapsedMs + (performance.now() - t0) >= opts.budgetMs) return stop('stuck');
+        const spent = elapsedMs + (performance.now() - t0);
+        if (spent >= opts.budgetMs) return stop('stuck');
+        if (spent >= opts.budgetMs * PLACING_SHARE) {
+          remember();
+          beginRepair();
+          continue;
+        }
 
         nodes++;
         sinceGain++;
@@ -761,7 +870,10 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
           const next = pick();
           // Cannot happen: the loop head already handled "everything placed".
           // Bailing out beats spinning if the counters ever disagree.
-          if (next < 0) return stop('stuck');
+          if (next < 0) {
+            beginRepair();
+            continue;
+          }
           const item = items[next]!;
           frame = {
             item: next,
@@ -809,7 +921,18 @@ export function createSolver(base: State, options?: Partial<SolverOptions>): Sol
     },
 
     progress(): SolverProgress {
-      return { placedBlocks, totalBlocks, nodes, elapsedMs, excludedBlocks };
+      // During repair the working grid goes up AND down as blocks are ejected;
+      // what the bar shows is what the run has actually banked, so the number
+      // never counts backwards while the reader is watching it.
+      const gained =
+        repair === null ? 0 : Math.max(0, repairStartMissing - repair.stats().missingBlocks);
+      return {
+        placedBlocks: Math.min(totalBlocks, bestBlocks + gained),
+        totalBlocks,
+        nodes,
+        elapsedMs,
+        excludedBlocks,
+      };
     },
 
     cancel(): SolverResult {

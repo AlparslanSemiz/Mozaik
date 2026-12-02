@@ -12,7 +12,9 @@ import { answerDialog, chooseEntity, openSettings, openWithSample, placedHours }
 /** Runs it and waits for the verdict line. */
 async function autoFill(page: Page) {
   await page.getByRole('button', { name: /^Otomatik diz/ }).click();
-  await expect(page.locator('.reason-bar.ok, .reason-bar.bad')).toBeVisible({ timeout: 30_000 });
+  // 60 s, not 30: the solver's own budget is 30 s (solver.ts DEFAULTS), so a
+  // 30 s wait is a flake by construction on anything that spends it.
+  await expect(page.locator('.reason-bar.ok, .reason-bar.bad')).toBeVisible({ timeout: 60_000 });
 }
 
 test.describe('22. Otomatik dizme', () => {
@@ -44,10 +46,19 @@ test.describe('22. Otomatik dizme', () => {
     await expect(page.locator('table.grid .card')).toHaveCount(placed);
   });
 
-  test('elle konmuş ders yerinde kalıyor', async ({ page }) => {
+  /**
+   * The contract CHANGED here, on purpose (user decision, 2026-09-05).
+   *
+   * "Otomatik diz" used to touch nothing that was already on the grid, and this
+   * test measured that. It cannot any more: a saturated week only closes if what
+   * is already down can step aside, which is the whole of repair.ts. So the
+   * promise moved to where it can actually be kept — a PIN holds a cell, and
+   * nothing else does. An unpinned card may end up somewhere else; what it may
+   * never do is fall off the week.
+   */
+  test('SABİTLENMİŞ kart tam yerinde kalıyor', async ({ page }) => {
     await openWithSample(page);
 
-    // Put one lesson down by hand, remember where.
     const { dragAndDrop } = await import('../helpers');
     const spot = await dragAndDrop(page);
     const cell = page.locator(
@@ -56,8 +67,33 @@ test.describe('22. Otomatik dizme', () => {
     const before = await cell.textContent();
     expect(before).not.toBeNull();
 
+    // Pin it: one click on the pin that sits on the card.
+    await cell.locator('~ .card-pin, .card-pin').first().click({ force: true });
+    await expect(page.locator(
+      `td[data-row="${spot.row}"][data-day="${spot.day}"][data-hour="${spot.hour}"] .card-pin[aria-pressed="true"]`,
+    )).toHaveCount(1);
+
     await autoFill(page);
     await expect(cell).toHaveText(before!);
+  });
+
+  test('sabitlenmemiş elle konmuş ders ızgarada KALIYOR (yeri değişebilir)', async ({ page }) => {
+    await openWithSample(page);
+
+    const { dragAndDrop } = await import('../helpers');
+    const spot = await dragAndDrop(page);
+    const before = await page
+      .locator(`td[data-row="${spot.row}"][data-day="${spot.day}"][data-hour="${spot.hour}"] .card`)
+      .textContent();
+    expect(before).not.toBeNull();
+
+    const hoursBefore = await placedHours(page);
+    await autoFill(page);
+
+    // It is still taught: the week has at least as many hours as before, and a
+    // card with that text is still somewhere on the grid.
+    expect(await placedHours(page)).toBeGreaterThanOrEqual(hoursBefore);
+    await expect(page.locator('table.grid .card', { hasText: before!.trim() }).first()).toBeVisible();
   });
 
   test('"Baştan diz" önce soruyor, sonra baştan diziyor', async ({ page }) => {

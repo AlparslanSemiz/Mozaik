@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import type { RuleLevel, RuleName } from '../../types';
 import { buildIndex } from '../../constraints';
-import { updateLimits, updateRules } from '../../entities';
+import { updateLimits, updateRules, updateSettings } from '../../entities';
 import { findViolations } from '../../schedule/rules';
 import type { PanelProps } from '../common/props';
 import { paletteColor } from '../../palette';
@@ -158,6 +158,36 @@ export default function Rules({ state, change }: PanelProps) {
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Not a rule with a number, so it is not a row in the table above: it
+            does not refuse a drop and it does not warn. It decides what the
+            ADVICE is allowed to propose, which is why it lives on the screen
+            that owns what the tool may and may not insist on. */}
+        <div className="panel">
+          <h2>{t('Sınıfların haftası')}</h2>
+          <p className="hint">
+            <T k="Sınıfa fazladan saat açılabiliyor mu. **Müsaitlik** ekranı iki durumda da düzenlenir." />
+          </p>
+          <div className="form-row" role="group" aria-label={t('Sınıfların haftası')}>
+            <button
+              className="btn"
+              aria-pressed={state.settings.fixedClassWeek}
+              onClick={() => change((d) => updateSettings(d, { fixedClassWeek: true }))}
+              title={t('Bir sınıf binada yalnız o saatlerde: çözüm önerileri sınıf saati açmayı teklif etmez')}
+            >{t('Sabit')}</button>
+            <button
+              className="btn"
+              aria-pressed={!state.settings.fixedClassWeek}
+              onClick={() => change((d) => updateSettings(d, { fixedClassWeek: false }))}
+              title={t('Sınıfa saat eklenebilir: çözüm önerileri kapalı bir sınıf saatini açmayı da teklif eder')}
+            >{t('Değiştirilebilir')}</button>
+          </div>
+          <p className="hint">
+            {state.settings.fixedClassWeek
+              ? t('Bir kart girmiyorsa öneriler öğretmen, derslik, kural ve ders saatine bakar.')
+              : t('Öneriler kapalı bir sınıf saatini açmayı da teklif eder.')}
+          </p>
         </div>
 
         {/* The other half of "two-layer limits": these numbers are the school's

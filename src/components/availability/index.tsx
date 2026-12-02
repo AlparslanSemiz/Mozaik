@@ -13,6 +13,7 @@ import type React from "react";
 import { sharedPeriods } from "../../schedule/bell";
 import { paletteColor } from "../../palette";
 import { KIND_ICON } from "../common/steps";
+import LoadCount from "../common/LoadCount";
 import { buildIndex, closedConflicts, closedKey } from "../../constraints";
 import type { Id, State } from "../../types";
 import {
@@ -421,10 +422,9 @@ export default function Availability({ state,
                   />
                 )}
                 <span className="entity-name">{x.label}</span>
-                <span className="entity-count">
-                  {x.open}/{x.load}
-                  {x.open < x.load && " ⚠"}
-                </span>
+                {/* Load first, open second, and both spelled out in the
+                    title: "15/15" alone never said which was which. */}
+                <LoadCount load={x.load} open={x.open} />
               </button>
             ))}
           </div>
@@ -441,9 +441,11 @@ export default function Availability({ state,
           </div>
 
           <p className={open < selected.load ? "error-box" : "hint"}>
+            {/* Same pair as the rows above it, and therefore the same ORDER:
+                one screen cannot read one pair two ways round. */}
             <T
-              k="**{kim}**: {acik} saat açık, {yuk} saat ders yüklenmiş."
-              vars={{ kim: selected.short, acik: open, yuk: selected.load }}
+              k="**{kim}**: {yuk} saat ders yüklenmiş, {acik} saat açık."
+              vars={{ kim: selected.short, yuk: selected.load, acik: open }}
             />
             {open < selected.load &&
               ` ${t('{n} saat fazla, bu program dizilemez.', { n: selected.load - open })}`}

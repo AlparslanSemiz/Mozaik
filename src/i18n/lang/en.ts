@@ -192,8 +192,15 @@ const EN: Sozluk = {
   ", {n} tanesi {kim} üzerinde": ", {n} of them on {kim}",
   "Müsaitlik girebilmek için **Okul** sekmesinden en az bir {ne} eklemeniz gerekiyor.":
     "To enter availability you need at least one {ne} from the **School** tab.",
-  "**{kim}**: {acik} saat açık, {yuk} saat ders yüklenmiş.":
-    "**{kim}**: {acik} hours open, {yuk} hours of lessons loaded.",
+  "**{kim}**: {yuk} saat ders yüklenmiş, {acik} saat açık.":
+    "**{kim}**: {yuk} hours of lessons loaded, {acik} hours open.",
+  "{yuk} saat ders yüklenmiş, {acik} saat açık.":
+    "{yuk} hours of lessons loaded, {acik} hours open.",
+  "Zor olacak.": "It will be tight.",
+  "{kim}: {acik} saat açık, bu ders eklenince {yuk} saat olur.":
+    "{kim}: {acik} hours open; adding this lesson makes it {yuk}.",
+  "{kim}: {acik} saat açık, {yuk} saat ders yüklenmiş.":
+    "{kim}: {acik} hours open, {yuk} hours of lessons loaded.",
   "**Kapattığınız saatlerde yerleşmiş {n} ders var{kimde}.** Hiçbiri silinmedi. **Program** sekmesinde kırmızı çerçeveyle, **Kontrol** sekmesinde tek tek listeleniyor.":
     "**{n} placed {n:lesson sits|lessons sit} in hours you have closed{kimde}.** None was deleted. They are outlined in red in the **Timetable** tab and listed one by one in **Check**.",
 
@@ -405,8 +412,14 @@ const EN: Sozluk = {
   "Program araçları": "Timetable tools",
   Durdur: "Stop",
   "Havuzda bekleyen ders yok": "No lesson is waiting in the tray",
-  "Havuzdaki dersleri kurallara uyarak yerleştirir":
-    "Places the lessons in the tray while obeying the rules",
+  "Havuzdaki dersleri yerleştirir; gerekirse sabitlenmemiş dersleri kaydırır":
+    "Places the lessons in the tray, moving unpinned ones out of the way if it has to",
+  "{fark} saat hiçbir dizilişe sığmaz: {kim} için {acik} saat açık, {yuk} saat ders var.":
+    "{fark} hours fit nowhere at all: {kim} has {acik} hours open and {yuk} hours of lessons.",
+  " (ve {n} liste daha)":
+    " (and {n} more list|s)",
+  "{sinif} sınıfının haftada {acik} saati açık ama {yuk} saat dersi var: {fark} saat hiçbir dizilişe sığmaz":
+    "class {sinif} has {acik} hours open a week but {yuk} hours of lessons: {fark} hours fit nowhere at all",
   "Otomatik diz ({n})": "Fill automatically ({n})",
   "Dizilmiş programı silip baştan dizer":
     "Clears the timetable and lays it out from scratch",
@@ -1412,6 +1425,92 @@ const EN: Sozluk = {
     "What is inside: every plan's rooms, teachers, classes, lessons, placed timetable, name and draft mark. Preferences belonging to this computer, such as the theme, and the session backups are not included.",
   "İşareti kaldırılan şey kâğıda basılmaz.":
     "Anything unticked is left off the paper.",
+
+  // ------------------------------- 2026-09-05 · çözüm önerileri (remedies)
+  "{gun} {saat}": "{gun} {saat}",
+  "{ne_zaman} saatini açın: {kimler}":
+    "Open {ne_zaman} for: {kimler}",
+  "{derslik} dersliğinin {ne_zaman} saatini açın":
+    "Open {ne_zaman} for room {derslik}",
+  "{ders} için günde en fazla {eski} olan sınırı {yeni} yapın":
+    "Raise this lesson's own daily cap for {ders} from {eski} to {yeni}",
+  "{ders} dersini {kim} öğretmene verin":
+    "Give {ders} to {kim}",
+  "{sinif} sınıfının haftası dolu: {acik} saat açık, {yuk} saat ders var.":
+    "Class {sinif}'s week is full: {acik} hours open, {yuk} hours of lessons.",
+  "Sınıf müsaitliği sabit sayılıyor, o yüzden saat açmak önerilmiyor. Ayarlar → Kurallar.":
+    "Class availability counts as fixed, so opening an hour is not suggested. Settings → Rules.",
+  "{kim} için {acik} saat açık, {yuk} saat ders var: kenara çekilecek saat yok.":
+    "{kim} has {acik} hours open and {yuk} hours of lessons: nothing can be moved aside.",
+  "Sınıfların haftası":
+    "The classes' week",
+  "Sınıfa fazladan saat açılabiliyor mu. **Müsaitlik** ekranı iki durumda da düzenlenir.":
+    "Can a class be given extra hours. The **Availability** screen stays editable either way.",
+  "Bir sınıf binada yalnız o saatlerde: çözüm önerileri sınıf saati açmayı teklif etmez":
+    "A class is in the building for those hours only: the advice never offers to open a class hour",
+  "Sınıfa saat eklenebilir: çözüm önerileri kapalı bir sınıf saatini açmayı da teklif eder":
+    "Hours can be added to a class: the advice may also offer to open a closed class hour",
+  "Değiştirilebilir":
+    "Can change",
+  "Bir kart girmiyorsa öneriler öğretmen, derslik, kural ve ders saatine bakar.":
+    "When a card will not go in, the advice looks at teachers, rooms, rules and lesson hours.",
+  "Öneriler kapalı bir sınıf saatini açmayı da teklif eder.":
+    "The advice may also offer to open a closed class hour.",
+  "{sinif} sınıfının {ne_zaman} saatini açın": "Open {ne_zaman} for class {sinif}",
+  "{kim} için {ne_zaman} saatini açın": "Open {ne_zaman} for {kim}",
+  "Aynı dersten günde en fazla kuralını Engelle yerine Uyar yapın":
+    "Set the daily same-lesson limit to Warn instead of Block",
+  "Kural bütün okulda gevşer: uyarır ama artık engellemez.":
+    "The rule loosens across the whole school: it warns but no longer blocks.",
+  "{kim} için günde en fazla {eski} olan sınırı {yeni} yapın":
+    "Raise {kim}'s daily limit from {eski} to {yeni}",
+  "{kim} için art arda en fazla {eski} olan sınırı {yeni} yapın":
+    "Raise {kim}'s back-to-back limit from {eski} to {yeni}",
+  "{boy} saatlik bloğu tek saatlere bölün": "Split the {boy}-hour block into single hours",
+  "Ders artık art arda görülmez.": "The lesson will no longer be taught back to back.",
+  "{oneri} (o gün {n} saatten herhangi biri olur)":
+    "{oneri} (any of {n} hours that day will do)",
+  "{ders} dersini {eski} saatten {yeni} saate indirin":
+    "Cut {ders} from {eski} hours to {yeni}",
+  "{kim} için {n} saat açık ama {yuk} saat ders var: {fark} saat hiçbir dizilişe sığmaz. Bu değişiklik yerleşen saati artırmaz, sığmayan {fark} saati listeden kaldırır.":
+    "{kim} has {n} open {n:hour|hours} but {yuk} taught: {fark} fit into no timetable at all. This change does not place more hours, it removes the {fark} that were never going to fit.",
+  "Uygula": "Apply",
+  "Uygulandı: {oneri}. Ctrl+Z ile geri alabilirsiniz.":
+    "Applied: {oneri}. Ctrl+Z undoes it.",
+  "{ders} niçin girmiyor?": "Why will {ders} not fit?",
+  "{n} saati yerleşmemiş. Sebep: {sebep}":
+    "{n} {n:hour is|hours are} unplaced. Reason: {sebep}",
+  "Bu dersin bütün saatleri yerleşmiş.": "Every hour of this lesson is placed.",
+  "{n} yeni yer açar": "Opens {n} new {n:slot|slots}",
+  "Yerleşen saati artırmaz": "Does not place more hours",
+  "Bu değişikliği geçici olarak deneyip sonucu söyler; hiçbir şey değişmez":
+    "Tries this change on a copy and reports the result; nothing is altered",
+  "Deneniyor…": "Trying…",
+  "Dene": "Try it",
+  "Denendi: {onceki} blok yerine {sonraki} blok yerleşir.":
+    "Tried: {sonraki} blocks would be placed instead of {onceki}.",
+  "Denendi: yerleşen blok sayısı değişmedi ({onceki}).":
+    "Tried: the number of placed blocks did not change ({onceki}).",
+  "Dene {n} saniyelik kısa bir arama yapar, bu yüzden bir tahmindir.":
+    "Try it runs a short {n}-second search, so it is an estimate.",
+  "Tek bir değişiklikle açılacak bir yer bulunamadı. **Kontrol** sekmesindeki **Çözüm önerileri** bütün haftaya bakar.":
+    "No single change opens a slot for this one. **Suggested fixes** in the **Check** tab looks at the whole week.",
+  "Havuzda bekleyen dersler ({n})": "Lessons waiting in the tray ({n})",
+  "Bütün dersler yerleşmiş.": "Every lesson is placed.",
+  "Eksik": "Short by",
+  "Ne yapmalı": "What to do",
+  "Hiç payı olmayanlar ({n})": "No room to spare ({n})",
+  "Bunların açık saati dersine tam eşit: kenara çekilecek yer kalmıyor.":
+    "Their open hours exactly equal their load: nothing can step aside.",
+  "Bir hata değil: bir dersin yeri ancak başka bir ders kenara çekilince açılıyor, yani çözücünün deneyebileceği diziliş sayısı çok azalıyor.":
+    "Not a mistake: a lesson only gets a slot when another one moves aside, which leaves the solver far fewer arrangements to try.",
+  "Tür": "Kind",
+  "Bir satırdaki **Ne yapmalı** düğmesi, o dersi programa sokmak için neyin değiştirilebileceğini söyler.":
+    "The **What to do** button on a row says what could be changed to get that lesson onto the timetable.",
+  "Çözüm önerileri ({n})": "Suggested fixes ({n})",
+  "Havuzda kalan dersleri programa sokmak için ne değiştirilebilir":
+    "What can be changed to get the leftover lessons onto the timetable",
+  "Niçin girmiyor?": "Why will it not fit?",
 };
 
 registerSozluk("en", EN);

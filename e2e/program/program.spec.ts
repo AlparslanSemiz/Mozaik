@@ -607,6 +607,9 @@ test.describe("3. Izgara — taşıma ve kaldırma", () => {
     const menu = page.locator(".menu");
     await expect(menu.getByRole("menuitem")).toHaveText([
       "Havuza kaldır",
+      // Why the card is in the tray comes FIRST: every item under it assumes
+      // the reader already knows, and this is the one that says.
+      "Niçin girmiyor?",
       "Dersi düzenle",
       "Öğretmeni düzenle",
       "Sınıfı düzenle",

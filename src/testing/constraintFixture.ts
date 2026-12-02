@@ -25,6 +25,7 @@ export function build(): State {
       rules: { ...DEFAULT_RULES },
       subjects: [],
       subjectShorts: {},
+      fixedClassWeek: true,
     },
     rooms: [
       { id: 'dA', name: 'A' },

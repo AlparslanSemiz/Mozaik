@@ -192,8 +192,15 @@ const ES: Sozluk = {
   ", {n} tanesi {kim} üzerinde": ", {n} de ellas en {kim}",
   "Müsaitlik girebilmek için **Okul** sekmesinden en az bir {ne} eklemeniz gerekiyor.":
     "Para introducir disponibilidad necesita al menos {ne} en la pestaña **Escuela**.",
-  "**{kim}**: {acik} saat açık, {yuk} saat ders yüklenmiş.":
-    "**{kim}**: {acik} horas abiertas, {yuk} horas de clase asignadas.",
+  "**{kim}**: {yuk} saat ders yüklenmiş, {acik} saat açık.":
+    "**{kim}**: {yuk} horas de clase asignadas, {acik} horas abiertas.",
+  "{yuk} saat ders yüklenmiş, {acik} saat açık.":
+    "{yuk} horas de clase asignadas, {acik} horas abiertas.",
+  "Zor olacak.": "Va a ser justo.",
+  "{kim}: {acik} saat açık, bu ders eklenince {yuk} saat olur.":
+    "{kim}: {acik} horas abiertas; al añadir esta clase serán {yuk}.",
+  "{kim}: {acik} saat açık, {yuk} saat ders yüklenmiş.":
+    "{kim}: {acik} horas abiertas, {yuk} horas de clase asignadas.",
   "**Kapattığınız saatlerde yerleşmiş {n} ders var{kimde}.** Hiçbiri silinmedi. **Program** sekmesinde kırmızı çerçeveyle, **Kontrol** sekmesinde tek tek listeleniyor.":
     "**{n} {n:clase colocada está|clases colocadas están} en horas que ha cerrado{kimde}.** No se ha borrado ninguna. Están marcadas en rojo en la pestaña **Horario** y listadas una a una en **Revisión**.",
 
@@ -408,8 +415,14 @@ const ES: Sozluk = {
   "Program araçları": "Herramientas del horario",
   Durdur: "Detener",
   "Havuzda bekleyen ders yok": "No hay clases esperando en la bandeja",
-  "Havuzdaki dersleri kurallara uyarak yerleştirir":
-    "Coloca las clases de la bandeja respetando las reglas",
+  "Havuzdaki dersleri yerleştirir; gerekirse sabitlenmemiş dersleri kaydırır":
+    "Coloca las clases de la bandeja y, si hace falta, mueve las no fijadas",
+  "{fark} saat hiçbir dizilişe sığmaz: {kim} için {acik} saat açık, {yuk} saat ders var.":
+    "{fark} horas no caben en ninguna parte: {kim} tiene {acik} horas libres y {yuk} horas de clase.",
+  " (ve {n} liste daha)":
+    " (y {n} lista|s más)",
+  "{sinif} sınıfının haftada {acik} saati açık ama {yuk} saat dersi var: {fark} saat hiçbir dizilişe sığmaz":
+    "la clase {sinif} tiene {acik} horas libres a la semana pero {yuk} horas de clase: {fark} horas no caben en ninguna parte",
   "Otomatik diz ({n})": "Colocar automáticamente ({n})",
   "Dizilmiş programı silip baştan dizer":
     "Borra el horario y lo monta desde cero",
@@ -1428,6 +1441,93 @@ const ES: Sozluk = {
     "Contenido: aulas, profesores, grupos, clases, horario colocado, nombre y marca de borrador de cada plan. No entran las preferencias de este ordenador, como el tema, ni las copias de sesión.",
   "İşareti kaldırılan şey kâğıda basılmaz.":
     "Lo que se desmarca no se imprime.",
+
+  // ------------------------------ 2026-09-05 · çözüm önerileri (soluciones)
+  "{gun} {saat}": "{gun} {saat}",
+  "{ne_zaman} saatini açın: {kimler}":
+    "Abrir {ne_zaman} para: {kimler}",
+  "{derslik} dersliğinin {ne_zaman} saatini açın":
+    "Abrir {ne_zaman} para el aula {derslik}",
+  "{ders} için günde en fazla {eski} olan sınırı {yeni} yapın":
+    "Suba el tope diario propio de {ders} de {eski} a {yeni}",
+  "{ders} dersini {kim} öğretmene verin":
+    "Asigne {ders} a {kim}",
+  "{sinif} sınıfının haftası dolu: {acik} saat açık, {yuk} saat ders var.":
+    "La semana de la clase {sinif} está llena: {acik} horas abiertas, {yuk} horas de clase.",
+  "Sınıf müsaitliği sabit sayılıyor, o yüzden saat açmak önerilmiyor. Ayarlar → Kurallar.":
+    "La disponibilidad de las clases se considera fija, así que no se sugiere abrir horas. Ajustes → Reglas.",
+  "{kim} için {acik} saat açık, {yuk} saat ders var: kenara çekilecek saat yok.":
+    "{kim} tiene {acik} horas abiertas y {yuk} horas de clase: no hay nada que apartar.",
+  "Sınıfların haftası":
+    "La semana de las clases",
+  "Sınıfa fazladan saat açılabiliyor mu. **Müsaitlik** ekranı iki durumda da düzenlenir.":
+    "¿Se le pueden dar horas extra a una clase? La pantalla **Disponibilidad** sigue siendo editable en ambos casos.",
+  "Bir sınıf binada yalnız o saatlerde: çözüm önerileri sınıf saati açmayı teklif etmez":
+    "Una clase está en el edificio solo esas horas: las sugerencias nunca ofrecen abrir una hora de clase",
+  "Sınıfa saat eklenebilir: çözüm önerileri kapalı bir sınıf saatini açmayı da teklif eder":
+    "Se pueden añadir horas a una clase: las sugerencias también pueden ofrecer abrir una hora cerrada",
+  "Değiştirilebilir":
+    "Se puede cambiar",
+  "Bir kart girmiyorsa öneriler öğretmen, derslik, kural ve ders saatine bakar.":
+    "Si una tarjeta no entra, las sugerencias miran profesores, aulas, reglas y horas de clase.",
+  "Öneriler kapalı bir sınıf saatini açmayı da teklif eder.":
+    "Las sugerencias también pueden ofrecer abrir una hora de clase cerrada.",
+  "{sinif} sınıfının {ne_zaman} saatini açın": "Abrir {ne_zaman} para la clase {sinif}",
+  "{kim} için {ne_zaman} saatini açın": "Abrir {ne_zaman} para {kim}",
+  "Aynı dersten günde en fazla kuralını Engelle yerine Uyar yapın":
+    "Poner la regla de misma asignatura por día en Avisar en vez de Bloquear",
+  "Kural bütün okulda gevşer: uyarır ama artık engellemez.":
+    "La regla se relaja en todo el centro: avisa, pero ya no bloquea.",
+  "{kim} için günde en fazla {eski} olan sınırı {yeni} yapın":
+    "Subir el límite diario de {kim} de {eski} a {yeni}",
+  "{kim} için art arda en fazla {eski} olan sınırı {yeni} yapın":
+    "Subir el límite de horas seguidas de {kim} de {eski} a {yeni}",
+  "{boy} saatlik bloğu tek saatlere bölün":
+    "Dividir el bloque de {boy} horas en horas sueltas",
+  "Ders artık art arda görülmez.": "La clase ya no se dará de forma seguida.",
+  "{oneri} (o gün {n} saatten herhangi biri olur)":
+    "{oneri} (vale cualquiera de las {n} horas de ese día)",
+  "{ders} dersini {eski} saatten {yeni} saate indirin":
+    "Reducir {ders} de {eski} horas a {yeni}",
+  "{kim} için {n} saat açık ama {yuk} saat ders var: {fark} saat hiçbir dizilişe sığmaz. Bu değişiklik yerleşen saati artırmaz, sığmayan {fark} saati listeden kaldırır.":
+    "{kim} tiene {n} {n:hora libre|horas libres} pero {yuk} de clase: {fark} no caben en ningún horario. Este cambio no coloca más horas, quita las {fark} que nunca iban a caber.",
+  "Uygula": "Aplicar",
+  "Uygulandı: {oneri}. Ctrl+Z ile geri alabilirsiniz.":
+    "Aplicado: {oneri}. Ctrl+Z lo deshace.",
+  "{ders} niçin girmiyor?": "¿Por qué no cabe {ders}?",
+  "{n} saati yerleşmemiş. Sebep: {sebep}":
+    "{n} {n:hora sin colocar|horas sin colocar}. Motivo: {sebep}",
+  "Bu dersin bütün saatleri yerleşmiş.": "Todas las horas de esta clase están colocadas.",
+  "{n} yeni yer açar": "Abre {n} {n:hueco nuevo|huecos nuevos}",
+  "Yerleşen saati artırmaz": "No coloca más horas",
+  "Bu değişikliği geçici olarak deneyip sonucu söyler; hiçbir şey değişmez":
+    "Prueba el cambio en una copia y dice el resultado; no cambia nada",
+  "Deneniyor…": "Probando…",
+  "Dene": "Probar",
+  "Denendi: {onceki} blok yerine {sonraki} blok yerleşir.":
+    "Probado: se colocarían {sonraki} bloques en vez de {onceki}.",
+  "Denendi: yerleşen blok sayısı değişmedi ({onceki}).":
+    "Probado: el número de bloques colocados no cambió ({onceki}).",
+  "Dene {n} saniyelik kısa bir arama yapar, bu yüzden bir tahmindir.":
+    "Probar hace una búsqueda corta de {n} segundos, así que es una estimación.",
+  "Tek bir değişiklikle açılacak bir yer bulunamadı. **Kontrol** sekmesindeki **Çözüm önerileri** bütün haftaya bakar.":
+    "Ningún cambio por sí solo abre un hueco para esta. **Soluciones propuestas**, en la pestaña **Control**, mira toda la semana.",
+  "Havuzda bekleyen dersler ({n})": "Clases esperando en la bandeja ({n})",
+  "Bütün dersler yerleşmiş.": "Todas las clases están colocadas.",
+  "Eksik": "Faltan",
+  "Ne yapmalı": "Qué hacer",
+  "Hiç payı olmayanlar ({n})": "Sin ningún margen ({n})",
+  "Bunların açık saati dersine tam eşit: kenara çekilecek yer kalmıyor.":
+    "Sus horas libres son exactamente iguales a su carga: nada puede apartarse.",
+  "Bir hata değil: bir dersin yeri ancak başka bir ders kenara çekilince açılıyor, yani çözücünün deneyebileceği diziliş sayısı çok azalıyor.":
+    "No es un error: una clase solo consigue hueco cuando otra se aparta, lo que deja al solucionador muchas menos combinaciones que probar.",
+  "Tür": "Tipo",
+  "Bir satırdaki **Ne yapmalı** düğmesi, o dersi programa sokmak için neyin değiştirilebileceğini söyler.":
+    "El botón **Qué hacer** de una fila dice qué se puede cambiar para meter esa clase en el horario.",
+  "Çözüm önerileri ({n})": "Soluciones propuestas ({n})",
+  "Havuzda kalan dersleri programa sokmak için ne değiştirilebilir":
+    "Qué se puede cambiar para meter en el horario las clases que quedan",
+  "Niçin girmiyor?": "¿Por qué no cabe?",
 };
 
 registerSozluk("es", ES);

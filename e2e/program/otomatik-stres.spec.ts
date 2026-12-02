@@ -1,6 +1,6 @@
-// Real-scale worlds. NOT part of `npm run kontrol` — each run spends the whole
-// 15-second solver budget, and the daily loop must stay fast on a slow machine.
-// Run it with `npm run cozucu`.
+// Real-scale worlds. NOT part of `npm run kontrol` — a hard one spends most of
+// the 30-second solver budget, and the daily loop must stay fast on a slow
+// machine. Run it with `npm run cozucu`.
 //
 // What it is for: docs/STATUS.md carried an open question for months — "what
 // does the solver do when the data is hard?" — because the sample school goes
@@ -16,7 +16,7 @@ import { activePlacements } from '../../src/state/programs';
 import { loadWorld, savedState, settledText } from '../helpers';
 
 /** The budget the app itself uses (solver.ts DEFAULTS). */
-const APP_BUDGET_MS = 15_000;
+const APP_BUDGET_MS = 30_000;
 
 async function autoFill(page: Page): Promise<string> {
   const before = await settledText(page);
@@ -103,6 +103,36 @@ test.describe('39. Otomatik dizme — gerçek ölçekte stres', () => {
     // The number is a floor, not a target: it may only go up.
     expect(placed).toBeGreaterThan(asked / 2);
     expect(placed).toBeGreaterThanOrEqual(241);
+  });
+
+  /**
+   * The world that made repair.ts necessary, and the one number that says so.
+   *
+   * `doygun-hafta` is my father's own school in shape: every class exactly
+   * saturated, one of them two hours over. It is built backwards from a legal
+   * week, so 360 of the 362 hours provably fit and the other two provably do
+   * not — which makes this the rare floor that can be compared to a KNOWN
+   * ceiling instead of to yesterday's number. MEASURED: 360/362, twice, in
+   * about four seconds.
+   */
+  test('doygun haftada tavana çıkıyor, ve sığmayanı sığmaz diye adlandırıyor', async ({ page }) => {
+    const world = HEAVY_WORLDS.find((w) => w.name === 'doygun-hafta')!;
+    await loadWorld(page, world.state);
+    const before = await autoFill(page);
+    const saved = await savedState(page, before);
+
+    const asked = world.state.lessons.reduce((sum, l) => sum + l.weeklyHours, 0);
+    const placed = Object.keys(activePlacements(saved)).length;
+    console.log(`[ölçüm] ${world.name}: ${placed}/${asked} saat yerleşti (tavan ${asked - 2})`);
+
+    // A floor, not a target — but here the ceiling is known, so it is a tight one.
+    expect(placed).toBeGreaterThanOrEqual(asked - 4);
+    expect(placed).toBeLessThanOrEqual(asked - 2);
+
+    // And the bar names the half that cannot exist BEFORE the half it merely
+    // failed to find: told only "could not place", the reader goes looking for
+    // a clash to shuffle, and there is nothing to shuffle.
+    await expect(page.locator('.reason-bar')).toContainText('hiçbir dizilişe sığmaz');
   });
 
   test('çözücünün kendi sayıları — ölçüm, iddia değil', async () => {

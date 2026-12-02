@@ -295,14 +295,14 @@ Sürüm çıkarmak tek komut: `npm run yayinla -- 1.2.0`.
 ```bash
 npm run dev        # geliştirme sunucusu
 npm run tipler     # tsc x2: src (tsconfig.json) + src DIŞI (tsconfig.tools.json)
-npm test           # Vitest — 883 birim testi
+npm test           # Vitest — 936 birim testi
 npm run build      # dist/index.html tek dosya üretir  (asıl teslim)
 npm run build:site # dist-site/ — PWA: tek dosya + manifest + sw.js + simgeler
-npm run test:e2e   # Playwright — derler, sonra 560 E2E testi (file://)
+npm run test:e2e   # Playwright — derler, sonra 567 E2E testi (file://)
 npm run test:site  # site · sunucu · klasör, http üzerinde — 22 test
 npm run kontrol    # hepsi: tipler + birim + derleme + E2E + site + cozucu
 npm run ekran      # iki temada ekran görüntüsü -> test-results/ekran/
-npm run cozucu     # gerçek ölçekli çözücü stresi — 7 test, 34,8 sn (kontrol'ün parçası)
+npm run cozucu     # gerçek ölçekli çözücü stresi — 9 test, 3,2 dk (kontrol'ün parçası)
 npm run patrol     # devriye: her ekranı gezer + tohumlu rastgele gezinme (kontrol'ün parçası DEĞİL)
 npm run sunucu     # yerel sunucu: http://dersprogrami.localhost:7654
 npm run paket      # dist-kurulum/ — babaya giden TEK klasör (Windows)
@@ -497,7 +497,7 @@ Böylece "internet gerekmez" iddiası **grep ile** doğrulanabilir kalır, ve
 
 | Katman | Nerede | Neyi yakalar |
 |---|---|---|
-| Birim | `src/**/*.test.ts` | Kısıt mantığı, cascade silme, ayrıştırma, fizibilite, zil saatleri, kural limitleri, gün taşıma, silme özeti, branş kısaltması, şema göçü, palet ayrımı, branş listesi, kapalı saat çakışması, **exe adaptörü — gerçek `saveInto()` onun üstünde koşar**, **plan kitaplığı, anahtarlar, paket zarfı ve dosya adları**, **otomatik dizme (yasallık, belirlenimcilik, tıkanma), `occupy`/`vacate` eşdeğerliği, 21 dünyalık çözücü matrisi ve denetçinin kendisi**, **bir varlığın kendi haftası ve sayılan gerçekleri, durum özeti, Türkçe katlama/sıralama/süzme**, **haftanın 1+2'lere bölünüşü ve ızgaradan geri OKUNUŞU, v6→v7 göçü**, **iki bloğun TAKASI ve sabitlemenin onu da reddettiği**, **ızgaranın satırları ve `continues`in bir komşuluk değil BLOK SINIRI olduğu**, **tepsinin kartları: blok başına bir kart, süzgeçten önce sayılan total, ve beş sıralamanın üç ayrı ardışıklık değişmezi** |
+| Birim | `src/**/*.test.ts` | Kısıt mantığı, cascade silme, ayrıştırma, fizibilite, zil saatleri, kural limitleri, gün taşıma, silme özeti, branş kısaltması, şema göçü, palet ayrımı, branş listesi, kapalı saat çakışması, **exe adaptörü — gerçek `saveInto()` onun üstünde koşar**, **plan kitaplığı, anahtarlar, paket zarfı ve dosya adları**, **otomatik dizme (yasallık, belirlenimcilik, tıkanma), `occupy`/`vacate` eşdeğerliği, 21 dünyalık çözücü matrisi ve denetçinin kendisi**, **bir varlığın kendi haftası ve sayılan gerçekleri, durum özeti, Türkçe katlama/sıralama/süzme**, **haftanın 1+2'lere bölünüşü ve ızgaradan geri OKUNUŞU, v6→v7 göçü**, **iki bloğun TAKASI ve sabitlemenin onu da reddettiği**, **ızgaranın satırları ve `continues`in bir komşuluk değil BLOK SINIRI olduğu**, **tepsinin kartları: blok başına bir kart, süzgeçten önce sayılan total, ve beş sıralamanın üç ayrı ardışıklık değişmezi**, **ÇÖZÜM ÖNERİLERİ: altı kodun her biri o sebebin TEK sebep olduğu bir dünyada, önerinin gerçekten açtığı, ölçüsü sıfır olan adayın atıldığı ve aynı günün ikizlerinin katlandığı** |
 | Duman | `src/__tests__/App.test.tsx` (jsdom) | Bileşenler çiziliyor mu, sekmeler çöküyor mu |
 | **E2E** | `e2e/<konu>/*.spec.ts` (Playwright, 35 dosya dokuz klasörde, `file://`) | **Davranış:** sürükleme, taşıma, sağ tık, kaydırma, geri-al zinciri, hata yolları, klavye, sekme gezinmesi, plan geçişi, taslaklar, paket gidiş-dönüşü, "veriler nerede" tablosu, otomatik dizme, **ders dağılımı: seçeneklerin saatten türediği, havuzdaki model bloklarının `data-count` ile eksiksiz sayıldığı, bitişik 2+1'in İKİ blok gibi çizildiği ve sağ tıkın doğru parçayı aldığı**, **ilk kullanım satırının bir kez çıkıp bir daha çıkmadığı**, **komut paleti, varlık paneli, listelerde ara/sırala/süz, diyalogların ne SORDUĞU**, **yedi şeridin tek iskeleti, Kontrol'ün süzgeci ve Dersler'in modu**
 (`serit.spec.ts`), **ders girişinin ekseni hatırlaması ve odaklanmış modda
@@ -529,7 +529,7 @@ e2e/
             dört teslim yolunun kendisi: file:// · site · yerel sunucu · exe
   okul/     kurulum · dersler · liste · sira · musaitlik      (listeler)
   program/  program · izgara · kontrol · panel · otomatik ·
-            otomatik-dunyalar · otomatik-stres                (ızgara ve çözücü)
+            otomatik-dunyalar · otomatik-stres · oneri        (ızgara ve çözücü)
   cikti/    yazdir · baski-secenek                            (kâğıt)
   kabuk/    kabuk · serit · gorunum · kayma · hareket ·
             palet · bos-ekran                                 (çerçeve)
@@ -869,11 +869,52 @@ entities/entityInspect.ts       entityWeek · entityFacts. Bir .tsx dosyası
                                 placements gezerse yanlış yerdedir
 testing/entityFixture.ts        SADECE TEST: build() ve school(). worlds.ts'in
                                 deseni — uygulama import etmez, Vite budar
-schedule/solver.ts              otomatik dizme. Kendi kısıt mantığı YOK — blocker()'ı çağırır.
-                                Ders başına EN ÇOK İKİ iş kalemi: biri 2'lik
-                                blokları, biri 1'likleri ister. Aramanın her
-                                sayacı (domain, MRV, ileri kontrol) elindeki
-                                blokların eşit boylu olduğunu varsayar
+schedule/solver.ts              otomatik dizme, İKİ FAZ. Kendi kısıt mantığı
+                                YOK — blocker()'ı çağırır. Ders başına EN ÇOK
+                                İKİ iş kalemi: biri 2'lik blokları, biri
+                                1'likleri ister. Aramanın her sayacı (domain,
+                                MRV, ileri kontrol) elindeki blokların eşit
+                                boylu olduğunu varsayar. Faz A bütçenin
+                                %40'ını alır, kalanı repair.ts'in
+schedule/repair.ts              ONARIM fazı: min-conflicts + ejection. Faz A
+                                tıkanınca bir dersi KALICI terk ediyor
+                                (`reseed`) ve doygun bir haftada bu 18 saati
+                                havuzda bırakıyordu — ÖLÇÜLDÜ, babanın okulu
+                                330/348, tavan 346. Onarım evsiz bir bloğa en
+                                az söktüren hücreyi bulur, oradakileri atar,
+                                onlar da yeniden ev arar. Tohumlu (aynı okul
+                                aynı program), tabu damgalı, ve bulunan EN
+                                DOLU ızgarayı saklar: verildiğinden az saat
+                                geri VEREMEZ. Doluluk tabloları bir İPUCU,
+                                hüküm hâlâ blocker(). Donuk üç şey:
+                                sabitlemeler · kapsam dışı · MAHSUR bloklar
+                                (kapalı saatte kalmış; sökülse geri konamaz,
+                                ilke 6)
+schedule/remedies.ts            NE YAPMALI: bir kartın niçin girmediğini değil,
+                                girmesi için NEYİN DEĞİŞECEĞİNİ söyler — ve
+                                söylediği şey makinenin uygulayabileceği bir
+                                RemedyChange. Kendi kuralını YAZMAZ: applyRemedy
+                                var olan mutator'ları çağırır, yani elle
+                                yapılan değişiklikle buradan yapılan ayrışamaz.
+                                Motorun tamamı iki adım: ÖNER, sonra DOĞRULA —
+                                aday blockerDetail'in kodundan doğar, hüküm
+                                ancak değişiklik bir kopyaya uygulanıp yasal
+                                hücreler yeniden SAYILDIKTAN sonra verilir.
+                                Doğrulama zorunlu çünkü blockerDetail yalnız
+                                İLK engeli döndürüyor: iki sebepli bir hücre
+                                birini kaldırınca hâlâ kapalı. Aday üretimi
+                                found.code'a BAKMAZ (ölçüldü: bakan hâli
+                                babanın dört tıkalı dersinin ikisine hiç öneri
+                                veremedi) — sınıf ve öğretmen aynı hücrede
+                                kapalıysa ikisi TEK öneride birlikte açılır.
+                                Aynı günün ikizleri tek satıra katlanır.
+                                zeroSlack() haftanın kapanmama sebebini sayar
+schedule/useTrial.ts            "Ya şunu yapsaydım": useSolver'ın ikizi, farkı
+                                change() ÇAĞIRMAMASI. Değişikliği bir kopyaya
+                                uygulayıp çözücüyü kısa bir bütçeyle sürer ve
+                                yalnız sayıyı döndürür. Ekrandaki ızgaradan
+                                başlar (keepPlaced), çünkü sorulan soru
+                                "değiştirip yeniden bassam kalanlar girer mi"
 testing/worlds.ts               SADECE TEST: dünya üreteci + illegalBlocks denetçisi.
                                 Uygulama import etmez, Vite budar. Vitest ve
                                 Playwright ikisi de buradan beslenir.
@@ -1024,6 +1065,16 @@ components/common/BlockCounts.tsx
                                 dağılım sayaçları + blockCeiling. İKİ ekran
                                 kullanıyor (Dersler listesi ve LessonEdit), o
                                 yüzden lessons/index.tsx'ten çıktı
+components/overlay/Remedies.tsx  "Niçin girmiyor?" — ve asıl olarak NE
+                                YAPMALI. İKİ kapıdan açılıyor (havuz kartının
+                                sağ tık menüsü ve Kontrol'ün satırı), o yüzden
+                                Inspector'ın deseni: context + Radix Dialog.
+                                ÜÇ düğme çünkü üç ayrı karar (güncelleyicinin
+                                Denetle/İndir/Yeniden başlat'ının aklı):
+                                öneriyi OKUMAK, işe yarayıp yaramadığını
+                                ÖĞRENMEK (Dene — bir kopyada koşar, hiçbir şey
+                                değiştirmez), ve bedelini KABUL etmek (Uygula —
+                                tek geri-al adımı, veri kaybettiren önce sayar)
 components/overlay/Inspector.tsx
                                 varlık paneli. entityWeek/entityFacts'i ÇİZER,
                                 hesaplamaz — ama 2026-08-30'dan beri DÜZENLER
@@ -1212,7 +1263,7 @@ hesabı görüyorsan yanlış yerdedir — kısıt ailesine taşı.
 **Kural:** kısıt ailesinin tamamı (`placement.ts` · `blockerRules.ts` ·
 `pinning.ts` · `swap.ts` · `dropMapping.ts` · `closedConflicts.ts` ·
 `sanitize.ts`), `feasibility.ts`, `import.ts`, `rules.ts`, `bell.ts`,
-`palette.ts`, `solver.ts`, `blocks.ts`, `dragGeometry.ts` içindeki her dışa
+`palette.ts`, `solver.ts`, `repair.ts`, `remedies.ts`, `blocks.ts`, `dragGeometry.ts` içindeki her dışa
 aktarılan fonksiyonun testi olacak. Bu dosyalara test yazmadan özellik
 eklenmez. `parseState.ts` ve `settingsEdit.ts` içindeki `remapDays` de test
 edilir: ilkinden her yedek dosyası geçer, ikincisi gün listesi değişince
@@ -3028,8 +3079,17 @@ adını taşıyamaz.
     **o karar 2026-08-28'de geri alındı.** Okuyanın hükmü "üçü de gereksiz gibi"
     idi ve büyük ölçüde doğruydu: herkesin geldiği panel üçünde de vardı, yani
     iki düğme yalnızca bir şeyleri **kaldırıyordu**. Rapor artık tek sayfa ve
-    şerit süzmüyor, **götürüyor**: `Sorunlar (N) · Öğretmenler · Sınıflar ·
-    Derslikler`, sağ ucunda yine sayılar. Atlama saf DOM
+    şerit süzmüyor, **götürüyor**: `Sorunlar (N) · Çözüm önerileri (N) ·
+    Danışman (N) · Öğretmenler · Sınıflar · Derslikler`, sağ ucunda yine
+    sayılar. **`Çözüm önerileri` Danışman'ın yanında ve ondan AYRI** (2026-09-05):
+    Danışman *"veride şu tuhaf"*, bu *"şunu değiştirirsen kapanır"* diyor —
+    aSc'nin `Doğrulama` ile `Danışman`'ı iki ayrı düğmede tutmasıyla aynı
+    ayrım. O panel iki şeyi de ilk kez söylüyor: **bekleyen dersler**
+    (`unplaceable` DEĞİL — o liste hiç yasal hücresi olmayan dersi istiyor ve
+    babanın verisinde havuz en doluyken bile boş, yani çubuğun *"Ayrıntı:
+    Kontrol sekmesi"*i "yerleşemeyen ders yok" diyen bir ekranı gösteriyordu),
+    ve **payı sıfır varlıklar** — açık saati dersine tam eşit olanlar. Babanın
+    okulunda 18 sınıf orada, ve haftanın kapanmama sebebi tam olarak o. Atlama saf DOM
     (`scrollIntoView`) — `gridChrome.ts`'in deseni, çünkü şerit `<main>`'in
     ÜSTÜNDE ve içine ref uzatamaz; yumuşaklık koda değil **CSS'e** yazılı
     (`scroll-behavior`, `[data-motion]`'a bağlı), yoksa kapatma düğmesi
@@ -3225,7 +3285,9 @@ adını taşıyamaz.
   `removeBlock` (sağ tık · menü · Delete), `dropMap` (üstüne bırakma),
   `solver.ts` (`keepPlaced: false` pinlileri **tohumlar**), ve şeritteki iki
   yıkıcı düğme — `Baştan diz` ile `Programı boşalt` pinli saatleri **saymaz** ve
-  yerinde bırakır. Kilit `State.pinned`'da; hücreye bağlı, derse değil, çünkü
+  yerinde bırakır. **Altıncı yol 2026-09-05'te açıldı ve o da aynı kapıdan
+  geçiyor:** `repair.ts` sabitlenmemiş her bloğu kaldırabilir, sabitlenmişi
+  kaldıramaz (`splitBlocks`'un donuk kümesi). Kilit `State.pinned`'da; hücreye bağlı, derse değil, çünkü
   bir ders birden çok blok hâlinde iner ve kilitlenen bir **karedir**.
   İşaret bir **simge** (sol alt köşe), renk değil: ızgaranın dört rengi zaten
   bırakılabilir / uyarı / engel / kapalı demek.
@@ -3254,6 +3316,23 @@ adını taşıyamaz.
   bakılmadı. İlerleme ve sonuç `.reason-bar`'da: sabit
   yükseklikli, ızgarayı kaydırmıyor, göz zaten oraya alışkın. İlerleme **düz metin**,
   çubuk değil (yasak liste: animasyon). Bütün koşu **tek geri-al adımı**.
+  **`Otomatik diz` ızgarada duranı KAYDIRABİLİR (2026-09-05, kullanıcı
+  kararı).** Eski sözleşme *"yerleşmiş hiçbir şeye dokunmam"*dı ve doygun bir
+  haftayı kapatmayı imkânsız kılıyordu — babanın okulunda 20 sınıfın 19'unda
+  açık saat = ders saati, yani bir bloğun ineceği yer ancak başka bir blok
+  kenara çekilince açılıyor. Dokunulmayan tek şey **sabitleme** (ve kapsam
+  dışı bırakılanlar, ve kapalı saatte mahsur kalmışlar). Onay diyalogu
+  **eklenmedi**: bütün koşu hâlâ tek bir Ctrl+Z adımı.
+  **Bütçe 30 sn** (`solver.ts` `DEFAULTS`) ve `Durdur` her an cevap veriyor;
+  onarımın kendi durağanlık sınırı var, o yüzden kolay bir okul yine
+  saniyeler içinde bitiyor.
+- **Yerleşemeyen ders İKİ ayrı cümleyle anlatılır: "bulamadım" ve "olamaz".**
+  `feasibility.ts`'teki `shortfalls()` yükü kapasitesini aşan öğretmen /
+  sınıf / dersliği veriyor, ve `.reason-bar` onu **önce** yazıyor:
+  *"2 saat hiçbir dizilişe sığmaz: 453 TYT için 15 saat açık, 17 saat ders
+  var."* Gerekçe okuyucunun bir sonraki hamlesi: yalnızca "yerleşemedi" diyen
+  bir cümle onu kaydırılacak bir ders aramaya yollar, ve ortada kaydırılacak
+  bir şey yoktur.
 - Ana ekran aSc'deki gibi: **satır = öğretmen, sütun = 6 gün x 12 saat**, tek geniş
   tablo. **Havuz ALTTA, ve boyu SÜRÜKLENEBİLİR** (`.pool` + `.pool-split`).
   **Havuzda ders başına değil BLOK başına kart** (2026-08-27): `2+1` bir ders

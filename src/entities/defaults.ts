@@ -78,6 +78,10 @@ export function defaultSettings(): Settings {
     // predates the list must not lose the subjects its teachers carry.
     subjects: [],
     subjectShorts: {},
+    // v15. True by default: the one school this tool was written for cannot buy
+    // a class another hour, so advice that says "open one" is advice that
+    // cannot be taken. A school that CAN turns it off in Ayarlar -> Kurallar.
+    fixedClassWeek: true,
   };
 }
 

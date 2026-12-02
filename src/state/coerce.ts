@@ -20,6 +20,14 @@ export const asText = (x: unknown, fallback: string): string =>
 export const asCount = (x: unknown, fallback: number): number =>
   typeof x === 'number' && Number.isFinite(x) ? Math.round(x) : fallback;
 
+/**
+ * A yes/no switch. Anything that is not a boolean — a missing field above all —
+ * is the caller's fallback, so "the file predates this flag" and "the file says
+ * nothing sensible" get the same honest answer.
+ */
+export const asFlag = (x: unknown, fallback: boolean): boolean =>
+  typeof x === 'boolean' ? x : fallback;
+
 /** A limit box: a positive number, or null meaning "use the default". */
 export const asBox = (x: unknown): number | null =>
   typeof x === 'number' && Number.isFinite(x) && x > 0 ? Math.round(x) : null;

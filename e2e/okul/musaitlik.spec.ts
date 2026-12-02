@@ -14,6 +14,8 @@ import {
   tokens,
   rgb,
   contrast,
+  loadWorld,
+  FIXTURE,
 } from "../helpers";
 
 test.describe("10. Müsaitlik çizelgesi", () => {
@@ -307,5 +309,88 @@ test.describe("67. Kapalı saatin işareti", () => {
       return out;
     }, text);
     expect(rgb(color)).toEqual(rgb(asRgb));
+  });
+});
+
+/**
+ * The two numbers on every row of the right rail.
+ *
+ * They were `open/load` for two versions and nothing on the screen said which
+ * was which — "15/15" reads the same either way round, and the sentence
+ * underneath spelled them out in the OTHER order. The order the reader asks
+ * the question in is load first: "kaç saat dersi var, kaç saati açık".
+ */
+test.describe("11. Müsaitlik — yük / açık", () => {
+  /** One class asked for more hours than its week holds. */
+  const OVER = {
+    ...FIXTURE,
+    // 2 days x 4 hours = 8 cells; the class is closed on all of the second day
+    // and on two hours of the first, so 2 open against 4 taught.
+    unavailable: {
+      "s510|0|2": 1,
+      "s510|0|3": 1,
+      "s510|1|0": 1,
+      "s510|1|1": 1,
+      "s510|1|2": 1,
+      "s510|1|3": 1,
+    },
+  };
+
+  test("sayılar YÜK / AÇIK sırasında ve ikisini de adıyla söylüyor", async ({
+    page,
+  }) => {
+    await loadWorld(page, OVER, "Müsaitlik");
+    await page.getByRole("button", { name: "Sınıf", exact: true }).click();
+    const row = page.locator('.entity[data-id="s510"]');
+    // 4 taught, 2 open — and in that order. Reversed it would read "2/4".
+    await expect(row.locator(".entity-count")).toHaveText(/^4\/2/);
+    await expect(row.locator(".entity-count")).toHaveAttribute(
+      "title",
+      /4 saat ders yüklenmiş.*2 saat açık/,
+    );
+  });
+
+  test("kapasiteyi aşan satır KIRMIZI ve rengi tek başına konuşmuyor", async ({
+    page,
+  }) => {
+    await loadWorld(page, OVER, "Müsaitlik");
+    await page.getByRole("button", { name: "Sınıf", exact: true }).click();
+    const count = page.locator('.entity[data-id="s510"] .entity-count');
+    await expect(count).toHaveAttribute("data-level", "impossible");
+
+    // The colour is the functional red, not the muted grey the row ships with.
+    const [painted, bad, muted] = await Promise.all([
+      count.evaluate((el) => getComputedStyle(el).color),
+      page.evaluate(() => {
+        const el = document.createElement("span");
+        el.style.color = "var(--bad)";
+        document.body.appendChild(el);
+        const out = getComputedStyle(el).color;
+        el.remove();
+        return out;
+      }),
+      page.evaluate(() => {
+        const el = document.createElement("span");
+        el.style.color = "var(--muted)";
+        document.body.appendChild(el);
+        const out = getComputedStyle(el).color;
+        el.remove();
+        return out;
+      }),
+    ]);
+    expect(rgb(painted)).toEqual(rgb(bad));
+    expect(rgb(painted)).not.toEqual(rgb(muted));
+
+    // Contract 2: colour never carries a state on its own.
+    await expect(count).toContainText("⚠");
+  });
+
+  test("kapasitesi yeten satırda ne kırmızı var ne işaret", async ({ page }) => {
+    await loadWorld(page, FIXTURE, "Müsaitlik");
+    await page.getByRole("button", { name: "Sınıf", exact: true }).click();
+    const count = page.locator('.entity[data-id="s510"] .entity-count');
+    await expect(count).toHaveText("4/8");
+    await expect(count).toHaveAttribute("data-level", "ok");
+    await expect(count).not.toContainText("⚠");
   });
 });

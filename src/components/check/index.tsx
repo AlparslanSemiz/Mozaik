@@ -4,6 +4,8 @@
 import { useMemo } from 'react';
 import { buildIndex, closedConflicts } from '../../constraints';
 import { buildReport } from '../../schedule/feasibility';
+import { pendingLessons, zeroSlack } from '../../schedule/remedies';
+import { useRemedies } from '../overlay/Remedies';
 import type { ReportRow } from '../../schedule/feasibility';
 import type { Id, State } from '../../types';
 import { activePlacements } from '../../state/programs';
@@ -50,6 +52,103 @@ function Section({
       <p className="hint">{description}</p>
       <CapacityRows rows={rows} empty={empty} problemsFirst colorOf={colorOf} />
     </div>
+  );
+}
+
+/**
+ * "What do I change so the tray empties" — the whole week's answer.
+ *
+ * Two things live here that nothing on screen said before:
+ *
+ *  - the lessons still owing hours. Not `unplaceable` (which needs a lesson to
+ *    have NO legal cell anywhere and is therefore empty exactly when the tray
+ *    is fullest) but every lesson short of its weekly hours;
+ *  - the entities with ZERO slack. My father's school has 18 of them, and that
+ *    single number is why his week will not close: with no spare hour anywhere
+ *    the solver has nothing to move aside. Four different searches stopped at
+ *    the same total, so this is not something a better search fixes.
+ */
+function Remedies({ state }: { state: State }) {
+  const t = useT();
+  const ask = useRemedies();
+  const { stuck, slack } = useMemo(() => {
+    const ix = buildIndex(state);
+    return { stuck: pendingLessons(state, ix), slack: zeroSlack(state) };
+  }, [state]);
+
+  return (
+    <>
+      <div className="panel" id="kontrol-oneriler">
+        <h2>{t('Havuzda bekleyen dersler ({n})', { n: stuck.length })}</h2>
+        {stuck.length === 0 ? (
+          <p className="hint">{t('Bütün dersler yerleşmiş.')}</p>
+        ) : (
+          <>
+            <p className="hint">
+              <T k="Bir satırdaki **Ne yapmalı** düğmesi, o dersi programa sokmak için neyin değiştirilebileceğini söyler." />
+            </p>
+            <div className="stat-scroll">
+              <table className="list">
+                <thead>
+                  <tr>
+                    <th>{t('Ders')}</th>
+                    <th className="w-col-sm">{t('Eksik')}</th>
+                    <th className="w-col-lg" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {stuck.map((row) => (
+                    <tr key={row.lessonId}>
+                      <td>{row.name}</td>
+                      <td>{t('{n} saat', { n: row.missing })}</td>
+                      <td>
+                        <button className="btn" onClick={() => ask(row.lessonId)}>
+                          {t('Ne yapmalı')}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </div>
+
+      {slack.length > 0 && (
+        <div className="panel" id="kontrol-pay">
+          <h2>{t('Hiç payı olmayanlar ({n})', { n: slack.length })}</h2>
+          {/* ONE sentence, and the reasoning goes to `title` — where it is
+              looked FOR rather than read past. */}
+          <p
+            className="hint"
+            title={t(
+              'Bir hata değil: bir dersin yeri ancak başka bir ders kenara çekilince açılıyor, yani çözücünün deneyebileceği diziliş sayısı çok azalıyor.',
+            )}
+          >
+            {t('Bunların açık saati dersine tam eşit: kenara çekilecek yer kalmıyor.')}
+          </p>
+          <div className="stat-scroll">
+            <table className="list">
+              <thead>
+                <tr>
+                  <th>{t('Ad')}</th>
+                  <th className="w-col-lg">{t('Tür')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {slack.map((row) => (
+                  <tr key={row.id}>
+                    <td>{row.name}</td>
+                    <td>{row.kind === 'class' ? t('Sınıf') : t('Öğretmen')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -247,6 +346,14 @@ export default function Check({ state, view }: Props) {
           )}
         </>
       )}
+
+      {/* What to CHANGE so the tray empties. The `problems` view above lists
+          `unplaceable`, which only holds lessons with no legal cell ANYWHERE —
+          on my father's school that list is empty while five hours sit in the
+          tray, so the reason bar's "Ayrıntı: Kontrol sekmesi" used to point at
+          a screen that said "yerleşemeyen ders yok". This is the panel it
+          meant. */}
+      {view === 'remedies' && <Remedies state={state} />}
 
       {/* aSc's "Danışman" (Advisor): data that will not BLOCK a build but is
           worth a second look. Kept apart from the `problems` view above on

@@ -98,12 +98,22 @@ export function blockerDetail(
 
   const dayName = dayLabel(d.settings.days[day]?.name ?? t('{n}. gün', { n: day + 1 }));
 
+  // Hoisted out of the hour loop: activePlacements() is a linear `programs.find()`.
+  const placements = activePlacements(d);
+
   for (let i = 0; i < block; i++) {
     const h = hour + i;
     const hourName = d.settings.hours[h] ?? `${h + 1}`;
 
+    // ONE key per entity per hour. placementKey and closedKey build the SAME
+    // string (`id|day|hour`) and ids are unique across the three lists, so
+    // asking each of them twice was four allocations where two do. The
+    // equality is not assumed, it is measured: keys.test.ts pins it.
+    const classAt = placementKey(group.id, day, h);
+    const teacherAt = teacherKey(teacher.id, day, h);
+
     // 2. Is the class free at that hour
-    const busyLessonId = activePlacements(d)[placementKey(group.id, day, h)];
+    const busyLessonId = placements[classAt];
     if (busyLessonId !== undefined) {
       const other = ix.lessonById.get(busyLessonId);
       const otherSubject = other && ix.teacherById.get(other.teacherId)?.subject;
@@ -119,7 +129,7 @@ export function blockerDetail(
     }
 
     // 3. Is the class itself closed at that hour
-    if (d.unavailable[closedKey(group.id, day, h)] !== undefined) {
+    if (d.unavailable[classAt] !== undefined) {
       return {
         code: 'classClosed',
         message: t('{sinif} sınıfı {gun} {saat} saatinde kapalı', {
@@ -131,7 +141,7 @@ export function blockerDetail(
     }
 
     // 4. Can the teacher come at that hour
-    if (d.unavailable[closedKey(teacher.id, day, h)] !== undefined) {
+    if (d.unavailable[teacherAt] !== undefined) {
       return {
         code: 'teacherClosed',
         message: t('{kim} {gun} {saat} saatinde müsait değil', {
@@ -143,7 +153,7 @@ export function blockerDetail(
     }
 
     // 5. Is the teacher in another class at that hour
-    const busyForTeacher = ix.teacherBusy.get(teacherKey(teacher.id, day, h));
+    const busyForTeacher = ix.teacherBusy.get(teacherAt);
     if (busyForTeacher !== undefined) {
       const other = ix.lessonById.get(busyForTeacher);
       const otherClass = other && ix.classById.get(other.classId);
@@ -160,8 +170,9 @@ export function blockerDetail(
 
     // 6. Is another class sharing the room busy at that hour
     if (group.roomId != null) {
+      const roomAt = closedKey(group.roomId, day, h);
       const roomName = ix.roomById.get(group.roomId)?.name ?? '?';
-      const busyForRoom = ix.roomBusy.get(closedKey(group.roomId, day, h));
+      const busyForRoom = ix.roomBusy.get(roomAt);
       if (busyForRoom !== undefined) {
         const other = ix.lessonById.get(busyForRoom);
         const otherClass = other && ix.classById.get(other.classId);
@@ -177,7 +188,7 @@ export function blockerDetail(
       }
 
       // 7. Is the room closed at that hour
-      if (d.unavailable[closedKey(group.roomId, day, h)] !== undefined) {
+      if (d.unavailable[roomAt] !== undefined) {
         return {
           code: 'roomClosed',
           message: t('{derslik} dersliği {gun} {saat} saatinde kapalı', {

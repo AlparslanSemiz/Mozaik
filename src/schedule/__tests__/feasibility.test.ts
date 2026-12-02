@@ -7,6 +7,7 @@ import {
   commonestBlock,
   health,
   loadStatus,
+  shortfalls,
 } from "../feasibility";
 import { place } from "../../constraints";
 import {
@@ -42,6 +43,7 @@ function build(): State {
       rules: { ...DEFAULT_RULES },
       subjects: [],
       subjectShorts: {},
+      fixedClassWeek: true,
     },
     rooms: [{ id: "dA", name: "A" }],
     teachers: [
@@ -576,3 +578,69 @@ describe("health", () => {
   });
 });
 import { activeProgram, blankProgram } from "../../state/programs";
+
+// --------------------------------------------------------------- shortfalls
+
+describe("shortfalls — HİÇ var olamayan saatler", () => {
+  /** One class, one teacher, one lesson of `hours`, with `closed` hours shut. */
+  function school(hours: number, closed: number) {
+    let d = emptyState();
+    d = addRoom(d, "A");
+    d = addTeacher(d, { name: "Mehmet Çelik", short: "MÇ", subject: "Matematik" });
+    d = addClass(d, "510", d.rooms[0]!.id);
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: hours,
+      blocks: [],
+    });
+    const dayCount = d.settings.days.length;
+    const hourCount = d.settings.hours.length;
+    const cells: { day: number; hour: number }[] = [];
+    for (let day = 0; day < dayCount; day++) {
+      for (let hour = 0; hour < hourCount; hour++) {
+        if (cells.length < closed) cells.push({ day, hour });
+      }
+    }
+    return setAvailability(d, d.classes[0]!.id, cells, true);
+  }
+
+  it("yük kapasiteyi geçmiyorsa liste BOŞ", () => {
+    expect(shortfalls(school(4, 0))).toEqual([]);
+  });
+
+  it("sınıfın açık saati yetmiyorsa eksiği ADIYLA ve SAYIYLA söyler", () => {
+    // 6 gün x 12 saat = 72; 70'i kapalı -> 2 saat açık, 5 saat ders.
+    const d = school(5, 70);
+    const out = shortfalls(d);
+    const klass = out.find((row) => row.name === "510");
+    expect(klass).toEqual({ id: d.classes[0]!.id, name: "510", capacity: 2, load: 5, missing: 3 });
+  });
+
+  it("en büyük eksik BAŞTA", () => {
+    // The teacher is short too (the class's closed hours are not his), so the
+    // list has two rows and the order is what the bar's first sentence uses.
+    const d = school(5, 70);
+    const out = shortfalls(d);
+    expect(out.length).toBeGreaterThan(0);
+    for (let i = 1; i < out.length; i++) {
+      expect(out[i - 1]!.missing).toBeGreaterThanOrEqual(out[i]!.missing);
+    }
+  });
+
+  it("ÖĞRETMENİN kapalı haftası da bir eksiktir", () => {
+    let d = emptyState();
+    d = addRoom(d, "A");
+    d = addTeacher(d, { name: "Ayşe Var", short: "AV", subject: "Fizik" });
+    d = addClass(d, "510", d.rooms[0]!.id);
+    d = addLesson(d, {
+      classId: d.classes[0]!.id,
+      teacherId: d.teachers[0]!.id,
+      weeklyHours: 4,
+      blocks: [],
+    });
+    d = setWholeWeek(d, d.teachers[0]!.id, true);
+    const out = shortfalls(d);
+    expect(out.some((row) => row.name === "Ayşe Var" && row.capacity === 0 && row.missing === 4)).toBe(true);
+  });
+});

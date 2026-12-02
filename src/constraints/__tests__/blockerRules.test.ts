@@ -4,7 +4,7 @@
 import { blocker, blockerDetail, validHours } from '../blockerRules';
 import { buildIndex, place } from '../placement';
 import { sanitize } from '../sanitize';
-import { teacherKey } from '../../keys';
+import { closedKey, placementKey, teacherKey } from '../../keys';
 import type { State } from '../../types';
 import { build, verdict, why, withRule } from '../../testing/constraintFixture';
 
@@ -338,3 +338,26 @@ describe('blockerDetail — sebebin kodu', () => {
 // which refusals it does NOT overrule: everything except the class's own other
 // lesson is about somebody else, and pushing the block in front of you into
 // the pool does not make a busy teacher free.
+
+// ---------------------------------------------------------------- key shapes
+
+describe('anahtar biçimleri', () => {
+  // blockerDetail() builds ONE key per entity per hour and reads it from both
+  // `placements` and `unavailable`. That is only correct while the two builders
+  // agree, and they are two different exported functions in keys.ts. Measured
+  // here rather than assumed: change one format and this goes red, instead of
+  // a class silently never being seen as closed.
+  it('placementKey ile closedKey aynı dizeyi kuruyor', () => {
+    for (const id of ['t1', 'c-42', 'oda|garip', '']) {
+      for (const day of [0, 3, 11]) {
+        for (const hour of [0, 5, 11]) {
+          expect(placementKey(id, day, hour)).toBe(closedKey(id, day, hour));
+        }
+      }
+    }
+  });
+
+  it('teacherKey closedKey ile aynı fonksiyon', () => {
+    expect(teacherKey).toBe(closedKey);
+  });
+});

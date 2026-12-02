@@ -5,6 +5,7 @@ import Commands from "./components/overlay/Commands";
 import { health } from "./schedule/feasibility";
 import { InspectorProvider } from "./components/overlay/Inspector";
 import { LessonEditProvider } from "./components/overlay/LessonEdit";
+import { RemediesProvider } from "./components/overlay/Remedies";
 import { useDialogs } from "./components/overlay/Dialogs";
 import { useToast } from "./components/overlay/Toasts";
 import type React from "react";
@@ -902,6 +903,7 @@ export default function App() {
 
       <InspectorProvider state={state} change={change}>
         <LessonEditProvider state={state} change={change}>
+          <RemediesProvider state={state} change={change}>
           <Commands
             open={paletteOpen}
             setOpen={setPaletteOpen}
@@ -1102,6 +1104,7 @@ export default function App() {
               )}
             </main>
           </div>
+          </RemediesProvider>
         </LessonEditProvider>
       </InspectorProvider>
     </div>

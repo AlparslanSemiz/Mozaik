@@ -8,6 +8,7 @@
 import { sanitize } from '../constraints';
 import {
   asArray,
+  asFlag,
   asBox,
   asCount,
   asGender,
@@ -56,7 +57,7 @@ type StoredState = Partial<State> & {
  * cannot fail a test run. parseState.test.ts now reads one file per version,
  * and one of those tests names no number at all (pitfall 97).
  */
-const READABLE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, SCHEMA_VERSION];
+const READABLE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, SCHEMA_VERSION];
 
 /**
  * Turns outside text into a State. Tolerates broken/missing fields; returns
@@ -94,10 +95,11 @@ function readVersion(raw: Record<string, unknown>): State | null {
 }
 
 /**
- * v3..v14 go through ONE reader: most of them only ADD fields — a v3 file
+ * v3..v15 go through ONE reader: most of them only ADD fields — a v3 file
  * arrives with no subject overrides, a v4 with no class colours and no subject
  * list, a v5 with no gender, a v7 with no second subject, a v10 with no daily
- * limit on the class, a v13 with no gap rules — and v7 is the only one that
+ * limit on the class, a v13 with no gap rules, a v14 with no fixed-class-week
+ * flag — and v7 is the only one that
  * CHANGES one, which `readLessons` handles on its own. Ids, day indexes and
  * therefore `unavailable` / placements carry over untouched in every case.
  */
@@ -131,6 +133,10 @@ function readSettings(raw: Partial<Settings> | undefined): Settings {
     rules: readRules(raw?.rules, blank.rules),
     subjects: asNames(raw?.subjects, defaultSubjects()),
     subjectShorts: asShorts(raw?.subjectShorts),
+    // v15. A pre-v15 file has no field at all, and `true` is the right reading:
+    // it is how the school this tool serves actually works, and the flag only
+    // narrows what the ADVICE proposes — it takes nothing away from the data.
+    fixedClassWeek: asFlag(raw?.fixedClassWeek, true),
   };
 }
 

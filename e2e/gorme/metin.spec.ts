@@ -30,6 +30,18 @@ const ADIMLAR = ['Derslikler', 'Branşlar', 'Öğretmenler', 'Sınıflar'];
 // Dersler is a tab now, and its three modes draw three different screens.
 const DERS_MODLARI = ['Sınıftan', 'Öğretmenden', 'Genel'];
 const BOLUMLER = ['Zil ve günler', 'Kurallar', 'Görünüm', 'Planlar ve yedek', 'Hakkında'];
+// Kontrol's strip CHOOSES THE PAGE, so each of these is a screen of its own —
+// and until 2026-09-05 none of them was ever walked here. `Çözüm önerileri`
+// shipped with a 165-character `.hint` and the whole suite stayed green: a
+// ceiling only holds in the modes the test actually visits (pitfall 103).
+const KONTROL_GORUNUMLERI = [
+  'Sorunlar',
+  'Çözüm önerileri',
+  'Danışman',
+  'Öğretmenler',
+  'Sınıflar',
+  'Derslikler',
+];
 
 test.describe('80. Ekranda okunan metin', () => {
   test('hiçbir ekranda uzun çizgi (—) yok', async ({ page }) => {
@@ -59,6 +71,12 @@ test.describe('80. Ekranda okunan metin', () => {
         for (const mod of DERS_MODLARI) {
           await page.getByRole('button', { name: mod, exact: true }).click();
           await bak(`Dersler → ${mod}`);
+        }
+      }
+      if (sekme === 'Kontrol') {
+        for (const gorunum of KONTROL_GORUNUMLERI) {
+          await page.locator('.ribbon .btn', { hasText: gorunum }).first().click();
+          await bak(`Kontrol → ${gorunum}`);
         }
       }
       if (sekme === 'Ayarlar') {
@@ -122,6 +140,12 @@ test.describe('80. Ekranda okunan metin', () => {
         for (const mod of DERS_MODLARI) {
           await page.getByRole('button', { name: mod, exact: true }).click();
           await bak(`Dersler → ${mod}`);
+        }
+      }
+      if (sekme === 'Kontrol') {
+        for (const gorunum of KONTROL_GORUNUMLERI) {
+          await page.locator('.ribbon .btn', { hasText: gorunum }).first().click();
+          await bak(`Kontrol → ${gorunum}`);
         }
       }
       if (sekme === 'Ayarlar') {

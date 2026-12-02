@@ -172,7 +172,13 @@ export default function ProgramRibbon({ ui, state, change, manageProgram, solver
                 title={
                   pending === 0
                     ? t('Havuzda bekleyen ders yok')
-                    : t('Havuzdaki dersleri kurallara uyarak yerleştirir')
+                    : // Says that it MOVES things, because since the repair pass
+                      // it does: a saturated week only closes if what is already
+                      // down can step aside. Pinned cells never move, which is
+                      // what the pin is for.
+                      t(
+                        'Havuzdaki dersleri yerleştirir; gerekirse sabitlenmemiş dersleri kaydırır',
+                      )
                 }
                 onClick={() => solver.start(state, { keepPlaced: true, exclusions })}
               >

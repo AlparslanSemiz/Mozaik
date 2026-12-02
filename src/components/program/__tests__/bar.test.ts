@@ -45,6 +45,7 @@ const result = (fields: Partial<SolverResult> = {}): SolverResult => ({
   phase: 'solved',
   state: {} as State, // describeBar never reads it
   stuck: [],
+  impossible: [],
   ...fields,
 });
 
@@ -177,6 +178,55 @@ describe('describeBar — bittiğinde', () => {
       t,
     );
     expect(bar.text).toContain('(ve 2 ders daha)');
+  });
+
+  it('SIĞMAYAN saat varsa önce onu söyler, ve aritmetiği yazar', () => {
+    // "Yerleşemedi" ile "sığmaz" aynı cümle değil: ilki okuyanı kaydıracak bir
+    // ders aramaya yollar, ikincisi okula geri yollar. Babanın 453 TYT'si tam
+    // olarak bu: 15 saati açık, 17 saat dersi var.
+    const bar = describeBar(
+      run({
+        result: result({
+          phase: 'stuck',
+          stuck: [stuck()],
+          impossible: [{ id: 's453', name: '453 TYT', capacity: 15, load: 17, missing: 2 }],
+        }),
+      }),
+      'teacher',
+      t,
+    );
+    expect(bar.text).toBe(
+      '2 saat hiçbir dizilişe sığmaz: 453 TYT için 15 saat açık, 17 saat ders var. ' +
+        '12/40 blok yerleşti. 510 · MÇ Matematik: 3 saat yerleşemedi. MÇ Salı 3 saatinde müsait değil.',
+    );
+    expect(bar.level).toBe('bad');
+  });
+
+  it('birden çok sığmayan listede kalanı SAYAR', () => {
+    const bar = describeBar(
+      run({
+        result: result({
+          phase: 'stuck',
+          stuck: [stuck()],
+          impossible: [
+            { id: 's453', name: '453 TYT', capacity: 15, load: 17, missing: 2 },
+            { id: 'oAV', name: 'Ayşe Var', capacity: 10, load: 11, missing: 1 },
+          ],
+        }),
+      }),
+      'teacher',
+      t,
+    );
+    expect(bar.text).toContain('(ve 1 liste daha)');
+  });
+
+  it('sığmayan yoksa o cümle HİÇ çıkmaz', () => {
+    const bar = describeBar(
+      run({ result: result({ phase: 'stuck', stuck: [stuck()] }) }),
+      'teacher',
+      t,
+    );
+    expect(bar.text).not.toContain('sığmaz');
   });
 
   it('koşarken sonuç varsa bile İLERLEME kazanır', () => {

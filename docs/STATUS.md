@@ -1,6 +1,274 @@
 # STATUS — Nerede olduğumuz
 
-Son güncelleme: 2026-09-05 (elli dördüncü oturum: klasörlemenin geri kalanı)
+Son güncelleme: 2026-09-05 (elli altıncı oturum: çözüm önerileri)
+
+---
+
+## Elli altıncı oturum — açık kalan kartı programa sokmak (2026-09-05)
+
+İstek: *"Otomatik diz dizebileceği her şeyi dizsin, hiçbir kart açık kalmasın.
+Kart açık kalıyorsa … o kartların da programa dahil edilip programın da tam
+takır yapılması için çözüm önerileri versin."*
+
+### ÖNCE ÖLÇÜLDÜ, ve teşhis yine değişti (tuzak 101)
+
+Elli beşinci oturum 330 -> 343 yapmış ve "kalan 5 saatin 2'si imkânsız, 3'ü
+bulunamadı" diye yazmıştı. Bu oturum o **3 saati** kovaladı ve bulamadı —
+çünkü orada bulunacak bir şey yok gibi görünüyor. Aynı dosyada dört ayrı arama:
+
+| Yöntem | Sonuç |
+|---|---|
+| Deponun `repair.ts`'i | **343 / 348** |
+| Bağımsız min-conflicts prototipi, tohum 1 · 7 · 42 | **343 · 343 · 343** |
+| Ruin & recreate prototipi, 3 dakika, 520 tur | **343** |
+| Slot başına ikili eşleme (Hall) üst sınırı | 348 — tıkanma **göstermiyor** |
+
+Ve asıl bulgu, geçen turun cümlesini çürüten şey:
+
+```
+Değişiklik yok                              343/348
+453H TYT'ye Cuma 8-9. saatler açıldı        344/348
+453H TYT'nin bir dersi 3 -> 1 saate indi    343/346
+```
+
+**İmkânsız 2 saat düzeltilse bile hafta kapanmıyor.** Yani kalan açık bir
+arama kusuru değil: 20 sınıfın **18'inin payı sıfır** (açık saat = ders saati,
+ölçüldü) ve çözücünün kenara çekecek hiçbir şeyi yok. Hafta ancak **veri
+değişirse** kapanır — bu turun işi o değişikliği isimlendirmek.
+
+### Yapılan
+
+**`src/schedule/remedies.ts` (YENİ, saf, 22 testli).** Bir kartın niçin
+girmediğini değil **ne yapılacağını** söyler, ve söylediği şey makinenin
+uygulayabileceği bir `RemedyChange`. Altı kod: `openClassHour` ·
+`openTeacherHour` · `relaxRule` · `raiseTeacherLimit` · `reshapeBlocks` ·
+`reduceLessonHours`. Kendi kuralını yazmaz: `applyRemedy` var olan
+mutator'ları çağırır (`setAvailability` · `updateLesson` · `updateRules` ·
+`setTeacherLimit`), yani elle yapılan değişiklikle buradan yapılan ayrışamaz.
+
+Motorun tamamı iki adım: **öner, sonra DOĞRULA.** Aday `blockerDetail`'in
+kodundan doğar, ama hüküm ancak değişiklik bir çalışma kopyasına uygulanıp
+yasal hücreler **yeniden sayıldıktan** sonra verilir. Doğrulama olmadan motor
+"şu saati aç" diyor ve açılınca hiçbir şey olmuyor — çünkü `blockerDetail`
+yalnız **ilk** engeli döndürüyor.
+
+**Aday üretimi `found.code`'a BAKMIYOR** ve bu ölçülerek öyle oldu: ilk hâli
+bakıyordu ve babanın dört tıkalı dersinin **ikisi hiç öneri alamadı**. Bir
+hücre sınıfa da öğretmene de kapalıysa tek tarafı açmak bir şey değiştirmiyor;
+şimdi iki taraf **tek öneride birlikte** açılıyor (`openMany`).
+
+**Katlama.** Doğrulanmış öneri sayısı bir derste **53**'e çıktı ve hepsi "aynı
+günün başka bir saatini aç" diyordu. Aynı gün + aynı boy tek satıra iniyor ve
+kaçının işe yaradığını yazıyor: *"(o gün 12 saatten herhangi biri olur)"*.
+Katlamadan sağ kalan, **en çok açan ve onların en erkeni** — çalışmayan bir
+saat ne seçilir ne de sayılır.
+
+**Arayüz iki kapı, üç düğme.** Havuz kartının sağ tık menüsünde
+`Niçin girmiyor?`, Kontrol şeridinde `Çözüm önerileri (N)`.
+`components/overlay/Remedies.tsx` ikisinden de açılıyor (Inspector'ın deseni).
+`Dene` (`schedule/useTrial.ts`) değişikliği bir **kopyaya** uygulayıp çözücüyü
+10 sn koşturur ve sayıyı söyler; hiçbir şey değişmez. `Uygula` **tek geri-al
+adımı**, ve veri kaybettiren öneri önce kırmızı bir onayla ne kaybedileceğini
+sayar.
+
+**Kontrol'deki iki kopukluk kapandı.** (a) Neden çubuğu *"Ayrıntı: Kontrol
+sekmesi"* diyordu ama Kontrol `unplaceable`'ı gösteriyor — o liste
+`anyValid === false` istiyor ve babanın verisinde **boş**, yani çubuk "5 saat
+yerleşemedi" derken Kontrol "yerleşemeyen ders yok" diyordu. Artık bekleyen her
+ders listeleniyor. (b) **Payı sıfır varlıklar** ayrı bir panelde sayılıyor —
+haftanın kapanmama sebebi bu ve bugüne kadar hiçbir ekranda yazmıyordu.
+
+### ÖLÇÜLEN — babanın kendi dosyası, son kod
+
+```
+payı sıfır           18 sınıf · 1 öğretmen
+çözücü               343/348 saat · 22,5 sn   (taban değişmedi)
+planRemedies         23 öneri · 416 ms
+lessonRemedies       ders başına 93-106 ms
+bekleyen 4 dersin    4'ü de öneri alıyor (5 · 5 · 6 · 7 tane)
+Dene ile doğrulanan  431E EA -> 343'ten 345'e  (+2)
+                     412B · 453H×2 -> 344      (+1)
+birim testi          914 -> 936
+E2E                  561 -> 567
+```
+
+### GERİ ALINAN — ve neden yazıldığı
+
+**Ruin & recreate `repair.ts`'e eklendi, ölçüldü, geri alındı.** Plan onu
+"önce öneri, sonra arama" kararının ikinci yarısı olarak istiyordu ve
+beklentisi de yazılıydı. Ölçüm:
+
+| | sonuç | süre |
+|---|---|---|
+| ruin yok | 343/348 | **23,0 sn** |
+| ruin var (`MAX_RUINS 3`) | 343/348 | **30,1 sn** |
+
+Aynı sayı, 7 saniye fazla, üstelik `solver.test.ts`'in "aramayı boğmuyor"
+testini 1371 ms'ye çıkarıp kırmızıya döndürdü (küçük dünyalar artık durmak
+yerine ruin turu harcıyordu). Tuzak 105'in ta kendisi: **aynı sayıyı ölçen bir
+iyileştirme, düzeltme kılığında bir yorumdur.** Kaldırıldı.
+
+### BİR KURAL, HİÇ UĞRANILMAYAN BİR EKRANDA GEÇERSİZDİ
+
+`Çözüm önerileri` paneli **165 karakterlik bir `.hint` ile yayına girdi** ve
+`npm run kontrol` yeşil geçti. Tavan 140 ve `metin.spec.ts` onu ölçüyor —
+ölçmediği şey o ekrandı: tarama yedi sekmeyi, Okul'un dört adımını, Dersler'in
+üç modunu ve Ayarlar'ın beş bölümünü geziyordu, ama **Kontrol'ün altı görünümü
+hiç açılmıyordu**. Tuzak 103'ün ta kendisi: bir ayar birden çok modda
+yaşıyorsa, onu ölçen test kusurun yaşayabileceği modda koşmalı.
+
+İki onarım gerekti, çünkü ilki yetmedi:
+
+- `metin.spec.ts`'in iki döngüsü de artık Kontrol'ün altı görünümünü geziyor.
+  Mutasyonla sınandı: her zaman çizilen bir `.hint` uzatılınca kırmızı
+  dönüyor ve suçluyu **adıyla** yazıyor (`Kontrol → Çözüm önerileri [180]`).
+- Ama "payı sıfır" paneli **koşullu**: örnek okulda payı sıfır bir varlık yok,
+  yani panel hiç çizilmiyor ve tarama onu göremiyor (tuzak 41 — bir ölçüm,
+  ölçtüğü şeyi dolduran veriyle yapılır). O yüzden tavan, panelin gerçekten
+  çizildiği yerde de ölçülüyor: `oneri.spec.ts`. 165 karakter geri konarak
+  denendi, kırmızıya döndü.
+
+### AÇIK KALAN
+
+- **343 hâlâ ölçülmüş pratik tavan, ve 346 kanıtlanmadı.** Bu turda dört
+  yöntem daha 343'te durdu. Eşleme üst sınırı (348) bir tıkanma göstermiyor,
+  yani gerçek tavanın nerede olduğu **hâlâ bilinmiyor** — 343 ile 346 arasını
+  kapatan da, imkânsız olduğunu gösteren de bir kanıt yok.
+- **Öneriler tek bir değişikliğe bakıyor.** İki değişikliğin birlikte açacağı
+  yer aranmıyor; `Dene` yalnız seçilen öneriyi ölçüyor.
+- `planRemedies` en kötü 10 dersle sınırlı (`PLAN_LESSON_LIMIT`). Babanın
+  verisinde 4 ders bekliyor, yani sınır henüz hiç bağlamadı.
+
+---
+
+## Elli beşinci oturum — doygun haftayı dizebilmek (2026-09-05)
+
+İstek: *"Ne yapıp ne edip o programı ders kalmayacak şekilde dizmeli. Hiç mi
+hiç dizemiyorsa o zaman ders kalmalı ve uyarı vermeli."* Baba aynı okulu
+Roboders'e ve Mozaik'e girdi; Roboders dizdi, Mozaik 18 saati havuzda bıraktı.
+
+### ÖNCE ÖLÇÜLDÜ, ve teşhis değişti (tuzak 101)
+
+`Belgelerim` → `Ders Programı` → `babamın ders programı.json`, şema 14:
+
+```
+6 gün × 12 saat · 8 derslik · 18 öğretmen · 20 sınıf · 146 ders · 348 saat
+20 sınıfın 19'u TAM DOYGUN: açık saat = ders saati -> hafta birebir kapanmalı
+  453H TYT   açık 15   ders 17   -> 2 saat İMKÂNSIZ
+  433F EA    açık 18   ders 16   -> 2 saat boş kalacak
+derslik darboğazı YOK (19 sınıfın roomId'si null)
+öğretmenlerde yer var (en sıkısı AG: açık 12, yük 12)
+=> TAVAN 346/348
+```
+
+Yani ortada bir veri kusuru yok, bir **tam örtme problemi** var.
+
+> Kanıtı alırken tuzak 24'e bir kez daha düşüldü ve kaydı burada: derlenmiş
+> sayfada `Baştan diz`e basıp **hemen** `localStorage`'ı okumak 327 dönüyor,
+> yani koşudan ÖNCEKİ hâli — otomatik kayıt 400 ms gecikmeli. Okunacak yer
+> ekrandaki ızgara; sayı orada 343. Aynı veride
+üç algoritma ölçüldü:
+
+| Yöntem | Yerleşen |
+|---|---|
+| Açgözlü (en dar domain önce) | 312 / 348 |
+| Çözücü, bu turdan ÖNCE | **330 / 348** |
+| Açgözlü + ejection (onarım) | **343 / 348** — üç tohumda da aynı |
+
+Kayıp aramadaydı: `reseed()` tıkanınca bir dersi **kalıcı olarak** terk ediyor,
+ve tam 12 dersi terk etmişti.
+
+### Yapılan
+
+**`src/schedule/repair.ts` (YENİ, saf, 15 testli).** Min-conflicts + ejection:
+evsiz bir blok en az söktüren hücreyi seçer, oradakileri atar, onlar da yeni ev
+arar. Tohumlu LCG (belirlenimci), tabu damgası, ve bulunan **en dolu** ızgara
+saklanır — pass verildiğinden az saat geri **veremez**. Kısıt mantığını
+yeniden yazmıyor: doluluk tabloları bir **ipucu**, hüküm hâlâ `blocker()`.
+
+Donuk (asla kıpırdamayan) üç şey, üçü de zorunlu:
+- **sabitlemeler** (CLAUDE.md istisna tanımıyor),
+- kapsam dışı bırakılan ders/gün,
+- **mahsur bloklar** — kapalı saatte kalmış olanlar: sökülürse `blocker()` bir
+  daha koymaz, yani ızgaradaki bir ders sessizce havuza düşerdi (ilke 6).
+
+**`solver.ts` iki fazlı.** Yerleştirme bütçenin %40'ını alır, kalanı onarımın.
+Bütçe **15 → 30 sn** (kullanıcı kararı) ama onarımın kendi **durağanlık
+sınırı** var (`6 000 × blok`), o yüzden küçük dünyalar hâlâ 0,3 sn'de duruyor.
+`nodes` yerleştirme fazının sayacı olarak kaldı; onarım yinelemesi bir arama
+düğümü değil.
+
+**Sözleşme bilerek değişti (kullanıcı kararı):** `Otomatik diz` artık
+**sabitlenmemiş** dersleri kaydırabiliyor — doygun bir hafta ancak öyle
+kapanıyor. Düğmenin `title`'ı bunu söylüyor.
+
+**Uyarı dürüstleşti.** `feasibility.ts`'e `shortfalls()` girdi
+(`buildCapacity`'nin satırlarını okur, yeni hesap değil). Çubuk artık
+sığmayanı **önce** ve aritmetiğiyle söylüyor:
+
+```
+2 saat hiçbir dizilişe sığmaz: 453 TYT için 15 saat açık, 17 saat ders var.
+343/348 blok yerleşti. …
+```
+
+Aynı ayrım `StuckLesson.reason`'a da girdi: sınıfı taşkın olan ders artık
+"sınıf dolu" değil "…{fark} saat hiçbir dizilişe sığmaz" diyor.
+
+### ÖLÇÜLEN
+
+```
+babanın okulu        330 -> 343 / 348   (tavan 346; 23,6 sn, 30 sn bütçede)
+  DERLENMİŞ dosyada  343 / 348, 27,1 sn — dist/index.html, file://, gerçek
+                     dosya localStorage'a konup "Baştan diz"e basılarak
+  durum çipi         "12 ders sığmıyor · 18 saat havuzda"
+                  -> "4 ders sığmıyor · 1 uyarı · 5 saat havuzda"
+  kalite             öğretmen deliği 147 (44 gün) -> 132 (38 gün)
+                     sınıf deliği 2 (2 gün), değişmedi
+doygun-hafta         360 / 362 = TAVAN  (4,2 sn; iki koşuda birebir aynı)
+gercek-olcek-kurali  zemin 241 -> 253
+gercek-olcek-sikisik 423/429 blok · gercek-olcek-imkansiz 431/713 blok
+blocker() sıcak yol  655k -> 707k çağrı/sn (boş ızgara, kurallar açık)
+npm run cozucu       34,8 sn -> 3,2 dk   (30 sn bütçe × 5 ağır dünya)
+birim testi          899 -> 914
+```
+
+Onarımın yakınsaması, babanın verisi, tohum 1: 12 714 yinelemede 340,
+153 078'de 342, 1 250 566'da **343** — en uzun verimsiz aralık **685 000**
+yineleme. Durağanlık sınırı (211 blok × 6 000 = 1 266 000) bunun üstünde
+seçildi; altında olsaydı son iki saat atılırdı.
+
+### GERİ ALINAN — ve neden yazıldığı
+
+`blockerDetail`'de `dayName`'i tembelleştirmek (her çağrıda `dayLabel()` +
+`t()` koşuyordu, oysa çağrıların ~%99'u bir cümle kurmuyor). Ölçüldü:
+**hiçbir şey değiştirmedi** (655k ↔ 698k, gürültü). Tuzak 105'in ta kendisi,
+geri alındı. Aynı yerde ölçüyle **kalan** şey başka: `placementKey` ile
+`closedKey` aynı dizeyi kuruyor, yani saat başına dört anahtar kuruluyordu ve
+ikisi yetiyordu — 655k → 707k. Eşitlik varsayılmadı, `blockerRules.test.ts`
+onu çiviliyor.
+
+### MUTASYONLA SINANDI — ve ikisi bedava yeşil çıktı
+
+| Mutasyon | Beklenen | İlk sonuç |
+|---|---|---|
+| sabitleme donuk kümeden çıkarıldı | kırmızı | **yeşil** (davranış testi zayıftı) |
+| mahsur blok donuk kümeden çıkarıldı | kırmızı | kırmızı ✓ |
+| `best()`in "azalma" kapısı kaldırıldı | kırmızı | **yeşil** (dünya çok gevşekti) |
+| `doygun-hafta`nın 2 saatlik taşkını sıfırlandı | kırmızı | kırmızı ✓ |
+
+İki zayıf test yeniden yazıldı: ikisi de artık **sayısı bilinen** bir dünyada
+koşuyor (1 gün × 4 saat, 3'lük tek blok + tekliler), yani yanlış cevap farklı
+görünen bir ızgara değil **farklı bir sayı**. Dördü de sonra kırmızıya döndü.
+
+### AÇIK KALAN
+
+- **346 bir tavan, bir söz değil.** Ne bu onarım ne de bağımsız prototip
+  343'ün üstüne çıkabildi; 346'nın ulaşılabilir olduğu **kanıtlanmadı**.
+  Havuzda kalan 5 saatin **2'si imkânsız**, 3'ü bulunamadı.
+- **30 sn bütçe babanın makinesinde ölçülmedi** (ilke 7). Burada 23,6 sn.
+- `doygun-hafta`nın `gridQuality`'si kötü görünüyor (sınıf deliği 360) ama bu
+  bir çözücü kusuru değil, fixture'ın şekli: sınıflar günde iki saatlik ayrık
+  pencerelerde açık, ve `gapsBetween()` aradaki kapalı saatleri delik sayıyor.
 
 ---
 

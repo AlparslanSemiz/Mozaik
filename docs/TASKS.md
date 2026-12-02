@@ -22,7 +22,9 @@ bitince §10'a taşınır.
 
 <!-- ▼▼▼ BURADAN İTİBAREN YAZ ▼▼▼ -->
 
-Babamın hata fotolarına bak, orada roboderste çalışan ama bizim programda çalışmayan bir program var. babam aynı hocaları aynı dersleri aynı müsaitlikleri girmiş ama bizim ders programı otomatik şekilde hiçbir ders kalmayacak şekilde oluşturamıyor. Bir programı otomatik dizmeye bastığımız vakit. Ne yapıp ne edip o programı ders kalmayacak şekilde dizmeli. Hiç mi hiç dizemiyorsa o zaman ders kalmalı ve uyarı vermeli. Bunu optimize etmeliyiz. Bir sıkıntı var gibi. Babamın ders programı şeklinde belgeler/ders programında mevcut oradan da bakabilirsin.
+Müsaitlikte 15/15 derken ilki var olan ders saati ikincisi açık ders saati olmalı bunlar swap etmeli.
+
+Müsaitlikte gözüksün yanında bir uyarı ya da kırmızılık oluşsun, eğer müsaitlik zamanından fazla ders verilmişse. Aynısı dersler bölümünde eğer müsaitliği yetmeyen şeye müsaitliğinden fazla verirse.
 
 Ayrıca babam kendi bilgisayarındaki program section'unu da attı, oradan bak. Sığdır'da derslerin isimleri sığmıyor ve ... oluyor. Sınıftan kısmında da Sınıfların isimleri aynı şekil ... gözüküyor. Bunları düzeltelim.
 
@@ -30,10 +32,9 @@ Babamın windows'unda uygulamanın belgelerde ders programında değişiklik yap
 
 Ayarlarda nereye kaydedileceği vesaire klasörü bizim seçme imkanımız da olsun.
 
+Sınıfların türü olabilmeli gruplayabilmeliyiz ki onların müsaitliğini kolayca 
 
-
-
-
+Sınıfların müsaitliği değişemez. Yani fazladan müsaitlik açılamaz bizim babamın kursunda o sebeple öneri olarak onlar değil başka şeyler olması lazım niçin girmiyor kısmında.
 
 <!-- ▲▲▲ BURAYA KADAR ▲▲▲ -->
  
@@ -48,7 +49,7 @@ Ayarlarda nereye kaydedileceği vesaire klasörü bizim seçme imkanımız da ol
 | **§2** | **Bölüm 2 — Ayarlar'ın kendi tasarımı** | 10 + 1 madde |
 | **§3** | **Bölüm 3 — Çıktı ailesi**: görsel · PDF · Excel · e-posta/WhatsApp | 7 madde |
 | **§4** | **Bölüm 4 — Tuval ve baskı tasarımı** (aSc kova 1) | 6 madde |
-| **§5** | **Bölüm 5 — Kısıt motoru, çözücü ve Kontrol** | 6 madde, 5 bitti (B5.1·B5.2·B5.4·B5.5·B5.6) |
+| **§5** | **Bölüm 5 — Kısıt motoru, çözücü ve Kontrol** | 8 madde, 7 bitti (B5.1·B5.2·B5.4·B5.5·B5.6·B5.7·B5.8) |
 | **§6** | **Bölüm 6 — Veri modelini büyüten işler** (aSc kova 2–4) | 6 madde |
 | **§7** | **Bölüm 7 — Dağıtım, Windows ve depo** | klasörleme borcu KAPANDI (B7.15-B7.19); kalan maddeler yayın ve makine |
 | **§8** | **Karar bekleyenler** — sende, babada, ve babanın gerçek verisi | 6 + 4 + 11 |
@@ -518,6 +519,82 @@ Tam tablo [ASC.md](ASC.md) → *Karar tablosu*, ayrıntı [PLAN.md](PLAN.md) →
       `e2e/program.spec.ts` ("89. Gün sonunda blok geriye kaydırılır") —
       ikisi de `loadWorld()` ile kurulmuş belirli bir dünyada, tahmine değil
       ölçüme dayanıyor.
+- [x] **B5.7 Çözücüye ONARIM fazı — babanın okulu 330 → 343/348 (2026-09-05,
+      elli beşinci oturum).** Senin satırın: *"Ne yapıp ne edip o programı ders
+      kalmayacak şekilde dizmeli. Hiç mi hiç dizemiyorsa o zaman ders kalmalı
+      ve uyarı vermeli."* Turun ilk işi kod değil **ölçüm** oldu (tuzak 101) ve
+      teşhisi o değiştirdi: veride kusur yok, **hafta doygun**. 20 sınıfın
+      19'unda açık saat = ders saati, yani hafta birebir kapanmak zorunda; 453H
+      TYT'nin 15 açık saati ve 17 saat dersi var, yani **2 saat matematiksel
+      olarak imkânsız** ve tavan 346/348. Aynı veride üç algoritma ölçüldü:
+      açgözlü 312, o günkü çözücü **330**, açgözlü + ejection **343**.
+      Kayıp aramadaydı: `reseed()` tıkanınca dersi **kalıcı** terk ediyor ve
+      tam 12 dersi terk etmişti.
+      **Yazılan:** `src/schedule/repair.ts` — min-conflicts + ejection, tohumlu
+      (belirlenimci), tabu damgalı, ve **verildiğinden az saat geri veremez**.
+      Kısıt mantığını yeniden yazmıyor: doluluk bir **ipucu**, hüküm hâlâ
+      `blocker()`. Üç şey donuk ve üçü de zorunlu — **sabitlemeler**, kapsam
+      dışı bırakılanlar, ve **mahsur bloklar** (kapalı saatte kalmış: sökülse
+      geri konamaz, ilke 6).
+      `solver.ts` iki fazlı: yerleştirme bütçenin %40'ını alıyor, kalanını
+      onarım. Bütçe **15 → 30 sn** (kullanıcı kararı) ve onarımın kendi
+      **durağanlık sınırı** var — küçük dünyalar 0,3 sn'de duruyor, babanınki
+      23,6 sn'de.
+      **Sözleşme değişti (kullanıcı kararı):** `Otomatik diz` artık
+      sabitlenmemiş dersleri kaydırabiliyor; doygun bir hafta ancak öyle
+      kapanıyor. Düğmenin `title`'ı bunu söylüyor, iki E2E sözleşmesi buna
+      göre yeniden yazıldı.
+      **Uyarı dürüstleşti:** `feasibility.ts`'e `shortfalls()` girdi, çubuk
+      artık *"2 saat hiçbir dizilişe sığmaz: 453 TYT için 15 saat açık, 17 saat
+      ders var."* diyor — "bulamadım" ile "olamaz" ayrı cümleler.
+      **Ölçülen:** baba 343/348 (23,6 sn), `doygun-hafta` **360/362 = tavan**
+      (4,2 sn, iki koşuda birebir aynı), `gercek-olcek-kurali` zemini 241 →
+      **253**. Kalite de düzeldi: babanın ızgarasında öğretmen deliği 147 → 132.
+      **Testler:** `repair.test.ts` (15), `worlds.test.ts` +7 (fixture'ın
+      aritmetiği), `feasibility.test.ts` +5, `bar.test.ts` +3, `otomatik*.spec`
+      güncellendi + 1 yeni. Dört mutasyon kapısı da denendi ve **ikisi bedava
+      yeşil çıktı** (tuzak 23) — testler o yüzden yeniden yazıldı.
+      Sıcak yolda bir de ölçüm: `blockerDetail` saat başına iki gereksiz
+      anahtar kuruyordu, tek anahtara indi (655k → 707k çağrı/sn). Aynı turda
+      denenen `dayName` tembelleştirmesi **hiçbir şey ölçmedi ve geri alındı**
+      (tuzak 105).
+- [x] **B5.8 ÇÖZÜM ÖNERİLERİ — açık kalan kartı programa sokmak (2026-09-05,
+      elli altıncı oturum).** Senin satırın: *"Otomatik diz dizebileceği her
+      şeyi dizsin, hiçbir kart açık kalmasın. Kart açık kalıyorsa … o kartların
+      da programa dahil edilip programın da tam takır yapılması için çözüm
+      önerileri versin."*
+      Turun ilk işi yine ölçüm oldu ve **B5.7'nin bir cümlesini çürüttü**: o
+      tur "kalan 5 saatin 3'ü bulunabilir ama bulunamadı" demişti. Dört ayrı
+      arama (deponun onarımı, bağımsız min-conflicts üç tohumda, 3 dakikalık
+      ruin & recreate, ve slot başına Hall eşlemesi) hepsi **343**'te durdu; ve
+      453H'nin imkânsız 2 saati elle düzeltilince bile hafta **344**'te kaldı.
+      Yani kalan açık bir arama kusuru değil: 20 sınıfın **18'inin payı sıfır**
+      ve çözücünün kenara çekecek hiçbir şeyi yok. **Hafta ancak veri
+      değişirse kapanır.**
+      **Yazılan:** `src/schedule/remedies.ts` (saf, 22 test) — altı `RemedyCode`
+      ve makinenin uygulayabildiği bir `RemedyChange`. Kendi kuralını yazmaz,
+      var olan mutator'ları çağırır. Motorun tamamı iki adım: **öner, sonra
+      DOĞRULA** — aday `blockerDetail`'in kodundan doğar, hüküm ancak değişiklik
+      bir kopyaya uygulanıp yasal hücreler yeniden sayıldıktan sonra verilir.
+      Aday üretimi `found.code`'a **bakmıyor** ve bu ölçülerek öyle oldu: ilk
+      hâli bakıyordu ve babanın dört tıkalı dersinin ikisi hiç öneri alamadı.
+      53 doğrulanmış öneri tek satıra **katlanıyor** ("o gün 12 saatten herhangi
+      biri olur").
+      **Arayüz iki kapı, üç düğme:** havuz kartında `Niçin girmiyor?`,
+      Kontrol'de `Çözüm önerileri (N)`; `Dene` bir kopyada 10 sn çözücü
+      koşturup sayıyı söyler, `Uygula` tek geri-al adımı ve veri kaybettiren
+      öneri önce ne kaybedileceğini sayar.
+      **İki kopukluk kapandı:** çubuğun gösterdiği Kontrol paneli artık
+      bekleyen dersleri gerçekten listeliyor (`unplaceable` boş olduğu için
+      "yerleşemeyen ders yok" diyordu), ve **payı sıfır varlıklar** sayılıyor.
+      **Ölçülen:** 343/348 (22,5 sn, taban değişmedi) · `planRemedies` 416 ms ·
+      ders başına 93-106 ms · bekleyen 4 dersin 4'ü de öneri alıyor · `Dene`
+      ile doğrulanan kazanç 431E EA için **343 → 345**.
+      **Geri alınan:** `repair.ts`'e eklenen ruin & recreate — aynı 343, 23,0
+      sn yerine 30,1 sn, üstelik bir solver testini kırıyordu (tuzak 105).
+      **Testler:** `remedies.test.ts` (22, üç mutasyonla sınandı ve ilk hâli
+      **bedava yeşil çıktı** — tuzak 23), `e2e/program/oneri.spec.ts` (6),
+      `program.spec.ts`'in havuz menüsü sözleşmesi güncellendi.
 
 ---
 

@@ -350,6 +350,128 @@ export function buildAdvice(d: State, ix: Index): Advice[] {
   return out;
 }
 
+/** A teacher, class or room that is asked for more hours than it has open. */
+export interface Shortfall {
+  id: Id;
+  name: string;
+  capacity: number;
+  load: number;
+  /** Hours that fit nowhere at all: `load - capacity`. */
+  missing: number;
+}
+
+/**
+ * Hours that CANNOT EXIST, as opposed to hours the solver failed to find.
+ *
+ * The difference is the whole answer to "why is something still in the tray".
+ * My father's own school has 453 TYT with 15 open hours and 17 taught: two of
+ * them fit nowhere, in any timetable, and no amount of searching changes that.
+ * Saying "could not place" there sends the reader hunting for a clash to
+ * shuffle away, and there is nothing to shuffle.
+ *
+ * Read straight off `buildCapacity`, which already computes both numbers for
+ * the Kontrol table — this only names the rows that are over, worst first.
+ */
+export function shortfalls(d: State): Shortfall[] {
+  const capacity = buildCapacity(d);
+  const rows = [...capacity.teachers, ...capacity.classes, ...capacity.rooms];
+  return rows
+    .filter((row) => row.load > row.capacity)
+    .map((row) => ({
+      id: row.id,
+      name: row.name,
+      capacity: row.capacity,
+      load: row.load,
+      missing: row.load - row.capacity,
+    }))
+    .sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name, 'tr'));
+}
+
+/** Where one teacher or class WOULD stand after an edit to a single lesson. */
+export interface LoadCheck {
+  id: Id;
+  name: string;
+  kind: 'teacher' | 'class';
+  /** Hours open in its week. */
+  capacity: number;
+  /** Hours it would be asked for AFTER the edit. */
+  load: number;
+  level: Level;
+}
+
+/**
+ * The capacity ladder answered BEFORE the change is made.
+ *
+ * `buildCapacity` reports where the school stands; this reports where it would
+ * stand, which is the only useful thing to say next to a box somebody is
+ * typing into. Dersler is the one screen where hours are ENTERED and it was
+ * the one screen that consulted no capacity at all: 40 hours could be typed
+ * for a teacher open 15 and nothing on the page moved.
+ *
+ * `lessonId` is the lesson being edited and its current hours drop out of the
+ * sum, so the same call serves both questions — a new lesson simply names no
+ * id and its hours are added on top.
+ *
+ * Two rows at most, never a room: a room's load is the sum of its tenants
+ * (`weeklyLoad`), so pinning a room's overflow on the lesson being typed would
+ * accuse the wrong screen.
+ */
+export function loadAfter(
+  d: State,
+  edit: { classId: Id; teacherId: Id; hours: number; lessonId?: Id },
+): LoadCheck[] {
+  const dayCount = d.settings.days.length;
+  const hourCount = d.settings.hours.length;
+
+  const openOf = (id: Id): number => {
+    let closed = 0;
+    for (let g = 0; g < dayCount; g++) {
+      for (let s = 0; s < hourCount; s++) {
+        if (d.unavailable[closedKey(id, g, s)] !== undefined) closed++;
+      }
+    }
+    return dayCount * hourCount - closed;
+  };
+
+  // The edited lesson is excluded and its NEW hours added back, so raising 4 to
+  // 6 counts as 6 and not as 10.
+  const loadOf = (owns: (lessonClassId: Id, lessonTeacherId: Id) => boolean): number =>
+    d.lessons.reduce(
+      (sum, l) =>
+        l.id === edit.lessonId || !owns(l.classId, l.teacherId) ? sum : sum + l.weeklyHours,
+      edit.hours,
+    );
+
+  const out: LoadCheck[] = [];
+  const teacher = d.teachers.find((x) => x.id === edit.teacherId);
+  if (teacher !== undefined) {
+    const capacity = openOf(teacher.id);
+    const load = loadOf((_c, teacherId) => teacherId === edit.teacherId);
+    out.push({
+      id: teacher.id,
+      name: teacher.short,
+      kind: 'teacher',
+      capacity,
+      load,
+      level: capacityLevel(capacity, load),
+    });
+  }
+  const group = d.classes.find((c) => c.id === edit.classId);
+  if (group !== undefined) {
+    const capacity = openOf(group.id);
+    const load = loadOf((classId) => classId === edit.classId);
+    out.push({
+      id: group.id,
+      name: group.name,
+      kind: 'class',
+      capacity,
+      load,
+      level: capacityLevel(capacity, load),
+    });
+  }
+  return out;
+}
+
 export function buildReport(d: State): Report {
   const ix = buildIndex(d);
   const { teachers, classes, rooms } = buildCapacity(d);

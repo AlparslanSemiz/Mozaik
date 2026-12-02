@@ -32,6 +32,7 @@ import { X } from 'lucide-react';
 import BlockCounts, { blockCeiling } from '../common/BlockCounts';
 import LimitBox from '../common/LimitBox';
 import { paletteColor } from '../../palette';
+import { loadAfter } from '../../schedule/feasibility';
 import {
   hasTwoSubjects,
   lessonSubject,
@@ -104,6 +105,15 @@ function LessonSheet({
   const lesson = lessonId === null ? undefined : state.lessons.find((x) => x.id === lessonId);
   const group = state.classes.find((c) => c.id === lesson?.classId);
   const teacher = state.teachers.find((x) => x.id === lesson?.teacherId);
+  const strain =
+    lesson === undefined
+      ? []
+      : loadAfter(state, {
+          classId: lesson.classId,
+          teacherId: lesson.teacherId,
+          hours: lesson.weeklyHours,
+          lessonId: lesson.id,
+        }).filter((x) => x.level !== 'ok');
 
   /**
    * Move the lesson to another class.
@@ -315,6 +325,28 @@ function LessonSheet({
                   />
                 </dd>
               </dl>
+
+              {/* The same sentence the Dersler form shows while the number is
+                  being typed. This sheet has the identical hours box and had
+                  the identical blind spot. */}
+              {strain.length > 0 && (
+                <p
+                  className={
+                    strain.some((x) => x.level === 'impossible') ? 'error-box' : 'warn-box'
+                  }
+                  role="status"
+                >
+                  {strain
+                    .map((x) =>
+                      t('{kim}: {acik} saat açık, {yuk} saat ders yüklenmiş.', {
+                        kim: x.name,
+                        acik: x.capacity,
+                        yuk: x.load,
+                      }),
+                    )
+                    .join(' ')}
+                </p>
+              )}
 
               <p className="hint">
                 <T k="**Dersler** sekmesinde ders silinebilir, yeni ders eklenebilir." />

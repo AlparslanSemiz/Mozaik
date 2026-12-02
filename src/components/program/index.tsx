@@ -8,7 +8,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
 import * as ContextMenu from "@radix-ui/react-context-menu";
-import { Eye, EyeOff, Pencil, Pin, PinOff, Trash2 } from "lucide-react";
+import { Eye, EyeOff, HelpCircle, Pencil, Pin, PinOff, Trash2 } from "lucide-react";
 import {
   blockAt,
   blockPinned,
@@ -29,6 +29,7 @@ import type { BlockRef, PinScope } from "../../constraints";
 import { useToast } from "../overlay/Toasts";
 import { useInspect } from "../overlay/Inspector";
 import { useLessonEdit } from "../overlay/LessonEdit";
+import { useRemedies } from "../overlay/Remedies";
 import { dayLabel, lessonSubject, subjectKey, subjectLabel, subjectShort } from "../../entities";
 import { compareTr } from "../../lists/listview";
 import { useDrag } from "../../dom/drag";
@@ -87,6 +88,7 @@ function Program({
   const ix = useMemo(() => buildIndex(state), [state]);
   const notify = useToast();
   const editLesson = useLessonEdit();
+  const askRemedies = useRemedies();
   // "öğretmeni düzenleme ve sınıfı düzenlemede her şeyi düzenleyebilelim":
   // the entity sheet is the one that edits an entity, and from a card it is
   // the only way to reach the axis the grid is NOT drawn along.
@@ -850,6 +852,19 @@ function Program({
                 <ContextMenu.Item className="menu-item" disabled>
                   <Trash2 size={15} strokeWidth={2} aria-hidden="true" />
                   {t("Havuza kaldır")}
+                </ContextMenu.Item>
+                {/* First, because it is why the hand came here: a card sits in
+                    the tray because something refused it, and every other item
+                    in this menu assumes you already know what. */}
+                <ContextMenu.Item
+                  className="menu-item"
+                  disabled={poolMenuLesson === undefined}
+                  onSelect={() =>
+                    poolMenuLesson !== undefined && askRemedies(poolMenuLesson.id)
+                  }
+                >
+                  <HelpCircle size={15} strokeWidth={2} aria-hidden="true" />
+                  {t("Niçin girmiyor?")}
                 </ContextMenu.Item>
                 <ContextMenu.Item
                   className="menu-item"

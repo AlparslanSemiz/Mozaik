@@ -71,6 +71,12 @@ export interface WorldSpec {
   placements?: Record<string, Id>;
   limits?: Partial<Limits>;
   rules?: Partial<Rules>;
+  /**
+   * v15, and it defaults to the SHIPPED value rather than to whatever is
+   * convenient here: a world that wants the advice to offer class hours has to
+   * say so, the same way a school would have to.
+   */
+  fixedClassWeek?: boolean;
 }
 
 const WEEKDAYS = ['Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar', 'Pazartesi'];
@@ -139,6 +145,7 @@ export function makeWorld(spec: WorldSpec = {}): State {
       rules: { ...DEFAULT_RULES, ...spec.rules },
       subjects: ['Matematik', 'Fizik'],
       subjectShorts: {},
+      fixedClassWeek: spec.fixedClassWeek ?? true,
     },
     rooms: spec.rooms ?? [{ id: 'dA', name: 'A' }],
     teachers,
@@ -876,6 +883,160 @@ function realScale(ratio: number, cap: number): State {
   return replaceActiveGrid({ ...base, lessons }, { placements: {} });
 }
 
+/**
+ * The shape my father's own school turned out to have, with invented names.
+ *
+ * MEASURED on his file (docs/hata-fotolari): 19 of his 20 classes are EXACTLY
+ * saturated — open hours == taught hours — so the week has to be tiled to the
+ * last cell, and one class is over by two hours that therefore fit NOWHERE.
+ * That is the shape the placing pass alone handles badly (330/348 on the real
+ * file, against a 346 ceiling) and it is the shape this world reproduces.
+ *
+ * BUILT BACKWARDS, from a timetable to a school: a legal week is laid out
+ * first, availability is then closed down to exactly the cells it used, and the
+ * grid is emptied. So a full solution provably EXISTS — the one it was built
+ * from — and a floor assertion about how much gets placed means something.
+ *
+ * The construction is a Latin-square trick and the distinctness is arithmetic,
+ * not luck. The week is 36 two-hour slots; class j is open at slot p when
+ * p ≡ j (mod 4), which is 9 slots, and its teacher there is (j + p) mod 18.
+ * The classes sharing one slot are j, j+4, j+8, j+12, j+16, whose teachers
+ * differ by 4, 8, 12 and 16 mod 18 — never 0 — so no teacher is ever in two
+ * rooms at once. Within one class the same step of 4 walks a 9-long cycle, so
+ * its nine blocks are nine DIFFERENT teachers.
+ */
+function doygunHafta(): State {
+  const DAYS = 6;
+  const HOURS = 12;
+  const CLASSES = 20;
+  const TEACHERS = 18;
+  const SLOTS = (DAYS * HOURS) / 2; // 36 two-hour slots
+
+  const teachers: Teacher[] = Array.from({ length: TEACHERS }, (_, i) => ({
+    id: `o${i}`,
+    name: `Öğretmen ${i + 1}`,
+    short: `Ö${i + 1}`,
+    subject: 'Matematik',
+    subject2: '',
+    gender: '' as Gender,
+    color: i,
+    limits: { ...NO_TEACHER_LIMITS },
+  }));
+
+  const classes: ClassGroup[] = Array.from({ length: CLASSES }, (_, j) => ({
+    id: `s${j}`,
+    name: `${400 + j}`,
+    // No rooms: my father's file has a roomId on exactly one class, so a room
+    // bottleneck is not what makes his week hard and must not be what makes
+    // this one hard either.
+    roomId: null,
+    color: j,
+    maxSameLessonPerDay: null,
+  }));
+
+  // Lay the week out, then read the school off it.
+  const placements: Record<string, Id> = {};
+  const unavailable: Record<string, 1> = {};
+  const hoursOfLesson = new Map<string, number>();
+  const usedByTeacher = new Set<string>();
+
+  for (let p = 0; p < SLOTS; p++) {
+    const day = Math.floor((p * 2) / HOURS);
+    const hour = (p * 2) % HOURS;
+    for (let j = 0; j < CLASSES; j++) {
+      if (j % 4 !== p % 4) continue;
+      const teacher = (j + p) % TEACHERS;
+      const lessonId = `x${j}-${teacher}`;
+      hoursOfLesson.set(lessonId, (hoursOfLesson.get(lessonId) ?? 0) + 2);
+      for (let i = 0; i < 2; i++) {
+        placements[placementKey(`s${j}`, day, hour + i)] = lessonId;
+        usedByTeacher.add(`o${teacher}|${day}|${hour + i}`);
+      }
+    }
+  }
+
+  // Classes: closed everywhere the laid-out week did not use them. This is what
+  // makes every class EXACTLY saturated.
+  for (let j = 0; j < CLASSES; j++) {
+    for (let day = 0; day < DAYS; day++) {
+      for (let hour = 0; hour < HOURS; hour++) {
+        if (placements[placementKey(`s${j}`, day, hour)] === undefined) {
+          unavailable[`s${j}|${day}|${hour}`] = 1;
+        }
+      }
+    }
+  }
+
+  // Teachers keep the hours they teach plus about a third again, so the search
+  // has somewhere to move a block to without the week falling open. The extra
+  // hours are picked by a fixed stride, not at random: the same world every run.
+  for (let t = 0; t < TEACHERS; t++) {
+    let spare = 0;
+    for (let cell = 0; cell < DAYS * HOURS; cell++) {
+      const day = Math.floor(cell / HOURS);
+      const hour = cell % HOURS;
+      const key = `o${t}|${day}|${hour}`;
+      if (usedByTeacher.has(key)) continue;
+      if (spare < 12 && (cell + t) % 5 === 0) {
+        spare++;
+        continue;
+      }
+      unavailable[key] = 1;
+    }
+  }
+
+  const lessons: Lesson[] = [];
+  for (const [id, hours] of hoursOfLesson) {
+    const [classPart, teacherPart] = id.slice(1).split('-');
+    lessons.push({
+      id,
+      classId: `s${classPart}`,
+      teacherId: `o${teacherPart}`,
+      weeklyHours: hours,
+      blocks: Array<number>(hours / 2).fill(2),
+      second: false,
+      maxPerDay: null,
+    });
+  }
+
+  // One class asked for two hours it does not have. This is the whole point:
+  // "could not find it" and "cannot exist" have to come out as different
+  // sentences, and only this half is provable.
+  const overloaded = lessons.find((x) => x.classId === 's0');
+  if (overloaded !== undefined) {
+    overloaded.weeklyHours += 2;
+    overloaded.blocks = [...overloaded.blocks, 2];
+  }
+
+  const state: State = {
+    schemaVersion: SCHEMA_VERSION,
+    settings: {
+      schoolName: 'Doygun Hafta',
+      days: Array.from({ length: DAYS }, (_, i) => ({
+        name: WEEKDAYS[i % WEEKDAYS.length] ?? `Gün ${i + 1}`,
+        longBreakAfter: 0,
+      })),
+      hours: hourNames(HOURS),
+      bell: { ...DEFAULT_BELL },
+      limits: { ...DEFAULT_LIMITS },
+      rules: { ...DEFAULT_RULES },
+      fixedClassWeek: true,
+      subjects: ['Matematik'],
+      subjectShorts: {},
+    },
+    rooms: [],
+    teachers,
+    classes,
+    lessons,
+    unavailable,
+    programs: [blankProgram()],
+    activeProgramId: 'program-1',
+  };
+
+  // Handed over EMPTY: the timetable above was scaffolding, not an answer.
+  return replaceActiveGrid(state, { placements: {}, pinned: {} });
+}
+
 function withRules(d: State, limits: Partial<Limits>, rules: Partial<Rules>): State {
   return {
     ...d,
@@ -1049,6 +1210,15 @@ export const WORLDS: SolverWorld[] = [
     // The sentence a lesson gets when the week simply cannot hold it: the
     // ceiling, not "the class is busy" — there is nothing to move out of the way.
     want: { solved: false, reasonLike: /en fazla \d+ saat veriyor/ },
+  },
+  {
+    name: 'doygun-hafta',
+    note: 'Babanın okulunun ŞEKLİ: her sınıf birebir doygun, biri 2 saat taşkın.',
+    heavy: true,
+    state: doygunHafta(),
+    // Two hours cannot exist, so this can never say "solved" — and the sentence
+    // has to say WHICH half it is talking about.
+    want: { solved: false, reasonLike: /hiçbir dizilişe sığmaz/ },
   },
 ];
 

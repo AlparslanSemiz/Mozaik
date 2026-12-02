@@ -81,6 +81,29 @@ export function describeBar(
     done.stuck.length > 1
       ? t(" (ve {n} ders daha)", { n: done.stuck.length - 1 })
       : "";
+
+  // Hours that CANNOT EXIST come first, and they name the arithmetic. Told only
+  // that a lesson "could not be placed", the reader goes looking for a clash to
+  // shuffle away; there is nothing to shuffle when a class has 15 open hours
+  // and 17 taught. The rest of the sentence is unchanged: what is missing, and
+  // where to read the detail.
+  const short = done.impossible[0];
+  const cannotFit =
+    short === undefined
+      ? ""
+      : t(
+          "{fark} saat hiçbir dizilişe sığmaz: {kim} için {acik} saat açık, {yuk} saat ders var.",
+          {
+            fark: short.missing,
+            kim: short.name,
+            acik: short.capacity,
+            yuk: short.load,
+          },
+        ) +
+        (done.impossible.length > 1
+          ? t(" (ve {n} liste daha)", { n: done.impossible.length - 1 })
+          : "") +
+        " ";
   const head =
     done.phase === "cancelled"
       ? t("Durduruldu. {yerlesen}/{toplam} blok yerleşti.", {
@@ -92,13 +115,15 @@ export function describeBar(
           toplam: done.totalBlocks,
         });
   return {
-    text: t("{bas} {ders}: {saat} saat yerleşemedi. {sebep}{digerleri}.", {
-      bas: head,
-      ders: worst.name,
-      saat: worst.missing,
-      sebep: worst.reason,
-      digerleri: others,
-    }),
+    text:
+      cannotFit +
+      t("{bas} {ders}: {saat} saat yerleşemedi. {sebep}{digerleri}.", {
+        bas: head,
+        ders: worst.name,
+        saat: worst.missing,
+        sebep: worst.reason,
+        digerleri: others,
+      }),
     level: done.phase === "cancelled" ? "warn" : "bad",
   };
 }

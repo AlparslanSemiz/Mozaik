@@ -282,3 +282,69 @@ describe('closeWeek / closeHours', () => {
   });
 });
 import { activeProgram } from '../../state/programs';
+
+// A fixture that quietly loosens turns every assertion built on it into a free
+// pass (pitfall 23). `doygun-hafta` exists to be EXACTLY saturated with two
+// impossible hours on top; if either half drifts, the floor in
+// otomatik-stres.spec.ts would still be green and would mean nothing.
+describe('doygun-hafta — dünyanın ARİTMETİĞİ', () => {
+  const world = WORLDS.find((w) => w.name === 'doygun-hafta')!.state;
+  const cells = world.settings.days.length * world.settings.hours.length;
+
+  const openOf = (id: string): number => {
+    let open = 0;
+    for (let day = 0; day < world.settings.days.length; day++) {
+      for (let hour = 0; hour < world.settings.hours.length; hour++) {
+        if (world.unavailable[`${id}|${day}|${hour}`] === undefined) open++;
+      }
+    }
+    return open;
+  };
+  const loadOf = (classId: string): number =>
+    world.lessons.filter((x) => x.classId === classId).reduce((n, x) => n + x.weeklyHours, 0);
+
+  it('boş ızgarayla geliyor', () => {
+    expect(Object.keys(activeProgram(world).placements)).toHaveLength(0);
+  });
+
+  it('BİR sınıf taşkın, tam 2 saat', () => {
+    const over = world.classes.filter((c) => loadOf(c.id) > openOf(c.id));
+    expect(over).toHaveLength(1);
+    expect(loadOf(over[0]!.id) - openOf(over[0]!.id)).toBe(2);
+  });
+
+  it('ÖTEKİ her sınıf birebir doygun: açık saat = ders saati', () => {
+    const over = world.classes.filter((c) => loadOf(c.id) > openOf(c.id))[0]!;
+    for (const group of world.classes) {
+      if (group.id === over.id) continue;
+      expect([group.name, loadOf(group.id)]).toEqual([group.name, openOf(group.id)]);
+    }
+  });
+
+  it('öğretmenin YERİ var, yoksa darboğaz sınıfta olmazdı', () => {
+    for (const teacher of world.teachers) {
+      const load = world.lessons
+        .filter((x) => x.teacherId === teacher.id)
+        .reduce((n, x) => n + x.weeklyHours, 0);
+      expect(openOf(teacher.id)).toBeGreaterThan(load);
+    }
+  });
+
+  it('ölçek gerçek: 20 sınıf, 18 öğretmen, 6x12 hafta', () => {
+    expect(world.classes).toHaveLength(20);
+    expect(world.teachers).toHaveLength(18);
+    expect(cells).toBe(72);
+  });
+
+  it('derslik darboğazı YOK — zorluk sınıfın doygunluğundan geliyor', () => {
+    expect(world.rooms).toEqual([]);
+    expect(world.classes.every((c) => c.roomId === null)).toBe(true);
+  });
+
+  it('tavan 360, istenen 362', () => {
+    const asked = world.lessons.reduce((n, x) => n + x.weeklyHours, 0);
+    const open = world.classes.reduce((n, c) => n + openOf(c.id), 0);
+    expect(asked).toBe(362);
+    expect(open).toBe(360);
+  });
+});

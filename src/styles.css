@@ -4337,6 +4337,28 @@ table.sheet-lessons select.transfer-pick {
   color: inherit;
 }
 
+/* Over capacity: this entity is asked for more hours than its week holds, so
+   no arrangement of anything can work. Specificity 0,2,0 beats both rules
+   above it, `aria-current` included — a row does not stop being impossible
+   because the cursor is on it (pitfall 40). The glyph in the markup carries
+   the same state without colour, because colour alone may not (contract 2). */
+.entity .entity-count[data-level="impossible"] {
+  color: var(--bad);
+}
+
+/* A lesson whose teacher or class is over capacity. The tint sits on the CELL
+   and the input keeps its own border, so nothing about the control's size
+   changes — a state that moves a measurement moves its neighbours with it
+   (pitfall 94). The cell's `title` carries the same fact in words. */
+table.list td[data-level="impossible"] {
+  background: var(--bad-bg);
+}
+
+table.list td[data-level="impossible"] input {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
 /* ------------------------------------------------------------ availability */
 
 /* Row = day, column = lesson — the same way round as aSc's "Time off" window,
@@ -5369,6 +5391,60 @@ table.availability.heat td.closed {
   font-weight: 600;
   letter-spacing: var(--ls-tighter);
   line-height: var(--lh-head);
+}
+
+/* The suggestion list: one card per idea, and each one carries its own two
+   buttons. They are stacked rather than tabulated because the three lines of a
+   suggestion are a sentence, a measurement and a price — a table would ask the
+   reader to align three things that are not the same kind of thing. */
+.remedy-list {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.remedy {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--space-3);
+  background: var(--paper-sunk);
+}
+
+.remedy-what {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--lh-base);
+}
+
+.remedy-gain {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* The price is the one line that must not read as an aside: every remedy that
+   has one is taking something away. */
+.remedy-cost {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--warn);
+  line-height: var(--lh-base);
+}
+
+.remedy-acts {
+  margin-top: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.remedy-trial {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
 }
 
 .sheet-kind {
