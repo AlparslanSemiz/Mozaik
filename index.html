@@ -1,0 +1,356 @@
+<!doctype html>
+<!--
+  What the OLD addresses serve (BUILD.md, "Alan adına geçiş"): the program lives
+  at cizelge.asders.net. With no program kept in this browser the reader is sent
+  there; with one, a plain redirect would leave it behind on this origin, so the
+  page stays and offers the move the program itself knows (platform/storage/
+  move.ts: the same three messages, origins spelled out) or one file with all of
+  them. Nothing here deletes a program.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!-- ad: ASDers Çizelge -->
+    <title>ASDers Çizelge</title>
+    <style>
+      body {
+        font: 1.25rem/1.5 system-ui, sans-serif;
+        margin: 3rem auto;
+        max-width: 40rem;
+        padding: 0 1rem;
+        color: #1b1f2a;
+        background: #f4f5f7;
+      }
+      a {
+        color: #2e4ba8;
+        font-weight: 600;
+      }
+      button {
+        font: inherit;
+        padding: 0.5rem 1rem;
+        margin: 0.5rem 0.5rem 0 0;
+        border-radius: 0.5rem;
+        border: 1px solid #2e4ba8;
+        background: #2e4ba8;
+        color: #fff;
+        cursor: pointer;
+      }
+      button.ikincil {
+        background: #fff;
+        color: #2e4ba8;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="yonlen">ASDers Çizelge artık burada değil. Yeni adresi: <a href="https://cizelge.asders.net/">https://cizelge.asders.net/</a></p>
+    <div id="tasi" hidden>
+      <p>
+        <b>ASDers Çizelge yeni adresine taşındı:</b>
+        <a href="https://cizelge.asders.net/">https://cizelge.asders.net/</a>.
+        <span id="programVar" hidden
+          >Programlarınız bu tarayıcıda burada duruyor. Oraya götürmek için
+          <b>Programları taşı</b> düğmesine basın; burada da kalırlar.</span
+        >
+        <span id="kopyaVar" hidden
+          >Bu tarayıcıda açık program yok, ama silinen ya da eski hâlleri burada duruyor. Gerekirse
+          bir dosyaya koyup yeni adreste açın.</span
+        >
+      </p>
+      <button id="tasiDugme" hidden>Programları taşı</button>
+      <button id="dosyaDugme" class="ikincil" hidden>Bütün programları dosyaya koy</button>
+      <button id="kopyaDugme" class="ikincil" hidden>Silinenleri ve eski hâlleri dosyaya koy</button>
+      <p id="durum" role="status"></p>
+      <button id="hamDugme" class="ikincil" hidden>Açılamayan kaydı indir</button>
+    </div>
+    <script>
+      (function () {
+        var YENI = 'https://cizelge.asders.net';
+        var TAG = 'mozaik-tasima';
+
+        function git() {
+          location.replace(YENI + '/');
+        }
+        // Why the new address did not take everything (move.ts, `neden`).
+        var NEDEN = {
+          kilitli: 'Deneme ya da lisans süresi bitmiş: programlar yeni adrese eklenmedi.',
+          depo: 'Yeni adresin deposu dolu ya da kapalı: programların hepsi yazılamadı.',
+          okunmadi:
+            'Bazı programlar okunamadığı için (eksik, bozuk ya da daha yeni sürümden) yeni adrese eklenmedi.',
+          baska: 'Yeni adrese yazılamadı. Programın başka bir penceresi açıksa kapatın.',
+        };
+        function soyle(metin) {
+          document.getElementById('durum').textContent = metin;
+        }
+
+        // The plans on this origin, read the way the program's library is laid
+        // out (DATA.md, "Depolama anahtarları"): plan "1" under the historical
+        // key, the others under ders-programi-plan-<id>. Like the program's own
+        // start (pure/io/library.ts, `adoptOrphans`), a plan that is stored but
+        // in no row of a broken or emptied list is put back, not left behind.
+        // Stored plans that are not JSON are not in the file: named, and their
+        // text is offered as it is.
+        var atlanan = [];
+        var alinan = 0;
+
+        function anahtarlar(kalip) {
+          var out = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var m = kalip.exec(localStorage.key(i));
+            if (m) out.push(m);
+          }
+          return out.sort(function (a, b) {
+            return a[0] < b[0] ? -1 : 1;
+          });
+        }
+        function oku(text) {
+          try {
+            return JSON.parse(text);
+          } catch (e) {
+            return undefined;
+          }
+        }
+        // A school nobody wrote anything into is nothing to carry. The second
+        // four are the lists of the first version's store.
+        function doluMu(state) {
+          return [
+            'teachers', 'classes', 'lessons', 'rooms',
+            'ogretmenler', 'siniflar', 'dersler', 'derslikler',
+          ].some(function (k) {
+            return !!state && Array.isArray(state[k]) && state[k].length > 0;
+          });
+        }
+
+        function liste() {
+          var lib = oku(localStorage.getItem('ders-programi-planlar')) || {};
+          var gorulenId = {};
+          var rows = [];
+          function ekle(id, ad, taslak) {
+            if (typeof id !== 'string' || id === '' || gorulenId['x' + id]) return;
+            gorulenId['x' + id] = true;
+            rows.push({ id: id, ad: ad, draft: taslak });
+          }
+          (Array.isArray(lib.plans) ? lib.plans : []).forEach(function (p) {
+            if (p) ekle(p.id, String(p.name || 'Adsız plan'), p.draft === true);
+          });
+          ekle('1', 'Plan 1', false);
+          var n = 0;
+          anahtarlar(/^ders-programi-plan-([^-]+)$/).forEach(function (m) {
+            if (!gorulenId['x' + m[1]]) ekle(m[1], 'Geri gelen plan ' + ++n, false);
+          });
+          return { activeId: lib.activeId, rows: rows };
+        }
+
+        function zarf(activeId, plans) {
+          return JSON.stringify({
+            bundleVersion: 1,
+            savedAt: new Date().toISOString(),
+            activeId: activeId,
+            plans: plans,
+          });
+        }
+
+        function planlar(l) {
+          atlanan = [];
+          var plans = [];
+          l.rows.forEach(function (p) {
+            var text = localStorage.getItem(p.id === '1' ? 'ders-programi' : 'ders-programi-plan-' + p.id);
+            if (text === null) return;
+            var state = oku(text);
+            if (state === undefined) atlanan.push({ id: p.id, ad: p.ad, metin: text });
+            else plans.push({ id: p.id, name: p.ad, draft: p.draft, state: state });
+          });
+          alinan = plans.length;
+          return plans;
+        }
+
+        function paket() {
+          var l = liste();
+          var plans = planlar(l);
+          var dolu = plans.some(function (p) {
+            return doluMu(p.state);
+          });
+          return dolu || atlanan.length > 0 ? zarf(l.activeId, plans) : null;
+        }
+
+        // What the program kept besides the plans: deleted ones, the one before
+        // the last deletion, the days, the last sessions. Nothing here opens
+        // them any more, so they are offered as one file; each is in it once,
+        // and not at all when an open plan is the same.
+        function kopyalar() {
+          var gorulen = {};
+          planlar(liste()).forEach(function (p) {
+            gorulen[JSON.stringify(p.state)] = true;
+          });
+          var out = [];
+          function ekle(ad, state) {
+            var text = JSON.stringify(state);
+            if (!doluMu(state) || gorulen[text]) return;
+            gorulen[text] = true;
+            out.push({ id: 'k' + (out.length + 1), name: ad, draft: false, state: state });
+          }
+          anahtarlar(/^ders-programi-silinen-(\d{4}-\d{2}-\d{2})/)
+            .reverse()
+            .forEach(function (m) {
+              var v = localStorage.getItem(m.input);
+              var son = v.indexOf('\n');
+              var ne = oku(v.slice(0, son)) || {};
+              ekle('Silinen ' + m[1] + ': ' + (ne.name || 'program'), oku(v.slice(son + 1)));
+            });
+          var once = oku(localStorage.getItem('ders-programi-silmeden-once'));
+          if (once) ekle('Silmeden önce ' + String(once.at || '').slice(0, 10), once.state);
+          anahtarlar(/^ders-programi-gunluk-(\d{4}-\d{2}-\d{2})-/)
+            .reverse()
+            .forEach(function (m) {
+              ekle('Eski hâl ' + m[1], oku(localStorage.getItem(m.input)));
+            });
+          anahtarlar(/^ders-programi-yedek-(\d+)$/).forEach(function (m) {
+            ekle('Önceki açılış ' + (Number(m[1]) + 1), oku(localStorage.getItem(m.input)));
+          });
+          return out;
+        }
+
+        function indir(ad, metin) {
+          var url = URL.createObjectURL(new Blob([metin], { type: 'application/json' }));
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = ad;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 30000);
+        }
+
+        function dosyaAdi(ne) {
+          var d = new Date();
+          var iki = function (n) {
+            return (n < 10 ? '0' : '') + n;
+          };
+          return (
+            'ders-programi-' + ne + '-' + d.getFullYear() + '-' + iki(d.getMonth() + 1) + '-' +
+            iki(d.getDate()) + '-' + iki(d.getHours()) + iki(d.getMinutes()) + '.json'
+          );
+        }
+
+        function dosyaya(text, neden) {
+          indir(dosyaAdi('tumu'), text);
+          var eksik = atlanan.length > 0;
+          if (eksik && neden === 'okunmadi') neden = undefined;
+          var adlar = atlanan
+            .map(function (p) {
+              return p.ad;
+            })
+            .join(', ');
+          soyle(
+            (NEDEN.hasOwnProperty(neden) ? NEDEN[neden] + ' ' : '') +
+              (eksik
+                ? alinan + atlanan.length + ' programdan ' + alinan + ' tanesi dosyada; açılamayan: ' +
+                  adlar + '. Eski adreste duruyor, silinmedi. Dosyayı yeni adreste '
+                : 'Bütün programlar bir dosyaya yazıldı (İndirilenler). Yeni adreste ') +
+              'Dosya → Dosyadan aç ile açın.',
+          );
+          var ham = document.getElementById('hamDugme');
+          ham.hidden = !eksik;
+          ham.onclick = function () {
+            atlanan.forEach(function (p) {
+              indir('ders-programi-ham-' + p.id + '.json', p.metin);
+            });
+          };
+        }
+
+        function tasi(text) {
+          var w = window.open(YENI + '/?tasima=1', '_blank');
+          if (!w) return dosyaya(text);
+          var gitti = false;
+          var bitti = false;
+          soyle('Yeni adres açıldı. Oradaki soruyu cevaplayın.');
+          function dinle(e) {
+            if (bitti || e.origin !== YENI || e.source !== w) return;
+            var d = e.data;
+            if (!d || d.tur !== TAG || d.v !== 1) return;
+            if (d.adim === 'hazir' && !gitti) {
+              gitti = true;
+              w.postMessage({ tur: TAG, v: 1, adim: 'paket', paket: text }, YENI);
+            } else if (d.adim === 'sonuc' && gitti) {
+              bitti = true;
+              removeEventListener('message', dinle);
+              if (d.durum === 'acildi' && atlanan.length === 0) {
+                soyle('Programlar yeni adrese taşındı. Bundan sonra programı yeni adresinden açın.');
+              } else if (d.durum === 'vazgecildi') {
+                soyle('Hiçbir program taşınmadı.');
+              } else {
+                dosyaya(text, d.neden);
+              }
+            }
+          }
+          addEventListener('message', dinle);
+          setTimeout(function () {
+            if (!gitti && !bitti) {
+              bitti = true;
+              removeEventListener('message', dinle);
+              dosyaya(text);
+            }
+          }, 60000);
+        }
+
+        function goster(id) {
+          document.getElementById(id).hidden = false;
+          return document.getElementById(id);
+        }
+
+        function devam() {
+          try {
+            localStorage.length;
+          } catch (e) {
+            return git(); // the browser keeps nothing for this page
+          }
+          // Anything unexpected below leaves the reader here with the link, not
+          // sent away from what may be stored.
+          var text = paket();
+          var eski = kopyalar();
+          if (text === null && eski.length === 0) return git();
+          document.getElementById('yonlen').hidden = true;
+          goster('tasi');
+          if (text !== null) {
+            goster('programVar');
+            goster('tasiDugme').onclick = function () {
+              tasi(paket() || text);
+            };
+            goster('dosyaDugme').onclick = function () {
+              dosyaya(paket() || text);
+            };
+          } else goster('kopyaVar');
+          if (eski.length > 0) {
+            goster('kopyaDugme').onclick = function () {
+              indir(dosyaAdi('eski'), zarf(eski[0].id, eski));
+              soyle(
+                eski.length + ' eski hâl bir dosyaya yazıldı (İndirilenler). Yeni adreste ' +
+                  'Dosya → Dosyadan aç ile açın. Burada da duruyor.',
+              );
+            };
+          }
+        }
+
+        if ('serviceWorker' in navigator) {
+          // The page's own guard beside the worker's: the old worker is removed
+          // from here too, before anything else happens. Only the one whose
+          // scope covers this page: github.io is shared with other projects.
+          navigator.serviceWorker
+            .getRegistration()
+            .then(function (r) {
+              return r && r.unregister();
+            })
+            .then(devam, devam);
+        } else {
+          devam();
+        }
+      })();
+    </script>
+  </body>
+</html>
